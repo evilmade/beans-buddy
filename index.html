@@ -3,186 +3,281 @@
 <head>
 <meta charset="utf-8">
 <title>Beans Buddy</title>
-<meta name="claude:search" content="A V60 pour-over coffee timer for iPhone. Set the dose and ratio, press Start, and follow the bloom, three pours and drawdown while an animated ceramic dripper fills a glass server. Dark espresso look with an amber glow and frosted-glass controls. Also known as a pour-over brew guide, coffee timer or V60 recipe app.">
+<meta name="claude:search" content="A V60 pour-over coffee guide for iPhone. Set the dose, ratio and roast, heat the water to the suggested temperature, then follow the bloom, three pours and drain while a coral V60 fills a glass server. Afterwards it suggests one change for the next brew. Also known as a pour-over brew guide, coffee timer or V60 recipe app.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#140b07">
+<meta name="theme-color" content="#fafaf8">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Beans Buddy">
 <meta name="format-detection" content="telephone=no">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&display=swap" media="print" onload="this.media='all'">
+<link rel="preload" href="fonts/sofia-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/sofia-sans-extra-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@property --g1{syntax:'<color>';inherits:true;initial-value:#7a3f17}
-@property --g2{syntax:'<color>';inherits:true;initial-value:#3a1a0b}
-:root{color-scheme:dark;--ink:#fff4e6;--dim:#d3b9a1;--amber:#ffb45c;--line:rgba(255,226,196,.16);--glass:rgba(255,232,208,.09)}
+@font-face{font-family:"Sofia Sans";src:url(fonts/sofia-sans.woff2) format("woff2");font-weight:1 1000;font-display:swap}
+@font-face{font-family:"Sofia Sans Extra Condensed";src:url(fonts/sofia-sans-extra-condensed-800.woff2) format("woff2");font-weight:800;font-display:swap}
+:root{color-scheme:light;--white:#fafaf8;--ink:#2a1410;--blue:#2c6e8a;--yellow:#f3bc5b;--coral:#e66e56;--quiet:#e4eced;
+  --big:min(28.5vw,13.15vh,112px);--gap:clamp(8px,2vh,18px)}
+@supports(height:1dvh){:root{--big:min(28.5vw,13.15dvh,112px)}}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;margin:0;overflow:hidden;background:#140b07;overscroll-behavior:none}
-body{color:var(--ink);font:600 16px/1.35 ui-rounded,"SF Pro Rounded",Nunito,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--white);overscroll-behavior:none}
+body{color:var(--ink);font:500 17px/1.35 "Sofia Sans",system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;touch-action:manipulation;cursor:pointer}
-button:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
-h2,p{margin:0}
+button:focus-visible,input:focus-visible+span{outline:3px solid currentColor;outline-offset:3px}
+h1,h2,p,fieldset,legend,ol{margin:0;padding:0;border:0}
+h1{font-size:32px;font-weight:700;line-height:1.15;outline:0}
+b,legend,.label{font-weight:700}
 svg{display:block}
-.app{position:fixed;inset:0;transition:--g1 2.4s ease,--g2 2.4s ease;
-  background:radial-gradient(90% 52% at 50% 40%,var(--g1),transparent 72%),radial-gradient(130% 70% at 50% 105%,var(--g2),transparent 70%),#140b07}
-.app[data-p="0"]{--g1:#8a4d17;--g2:#472308}
-.app[data-p="1"]{--g1:#a45c17;--g2:#55290a}
-.app[data-p="2"]{--g1:#ab4d17;--g2:#5c240b}
-.app[data-p="3"]{--g1:#a33a1a;--g2:#5c1c0d}
-.app[data-p="4"]{--g1:#6f3a22;--g2:#38190f}
-.app[data-p="5"]{--g1:#c0701f;--g2:#66360a}
-.col{position:relative;height:100%;max-width:480px;margin:auto;display:flex;flex-direction:column;gap:10px;
-  padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-.glass{background:linear-gradient(160deg,rgba(255,240,222,.17),rgba(255,226,196,.06) 55%,rgba(255,226,196,.1));border:1px solid var(--line);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 14px 34px rgba(0,0,0,.28);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%)}
-
-header{position:relative;z-index:3;display:flex;justify-content:space-between;gap:8px;flex:none}
-.round{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none}
-.round svg,.main svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#chip{height:44px;border-radius:22px;padding:0 16px;display:flex;align-items:center;gap:9px;font-variant-numeric:tabular-nums;white-space:nowrap}
-#chip svg{width:12px;height:12px;fill:none;stroke:var(--dim);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s}
-#chip[aria-expanded=true] svg{transform:rotate(180deg)}
-#panel{position:absolute;top:54px;left:0;right:0;border-radius:26px;padding:8px 18px 14px;background-color:rgba(48,27,16,.72);transform-origin:50% 0;
-  transition:transform .42s cubic-bezier(.3,1.25,.5,1),opacity .22s,visibility .3s}
-#panel[inert]{opacity:0;visibility:hidden;transform:translateY(-10px) scale(.95)}
-.step{display:flex;align-items:center;justify-content:space-between;padding:8px 0}
-.step+.step{border-top:1px solid var(--line)}
-.step div{display:flex;align-items:center;gap:4px}
-.step output{width:78px;text-align:center;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
-.step button{width:46px;height:46px;border-radius:50%;background:rgba(255,232,208,.13);font-size:25px;line-height:1;touch-action:none}
-.step button:active{background:rgba(255,190,120,.35)}
-.step button:disabled{opacity:.32}
-#hint{color:var(--dim);font-size:14px;padding-top:4px}
-
-#stage{flex:1;position:relative;min-height:0;margin:-8px -16px 0}
-#cv{position:absolute;inset:0;width:100%;height:100%}
-
-.deck{position:relative;z-index:1;flex:none;display:flex;flex-direction:column;gap:10px}
-#card{border-radius:30px;padding:14px 20px 14px;transition:box-shadow .5s,border-color .5s}
-.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-#time{font-size:clamp(56px,17vw,72px);font-weight:700;line-height:1;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
-.what{text-align:right}
-#phase{font-size:20px;font-weight:700}
-#grams{font-size:19px;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
-#grams b{color:var(--ink);font-weight:700}
-#cue{margin-top:11px;height:38px;border-radius:19px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;background:rgba(255,232,208,.09);color:var(--dim);transition:background .4s,color .4s}
-.pouring #cue{background:rgba(255,180,92,.24);color:#ffd9a6}
-.cue #cue{background:linear-gradient(180deg,#ffd08a,#ff9d3f);color:#2b1204;font-size:19px;font-weight:800;animation:pop .9s cubic-bezier(.3,1.5,.5,1) infinite alternate}
-.cue #card{border-color:rgba(255,190,110,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 46px rgba(255,150,60,.42)}
-.soon #cue{color:var(--ink)}
-@keyframes pop{from{transform:scale(.985)}to{transform:scale(1.025)}}
-
-#strip{height:42px;width:100%;border-radius:16px;overflow:hidden;position:relative}
-#strip svg{width:100%;height:100%}
-.main{display:grid;grid-template-columns:56px 1fr 56px;gap:12px}
-.main button{height:56px;border-radius:28px;display:flex;align-items:center;justify-content:center;gap:9px;transition:transform .25s cubic-bezier(.3,1.6,.5,1),opacity .3s}
-.main button:active,.round:active,#chip:active{transform:scale(.94)}
-.main button:disabled{opacity:.38}
-#go{font-size:19px;font-weight:700;background:linear-gradient(180deg,rgba(255,196,118,.95),rgba(242,138,46,.92));color:#2b1204;border-color:rgba(255,226,180,.6)}
-#go svg{fill:currentColor;width:18px;height:18px}
-.running #go{background:linear-gradient(160deg,rgba(255,240,222,.24),rgba(255,226,196,.1));color:var(--ink);border-color:var(--line)}
-
-#shade{position:fixed;inset:0;z-index:8;background:rgba(10,4,1,.55);transition:opacity .35s,visibility .35s}
-#shade[hidden]{display:block;opacity:0;visibility:hidden}
-.sheet{position:fixed;z-index:9;bottom:0;left:0;right:0;margin:auto;max-width:520px;max-height:90%;overflow-y:auto;overscroll-behavior:contain;border-radius:34px 34px 0 0;border-bottom:0;
-  padding:0 20px max(24px,env(safe-area-inset-bottom));background-color:rgba(44,24,14,.86);transition:transform .5s cubic-bezier(.22,1,.3,1),visibility .5s}
-.sheet[inert]{transform:translateY(105%);visibility:hidden}
-.sheet.drag{transition:none}
-.grab{padding:10px 0 12px;touch-action:none;cursor:grab}
-.grab::before{content:"";display:block;width:40px;height:5px;border-radius:3px;background:rgba(255,232,208,.35);margin:0 auto 12px}
-.grab .row h2{font-size:23px;font-weight:700}
-.x{width:44px;height:44px;border-radius:50%;background:rgba(255,232,208,.12);display:grid;place-items:center}
-.x svg{width:16px;height:16px;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
-#graph{width:100%;height:220px}
-table{width:100%;border-collapse:collapse;margin-top:12px;font-variant-numeric:tabular-nums}
-th{font-size:14px;color:var(--dim);font-weight:600;text-align:right;padding:6px 0}
-td{text-align:right;padding:11px 0;border-top:1px solid var(--line)}
-th:first-child,td:first-child{text-align:left}
-tr.on td{color:var(--amber)}
-.steps{list-style:none;margin:4px 0 0;padding:0}
-.steps li{display:flex;gap:14px;align-items:center;padding:13px 0;border-top:1px solid var(--line);font-size:17px}
-.steps li:first-child{border:0}
-.steps svg{flex:none;width:40px;height:40px;padding:9px;border-radius:12px;background:rgba(255,180,92,.18);color:var(--amber);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.note{color:var(--dim);font-size:15px;padding-top:12px;border-top:1px solid var(--line)}
-.hap{position:fixed;left:-99px;top:0;opacity:0;pointer-events:none}
+[hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.hap{position:fixed;left:-99px;top:0;opacity:0;pointer-events:none}
 
-@media(max-height:700px){.col,.deck{gap:8px}#card{padding:10px 18px}#time{font-size:50px}#cue{margin-top:7px;height:34px}.main button{height:50px}#strip{height:40px}}
+/* ---------- Frame ---------- */
+#app{position:fixed;inset:0;background:var(--white);transition:background-color .35s}
+#app[data-bg=blue]{background:var(--blue);color:#fff}
+#app[data-bg=yellow]{background:var(--yellow)}
+.screen{height:100%;overflow:hidden auto;display:flex;flex-direction:column;gap:var(--gap);
+  padding:max(18px,env(safe-area-inset-top)) max(24px,calc(50% - 216px),env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(24px,calc(50% - 216px),env(safe-area-inset-left))}
+.screen>*{flex:none}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.fill{flex:1 0 0!important}
+.btn{display:block;width:100%;min-height:64px;padding:8px 16px;border-radius:16px;background:var(--quiet);color:var(--ink);font-size:22px;font-weight:800;line-height:1.2;transition:transform .15s,background-color .35s,opacity .2s}
+.btn.main{background:var(--coral)}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.bare{background:none;min-height:48px;font-size:19px}
+[data-bg=blue] #go{background:#fff}
+.btn:active,.pm:active{transform:scale(.97)}
+.btn:disabled{opacity:.38}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.link{font-weight:500;min-height:44px;margin:-8px 0}
+
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.num{display:block;font:800 var(--big)/.86 "Sofia Sans Extra Condensed","Arial Narrow",sans-serif;white-space:nowrap;margin:4px 0 6px -2px}
+.num small{font-size:.393em;margin-left:.1em}
+
+.choice{display:flex;background:var(--quiet);border-radius:16px;padding:4px;margin-top:8px}
+.choice label{flex:1;position:relative;cursor:pointer}
+.choice input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.choice span{display:grid;place-items:center;min-height:46px;border-radius:12px;font-weight:700;transition:background-color .2s,color .2s}
+.choice input:checked+span{background:var(--ink);color:#fff}
+
+/* ---------- Set up ---------- */
+#setup{padding-bottom:0}
+#tip{display:flex;align-items:center;gap:8px;background:var(--yellow);border-radius:16px;padding:2px 4px 2px 16px;font-weight:700}
+#tip span{flex:1;padding:8px 0}
+#tip button{width:44px;height:44px;display:grid;place-items:center}
+.pms{display:flex;align-items:center;gap:6px;margin-top:4px}
+.pm{width:48px;height:48px;flex:none;border-radius:50%;background:var(--quiet);font-size:27px;font-weight:700;line-height:1;touch-action:none}
+.pm:disabled{opacity:.4}
+.pms output{flex:1;text-align:center;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
+#heat{background:var(--blue);color:#fff;margin:auto -50vw 0;padding:var(--gap) 50vw max(20px,env(safe-area-inset-bottom));display:grid;gap:var(--gap)}
+#heat .row{align-items:stretch}
+#heat .words{flex:1;align-self:center}
+#heat .pic{flex:0 0 38%;min-height:min(236px,28vh)}
+
+/* ---------- Brew ---------- */
+#segs{display:flex;gap:7px;padding-top:4px}
+#segs i{height:6px;border-radius:3px;background:color-mix(in srgb,currentColor 24%,transparent);overflow:hidden}
+#segs i::before{content:"";display:block;height:100%;border-radius:3px;background:currentColor;transform-origin:0 0;transform:scaleX(var(--k,0))}
+#snd{width:44px;height:44px;margin:-10px -10px -10px 0;display:grid;place-items:center}
+#snd svg,#tip svg,.x svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sub{min-height:1.35em}
+#brew .pic{margin-top:clamp(8px,3.5vh,34px)}
+#more .btn{min-height:48px;font-size:18px;padding:6px 8px}
+[data-bg=blue] #more .btn{background:rgba(0,0,0,.2);color:#fff}
+.pic{position:relative}
+#v60{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+
+/* ---------- After, advice, pours ---------- */
+#after .pic{flex:0 0 40%}
+#after .fill{align-items:stretch;max-height:240px;min-height:120px;margin-top:auto}
+#after .words{align-self:end}
+#advice h1{font:800 min(29vw,14vh,118px)/.86 "Sofia Sans Extra Condensed","Arial Narrow",sans-serif;margin-left:-2px}
+#advice .body{font-size:22px;font-weight:800;line-height:1.25}
+#versus{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:var(--gap) 20px}
+#versus b.t{font-size:28px;font-weight:700}
+#versus svg{width:100%;height:auto}
+#curve{width:100%;height:min(174px,24vh);color:var(--blue)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:min(1.45vh,12px) 0;text-align:left;font-weight:500}
+th{font-weight:800;font-size:20px;width:68px}
+td:last-child{text-align:right;font-weight:800;font-size:20px}
+
+/* ---------- Add to Home Screen ---------- */
+#shade{position:fixed;inset:0;z-index:8;background:rgba(42,20,16,.5)}
+.sheet{position:fixed;z-index:9;bottom:0;left:0;right:0;margin:auto;max-width:480px;max-height:92%;overflow-y:auto;border-radius:24px 24px 0 0;background:var(--white);padding:20px 24px max(24px,env(safe-area-inset-bottom))}
+.sheet h2{font-size:24px;font-weight:700}
+.x{width:44px;height:44px;border-radius:50%;background:var(--quiet);display:grid;place-items:center}
+.x svg{width:20px;height:20px}
+.steps{padding:8px 0 12px 1.3em}
+.steps li{padding:8px 0 8px 6px}
+.steps li::marker{font-weight:800}
+
+@media(max-width:380px){#setup .nums{grid-template-columns:5fr 6fr;gap:0 8px}.pm{width:44px;height:44px}.pms{gap:2px}.pms output{font-size:16px}}
+@media(max-height:700px){h1{font-size:28px}.btn{min-height:56px}#advice .body{font-size:20px}#advice h1{font-size:min(26vw,12.5vh)}#heat .pic{min-height:25vh}#heat{padding-bottom:max(16px,env(safe-area-inset-bottom))}}
+
+/* On its side, the picture moves next to the words. */
 @media(max-height:480px) and (orientation:landscape){
-  .col{max-width:900px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;column-gap:20px}
-  header{grid-column:2}#stage{grid-column:1;grid-row:1/3;margin:0}.deck{grid-column:2;align-self:end}}
-@media(prefers-reduced-motion:reduce){*,.app{transition-duration:.01s!important;animation:none!important}}
+  :root{--big:min(15vw,27vh,112px)}
+  h1{font-size:26px}
+  .btn{min-height:52px}
+  .screen{padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}
+  #brew{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto 1fr auto auto;column-gap:32px}
+  #brew>*{grid-column:1}
+  #segs{grid-column:1/3!important}
+  #brew .pic{grid-column:2;grid-row:2/7;margin-top:24px}
+  #brew .nums{margin-bottom:auto}
+  #brew .sub{white-space:nowrap}
+  #brew{--big:min(15vw,23vh,112px);padding-bottom:max(12px,env(safe-area-inset-bottom))}
+  #brew .btn{min-height:44px;padding-block:4px}
+}
+@media(max-height:340px) and (orientation:landscape){#brew{--big:19vh;--gap:5px;padding-top:10px}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
 </style>
 </head>
 <body>
-<div class="app" id="app">
- <div class="col">
-  <header>
-   <button class="round glass" id="snd" aria-label="Sound cues" aria-pressed="true"></button>
-   <button class="glass" id="chip" aria-expanded="false" aria-controls="panel" aria-label="Recipe"><span id="chipt">15 g · 1:16 · 240 g</span><svg viewBox="0 0 12 12"><path d="M2 4l4 4 4-4"/></svg></button>
-   <button class="round glass" id="add" aria-label="Add to Home Screen"><svg viewBox="0 0 24 24"><path d="M12 15V3M8 6.5L12 3l4 3.5M8 10H6v11h12V10h-2"/></svg></button>
-   <section class="glass" id="panel" aria-label="Recipe" inert>
-    <div class="step"><span>Coffee</span><div><button id="d-" aria-label="Less coffee">−</button><output id="dose">15 g</output><button id="d+" aria-label="More coffee">+</button></div></div>
-    <div class="step"><span>Ratio</span><div><button id="r-" aria-label="Lower ratio">−</button><output id="ratio">1:16</output><button id="r+" aria-label="Higher ratio">+</button></div></div>
-    <div class="step"><span>Water</span><div><output id="water" style="width:auto;padding-right:12px">240 g</output></div></div>
-    <p id="hint" hidden>Reset the brew to change the recipe.</p>
-   </section>
-  </header>
-  <div id="stage"><canvas id="cv" role="img" aria-label="V60 dripper on a glass server, filling with coffee as the brew progresses"></canvas></div>
-  <div class="deck">
-   <section class="glass" id="card" aria-label="Timer">
-    <div class="row"><div id="time" role="timer">0:00</div><div class="what"><div id="phase">Bloom</div><div id="grams"></div></div></div>
-    <div id="cue">Ready when you are</div>
-   </section>
-   <button class="glass" id="strip" aria-label="Show the full graph and phase table"><svg id="mini" aria-hidden="true"></svg></button>
-   <div class="main">
-    <button class="glass" id="reset" aria-label="Reset"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></svg></button>
-    <button class="glass" id="go"></button>
-    <button class="glass" id="next" aria-label="Next phase"><svg viewBox="0 0 24 24"><path d="M5 5l10 7-10 7zM19 5v14"/></svg></button>
-   </div>
+<div id="app">
+
+ <main class="screen" id="setup" hidden>
+  <div class="row"><h1 tabindex="-1" style="font-size:24px;font-weight:800">Beans Buddy</h1><button class="link" id="see">See all pours</button></div>
+  <div id="tip" hidden><span id="tipt"></span><button id="tipx" aria-label="Clear the advice from last time"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div>
+  <div class="nums">
+   <div><span class="label">Coffee</span><output class="num" id="dose"></output>
+    <div class="pms"><button class="pm" id="d-" aria-label="Less coffee">−</button><button class="pm" id="d+" aria-label="More coffee">+</button></div></div>
+   <div><span class="label">Water</span><output class="num" id="water"></output>
+    <div class="pms"><button class="pm" id="r-" aria-label="Lower ratio, less water">−</button><output id="ratio"></output><button class="pm" id="r+" aria-label="Higher ratio, more water">+</button></div></div>
   </div>
- </div>
+  <fieldset><legend>How dark is the roast?</legend>
+   <div class="choice"><label><input type="radio" name="roast" value="light"><span>Light</span></label><label><input type="radio" name="roast" value="medium"><span>Medium</span></label><label><input type="radio" name="roast" value="dark"><span>Dark</span></label></div></fieldset>
+  <section id="heat" aria-label="Water temperature">
+   <div class="row"><div class="words"><span class="label">Heat the water to</span><output class="num" id="temp"></output><p>No thermometer?<br><span id="kettle"></span></p></div><div class="pic" id="pic1"></div></div>
+   <button class="btn main" id="start">Start</button>
+  </section>
+ </main>
+
+ <main class="screen" id="brew" hidden>
+  <div id="segs" aria-hidden="true"></div>
+  <div class="row"><span class="label" id="phase"></span><button id="snd" aria-label="Sound cues"></button></div>
+  <h1 id="cue" tabindex="-1"></h1>
+  <div class="nums">
+   <div><span class="label">Time</span><span class="num" id="time" role="timer"></span><p class="sub">of 3:00</p></div>
+   <div><span class="label" id="gl"></span><span class="num" id="grams"></span><p class="sub" id="gs"></p></div>
+  </div>
+  <div class="pic fill" id="pic2"></div>
+  <div class="two" id="more"><button class="btn" id="reset">Start over</button><button class="btn" id="next">Skip step</button></div>
+  <button class="btn" id="go"></button>
+ </main>
+
+ <main class="screen" id="after" hidden>
+  <h1 tabindex="-1">How did it go?</h1>
+  <fieldset><legend id="fin" style="font-size:20px;font-weight:800"></legend><p id="off"></p>
+   <div class="choice"><label><input type="radio" name="time" value="early"><span>Early</span></label><label><input type="radio" name="time" value="ontime"><span>On time</span></label><label><input type="radio" name="time" value="late"><span>Late</span></label></div></fieldset>
+  <fieldset><legend style="font-size:20px;font-weight:800">How does it taste?</legend><p>Let it cool a little, then take a sip.</p>
+   <div class="choice"><label><input type="radio" name="taste" value="sour"><span>Sour</span></label><label><input type="radio" name="taste" value="good"><span>Good</span></label><label><input type="radio" name="taste" value="bitter"><span>Bitter</span></label></div></fieldset>
+  <div class="row fill"><div class="words"><span class="label">In your server</span><span class="num" id="cupg"></span></div><div class="pic" id="pic3"></div></div>
+  <button class="btn main" id="see2">See what to change</button>
+ </main>
+
+ <main class="screen" id="advice" hidden>
+  <p class="label" style="font-size:20px">For your next brew</p>
+  <h1 id="at" tabindex="-1"></h1>
+  <p class="body" id="ab"></p>
+  <div id="versus"></div>
+  <p id="aw"></p>
+  <div class="fill"></div>
+  <button class="btn dark" id="keep"></button>
+  <button class="btn bare" id="skip"></button>
+ </main>
+
+ <main class="screen" id="pours" hidden>
+  <h1 tabindex="-1">All pours</h1>
+  <svg id="curve" role="img" aria-label="Water poured over time, rising in four steps"></svg>
+  <table><tbody id="rows"></tbody></table>
+  <div class="fill"></div>
+  <button class="btn bare" id="add">Add to Home Screen</button>
+  <button class="btn" id="back">Back to setup</button>
+ </main>
 </div>
+
+  <svg id="v60" viewBox="40 40 1275 2150" role="img" aria-label="Coral V60 dripper on a glass server">
+   <defs><clipPath id="inner"><path d="M267 1250L133 1752L100 1870C90 1905 86 1920 86 1950C86 2058 285 2147 570 2147C855 2147 1055 2058 1055 1950C1055 1920 1050 1905 1040 1870L1008 1752L874 1250Z"/></clipPath><clipPath id="mouth"><path d="M74 122A497 73 0 1 1 1068 122A497 73 0 1 1 74 122Z"/></clipPath>
+   <linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="0" y1="-250" x2="0" y2="60"><stop stop-color="#cfe6ee" stop-opacity="0"/><stop offset="1" stop-color="#cfe6ee"/></linearGradient></defs>
+   <path fill="#DAE4E6" fill-rule="evenodd" d="M185 1085C150 1110 120 1135 108 1163C108 1170 130 1173 150 1182C190 1200 210 1240 210 1280C210 1300 205 1320 200 1340L60 1830C45 1880 40 1910 40 1950C40 2020 100 2080 200 2125C310 2170 450 2187 570 2187C700 2187 850 2165 945 2125C1050 2080 1100 2020 1100 1950C1100 1920 1090 1900 1090 1870C1088 1850 1100 1845 1115 1838L1150 1820C1270 1765 1313 1660 1313 1560C1313 1470 1290 1370 1240 1290C1190 1215 1110 1195 1040 1195L960 1198C940 1198 933 1185 935 1160C938 1135 950 1110 957 1085ZM1000 1278C980 1282 965 1284 950 1290C938 1295 936 1310 940 1325L1050 1740C1056 1760 1070 1763 1085 1758C1130 1750 1165 1730 1190 1700C1225 1660 1233 1630 1233 1570C1233 1510 1215 1430 1185 1370C1150 1300 1110 1274 1060 1274C1040 1274 1020 1275 1000 1278Z"/>
+   <path fill="#C9D4D6" d="M185 1085C150 1110 120 1135 108 1163C150 1135 200 1120 280 1108L300 1085Z"/>
+   <path fill="#C9D4D6" d="M790 1085C778 1160 765 1200 767 1260C775 1340 815 1460 835 1590C855 1700 905 1850 905 1990C905 2060 870 2110 845 2155C880 2148 915 2137 945 2125C1050 2080 1100 2020 1100 1950C1100 1920 1090 1900 1090 1870C1088 1850 1100 1845 1115 1838L1150 1820C1135 1790 1130 1775 1135 1742C1120 1752 1100 1756 1085 1758C1070 1763 1056 1760 1050 1740L940 1325C936 1310 938 1295 950 1290C965 1284 980 1282 997 1278C992 1250 992 1220 997 1197L960 1198C940 1198 933 1185 935 1160C938 1135 950 1110 957 1085Z"/>
+   <g id="cup" clip-path="url(#inner)"><rect id="cupB" width="1200" height="600" fill="#5D3422"/><ellipse id="cupT" cx="571" fill="#915435"/></g>
+   <path stroke="#97A4A5" stroke-width="13" stroke-linecap="round" d="M771 1439L857 1422M821 1512L868 1503M799 1596L884 1579M848 1662L894 1654M822 1742L908 1725M871 1806L919 1796M885 1875L932 1866M857 1955L944 1937"/>
+   <path fill="#FFFFFF" opacity="0.38" d="M303 1310C306 1298 314 1296 325 1298L375 1310C391 1314 395 1320 392 1332L272 2005C269 2020 262 2026 245 2023C200 2015 165 1980 163 1940C163 1920 165 1900 168 1885Z"/>
+   <g fill="#5D3422"><path class="drop" d="M571 0C578 23 611 58 611 90C611 112 593 130 571 130C549 130 531 112 531 90C531 58 564 23 571 0Z"/><path class="drop" d="M571 0C578 23 611 58 611 90C611 112 593 130 571 130C549 130 531 112 531 90C531 58 564 23 571 0Z"/></g>
+   <path fill="#B84F3E" d="M342 1115L358 1160C370 1180 460 1194 573 1194C690 1194 780 1180 790 1165L804 1115Z"/>
+   <path fill="#E66E56" d="M97 990V1030C97 1085 300 1131 571 1131C840 1131 1044 1085 1044 1030V990Z"/>
+   <path fill="#DE6450" d="M843 1060C845 1085 840 1105 833 1117C960 1100 1044 1065 1044 1030V990Z"/>
+   <path fill="#F08C76" d="M98 990A473 95 0 1 1 1044 990A473 95 0 1 1 98 990Z"/>
+   <path fill="#EA7A66" d="M768 902C930 915 1044 950 1044 990C1044 1020 970 1050 843 1067C770 1050 720 1030 688 1003Z"/>
+   <path fill="#D25D4B" d="M1060 295L1130 292C1230 292 1287 350 1287 440C1287 560 1130 690 870 750C850 755 835 758 828 768L800 700L888 666C1000 645 1217 560 1217 435C1217 380 1160 360 1120 361C1090 361 1060 370 1037 379L1000 360Z"/>
+   <path fill="#E66E56" d="M45 230C55 280 80 330 110 380C125 405 140 415 150 445C165 490 180 525 205 560C225 588 235 600 242 630C255 675 275 715 300 750C315 770 322 780 330 800L375 885C385 905 372 925 360 940C352 952 338 960 340 970C350 1000 450 1016 571 1016C690 1016 795 1000 804 968C800 955 785 945 775 925C765 908 762 895 770 880L830 762L888 666C895 640 900 615 910 597C930 565 960 530 975 490C985 455 990 440 1000 425C1015 400 1030 390 1040 372C1065 330 1090 280 1097 230Z"/>
+   <path fill="#D25D4B" d="M885 290L668 860C655 900 655 930 668 960C675 985 690 1000 706 1008C760 1000 800 988 804 968C800 955 785 945 775 925C765 908 762 895 770 880L830 762L888 666C895 640 900 615 910 597C930 565 960 530 975 490C985 455 990 440 1000 425C1015 400 1030 390 1040 372C1065 330 1090 280 1097 230Z"/>
+   <path fill="#F08C76" d="M45 230A526 90 0 1 1 1097 230A526 90 0 1 1 45 230Z"/>
+   <path fill="#DB5C49" d="M89 218A482 71 0 1 1 1053 218A482 71 0 1 1 89 218Z"/>
+   <path fill="#EAD0AD" d="M74 122A497 73 0 1 1 1068 122A497 73 0 1 1 74 122Z"/>
+   <path fill="#EAD0AD" d="M800 178L825 184C850 188 875 198 893 203C903 190 915 178 930 175L900 150Z"/>
+   <g clip-path="url(#mouth)"><ellipse id="bed" cx="571" fill="#5D3422"/><ellipse id="ring" fill="#915435"/></g>
+   <path id="stream" stroke="url(#fade)" stroke-width="42" stroke-linecap="round" fill="none"/>
+   <path fill="#F9E8CE" d="M74 122A497 73 0 0 0 1068 122L1015 245C900 276 740 288 571 288C420 288 250 278 130 248Z"/>
+   <path fill="#E2C8A5" d="M893 203C903 190 915 178 930 175C980 168 1040 158 1067 128L1015 245C970 258 920 266 858 272C868 245 880 220 893 203Z"/>
+  </svg>
 <div id="live" class="sr" aria-live="assertive"></div>
 <div id="shade" hidden></div>
-<section class="sheet glass" id="plan" role="dialog" aria-label="Brew plan" inert>
- <div class="grab"><div class="row"><h2>Brew plan</h2><button class="x" aria-label="Close"><svg viewBox="0 0 16 16"><path d="M2 2l12 12M14 2L2 14"/></svg></button></div></div>
- <svg id="graph" role="img" aria-label="Water poured over time"></svg>
- <table><thead><tr><th>Phase</th><th>Time</th><th>Pour</th><th>Total</th></tr></thead><tbody id="rows"></tbody></table>
-</section>
-<section class="sheet glass" id="home" role="dialog" aria-label="Add to Home Screen" inert>
- <div class="grab"><div class="row"><h2>Add to Home Screen</h2><button class="x" aria-label="Close"><svg viewBox="0 0 16 16"><path d="M2 2l12 12M14 2L2 14"/></svg></button></div></div>
- <ol class="steps">
-  <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Open this page in Safari on your iPhone.</span></li>
-  <li><svg viewBox="0 0 24 24"><path d="M12 15V3M8 6.5L12 3l4 3.5M8 10H6v11h12V10h-2"/></svg><span>Tap Share. If you don’t see it, tap ••• first.</span></li>
-  <li><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg><span>Choose Add to Home Screen. Keep Open as Web App on if it’s shown, then tap Add.</span></li>
- </ol>
- <p class="note" id="homenote">It then opens full-screen, with no Safari bars, and works offline after the first launch.</p>
+<section class="sheet" id="home" role="dialog" aria-modal="true" aria-label="Add to Home Screen" hidden>
+ <div class="row"><h2>Add to Home Screen</h2><button class="x" id="homex" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ <ol class="steps"><li>Open this page in Safari on your iPhone.</li><li>Tap Share. If you don’t see it, tap ••• first.</li><li>Choose Add to Home Screen. Keep Open as Web App on if it’s shown, then tap Add.</li></ol>
+ <p id="homenote">It then opens full-screen, with no Safari bars, and works offline after the first launch.</p>
 </section>
 <label class="hap" aria-hidden="true"><input type="checkbox" switch tabindex="-1" id="hapin"></label>
 
 <script>
 {
 const $=i=>document.getElementById(i), clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), lerp=(a,b,k)=>a+(b-a)*k;
-const app=$('app'), END=180, KEY='glasscup.v1';
+const app=$('app'), END=180, LIMIT=270, LEAD=3, KEY='glasscup.v1';   // LIMIT: a brew nobody ends stops here. KEY keeps its first name so saved recipes survive the update
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
 const embedded=(()=>{try{return self.top!==self}catch{return true}})();
 
-/* ---------- Recipe ---------- */
-const PH=[{n:'Bloom',a:0,b:45},{n:'Pour 1',a:45,b:75},{n:'Pour 2',a:75,b:105},{n:'Pour 3',a:105,b:135},{n:'Drawdown',a:135,b:180}];
-let st={dose:15,ratio:16,sound:true,run:false,at:0,off:0};   // at: epoch ms when last started; off: seconds banked before that
+/* ---------- State ---------- */
+const PH=[{n:'Bloom',a:0,b:45},{n:'Pour 1',a:45,b:75},{n:'Pour 2',a:75,b:105},{n:'Pour 3',a:105,b:135},{n:'Drain',a:135,b:180}];
+const HEAT={light:96,medium:93,dark:90}, COOLEST=84, COOLER='Last time: water 3 °C cooler';
+const pick=(v,list,or)=>list.includes(v)?v:or;
+// stage: setup, brew, after (the questions) or advice. at: epoch ms when last started; off: seconds banked before that, below 0 during the first countdown.
+// seen: the last elapsed time shown, in case the phone's clock moves back.
+// fin: seconds the brew took, or null when unknown. cool: degrees taken off by earlier advice. tip: the advice from last time, shown on Set up.
+let st={dose:15,ratio:16,roast:'medium',sound:true,stage:'setup',run:false,at:0,off:0,seen:0,fin:null,skipped:false,time:null,taste:null,cool:0,tip:''};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s){
   st.dose=clamp(Math.round(+s.dose)||15,8,40);st.ratio=clamp(Math.round((+s.ratio||16)*2)/2,12,20);
-  st.sound=s.sound!==false;st.run=!!s.run;st.at=+s.at||0;st.off=clamp(+s.off||0,0,END)}}catch{}
+  st.roast=pick(s.roast,['light','medium','dark'],'medium');st.sound=s.sound!==false;st.cool=clamp(+s.cool||0,0,HEAT.light-COOLEST);st.tip=typeof s.tip==='string'?s.tip:'';
+  st.run=!!s.run;st.at=+s.at||0;st.off=clamp(+s.off||0,-LEAD,LIMIT);st.seen=typeof s.seen==='number'?clamp(s.seen,-LEAD,LIMIT):st.off;
+  // Version 1 saved no stage: a brew under way goes on, a finished one does not.
+  st.stage=pick(s.stage,['setup','brew','after','advice'],st.run||st.off>0&&st.off<END?'brew':'setup');
+  st.fin=typeof s.fin==='number'?clamp(s.fin,0,LIMIT):null;st.skipped=!!s.skipped;
+  st.time=pick(s.time,['early','ontime','late'],null);st.taste=pick(s.taste,['sour','good','bitter'],null);
+  if(st.stage==='advice'&&!(st.time&&st.taste))st.stage='after';
+  if(st.stage!=='brew')st.run=false}}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
 // Elapsed time always comes from the clock, never from counted frames, so a locked screen costs nothing.
-const raw=()=>st.off+(st.run?Math.max(0,Date.now()-st.at)/1000:0);
-const elapsed=()=>Math.min(END,raw());
-if(raw()>END+1800){st.run=false;st.off=0}
+const elapsed=()=>Math.min(LIMIT,st.off+(st.run?Math.max(0,Date.now()-st.at)/1000:0));
+// If the phone's clock was moved back, carry on from the last time shown instead of freezing or repeating a pour.
+function steady(){
+  if(st.run&&st.off+(Date.now()-st.at)/1000<st.seen-1){st.off=prevT=st.seen;st.at=Date.now();save()}
+  st.seen=elapsed();
+}
+// An old brew: over 35 minutes since it last started, or half a day for its questions. Either way in case the clock moved.
+const stale=()=>st.stage!=='setup'&&Math.abs(Date.now()-st.at)>(st.stage==='brew'?LIMIT+1800:43200)*1000;
+const heat=()=>Math.max(COOLEST,HEAT[st.roast]-st.cool);
+// While earlier advice keeps the water cooler, Set up always says so and offers a way back.
+const note=()=>st.tip||(st.cool?`Water ${HEAT[st.roast]-heat()} °C cooler than usual`:'');
 
+/* ---------- Recipe ---------- */
 let R;                                        // everything derived from dose and ratio
 const DT=.25;
 function build(){
@@ -195,16 +290,16 @@ function build(){
   const poured=t=>{const p=ph[idx(t)];return p.end===p.a?p.to:lerp(p.from,p.to,clamp((t-p.a)/(p.end-p.a),0,1))};
   // Slurry model: outflow ~ sqrt(free water); k is solved so the bed runs dry just before 3:00.
   const N=END/DT+1, held=w=>Math.min(w*.85,st.dose*2);
-  const sim=k=>{const V=new Float32Array(N),D=new Float32Array(N),Q=new Float32Array(N);let d=0;
-    for(let i=0;i<N;i++){const w=poured(i*DT),v=Math.max(0,w-held(w)-d),q=Math.min(v/DT,k*Math.sqrt(v));V[i]=v;D[i]=d;Q[i]=q;d+=q*DT}
-    return{V,D,Q}};
+  const sim=k=>{const V=new Float32Array(N),D=new Float32Array(N);let d=0;
+    for(let i=0;i<N;i++){const w=poured(i*DT),v=Math.max(0,w-held(w)-d);V[i]=v;D[i]=d;d+=Math.min(v/DT,k*Math.sqrt(v))*DT}
+    return{V,D}};
   let lo=0,hi=8;for(let i=0;i<30;i++){const m=(lo+hi)/2;sim(m).V[176/DT]>.02?lo=m:hi=m}
   const s=sim(hi);
-  R={total,ph,poured,...s,vm:Math.max(...s.V),qm:Math.max(...s.Q),cup:total-st.dose*2};
+  R={total,ph,poured,...s,vm:Math.max(...s.V),cup:total-st.dose*2};
 }
 const idx=t=>{let i=4;while(i&&t<PH[i].a)i--;return i};
 const look=(A,t)=>{const x=clamp(t/DT,0,A.length-1),i=x|0;return lerp(A[i],A[Math.min(i+1,A.length-1)],x-i)};
-const mmss=t=>{t=Math.floor(t+1e-6);return(t/60|0)+':'+String(t%60).padStart(2,'0')};
+const mmss=t=>{t=Math.max(0,Math.floor(t+1e-6));return(t/60|0)+':'+String(t%60).padStart(2,'0')};
 
 /* ---------- Feedback ---------- */
 let ac;
@@ -212,6 +307,8 @@ function tap(){                                // iOS has no vibrate(); toggling
   try{if(navigator.vibrate)navigator.vibrate(8);else $('hapin').parentNode.click()}catch{}
 }
 function unlock(){if(!st.sound)return;try{ac??=new(self.AudioContext||self.webkitAudioContext)();if(ac.state!=='running')ac.resume().catch(()=>{})}catch{}}
+// A brew restored after a reload has no audio until a tap. iOS counts touchend, not a touch's pointerdown, and may send no click from plain areas.
+for(const e of['touchend','click'])addEventListener(e,unlock,true);
 function chime(notes){
   try{navigator.vibrate?.([60,60,60])}catch{}
   if(!st.sound||!ac)return;
@@ -220,27 +317,48 @@ function chime(notes){
       g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+.9);
       o.connect(g).connect(ac.destination);o.start(t);o.stop(t+1)}});
 }
-let wl;
-async function wake(on){
-  try{if(on&&!wl&&!document.hidden){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>wl=null);if(!st.run)wake(false)}
-    else if(!on&&wl){const w=wl;wl=null;await w.release()}}catch{}
+let wl,asking=false;
+async function wake(){                         // hold the screen awake exactly while a brew runs
+  if(asking)return;asking=true;
+  try{if(st.run&&!wl&&!document.hidden){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>wl=null)}
+    if(!st.run&&wl){const w=wl;wl=null;await w.release()}}catch{}
+  asking=false;
 }
 
 /* ---------- Actions ---------- */
-function start(){if(elapsed()>=END)st.off=0;st.at=Date.now();st.run=true;prevT=st.off-.001;unlock();wake(true);open_(false)}
-function pause(){st.off=elapsed();st.run=false;wake(false)}
-function reset(){st.run=false;st.off=0;prevT=0;wake(false)}
-function next(){const t=elapsed(),i=idx(t),to=i<4?PH[i+1].a:END;st.off=to;st.at=Date.now();prevT=to-.001;unlock()}
-const act=(id,f)=>$(id).addEventListener('click',()=>{tap();f();save();paint()});
-act('go',()=>st.run?pause():start());act('reset',reset);act('next',next);
+function begin(){st.stage='brew';st.off=-LEAD;st.skipped=false;resume()}
+function resume(){st.at=Date.now();st.seen=st.off;st.run=true;prevT=st.off-.001;unlock();wake()}
+function pause(){st.off=elapsed();st.run=false;wake()}
+function home(){st.stage='setup';st.run=false;st.off=0;wake()}
+// Skip goes to the countdown before the next pour, or from that countdown to the pour itself. It never changes whether the brew is running.
+function next(){
+  const t=elapsed();fresh=performance.now();
+  if(t<0){st.off=0;st.at=Date.now();return}     // only the first countdown is cut short, so the brew time still counts
+  if(draining(t))return finish(t);               // the same as Dripping has stopped, so a mistap keeps the time
+  st.skipped=true;
+  st.off=[...PH.slice(1,4).flatMap(p=>[p.a-LEAD,p.a]),PH[4].a].find(x=>x>t+.01);st.at=Date.now();
+}
+function finish(t){
+  st.stage='after';st.run=false;st.off=0;st.taste=null;st.fin=t===null||st.skipped?null:Math.floor(t);
+  st.time=st.fin===null?null:st.fin<END-15?'early':st.fin>END+15?'late':'ontime';wake();
+}
+// A button that has just changed meaning ignores taps for a moment, so a double tap can't also press the new one.
+let fresh=-1e9;
+const act=(id,f)=>$(id).addEventListener('click',()=>{if(performance.now()-fresh<500)return;tap();f();save();paint()});
+act('start',begin);act('reset',home);act('next',next);
+act('go',()=>!st.run?resume():draining(elapsed())?finish(elapsed()):pause());
 act('snd',()=>{st.sound=!st.sound;unlock();if(st.sound)chime([880])});
-
-function open_(on){$('chip').setAttribute('aria-expanded',on);$('panel').inert=!on}
-$('chip').addEventListener('click',()=>{tap();open_($('panel').inert)});
-$('stage').addEventListener('pointerdown',()=>open_(false));
+act('see2',()=>{st.stage='advice'});
+act('keep',()=>{const a=advise();st.tip=a.tip;st.cool+=a.cool||0;home()});
+act('skip',()=>{st.tip='';home()});
+// Closing grind advice leaves the temperature alone. The pause keeps a double tap from also closing the temperature note under it.
+act('tipx',()=>{if(!st.tip||st.tip===COOLER)st.cool=0;st.tip='';fresh=performance.now();$('setup').querySelector('h1').focus({preventScroll:true})});
+let pours=false;
+act('see',()=>{pours=true});act('back',()=>{pours=false});
+for(const k of['roast','time','taste'])for(const e of document.getElementsByName(k))e.addEventListener('change',()=>{tap();st[k]=e.value;save();paint()});
 function bump(k,s){const v=k==='d'?clamp(st.dose+s,8,40):clamp(st.ratio+s*.5,12,20);
   if(v===(k==='d'?st.dose:st.ratio))return false;
-  if(k==='d')st.dose=v;else st.ratio=v;build();save();recipe();paint();return true}
+  if(k==='d')st.dose=v;else st.ratio=v;build();save();paint();return true}
 for(const id of['d-','d+','r-','r+']){                 // tap once, or hold to repeat
   const b=$(id),go=()=>bump(id[0],id[1]==='+'?1:-1);let h,held=false;
   const stop=()=>{clearTimeout(h);h=0};
@@ -248,274 +366,152 @@ for(const id of['d-','d+','r-','r+']){                 // tap once, or hold to r
   for(const e of['pointerup','pointercancel','pointerleave'])b.addEventListener(e,stop);
   b.addEventListener('click',()=>{stop();if(!held){tap();go()}held=false});
 }
+function sheet(on){$('home').hidden=$('shade').hidden=!on;app.inert=on;$(on?'homex':'add').focus({preventScroll:true})}
+$('add').addEventListener('click',()=>{tap();sheet(true)});
+$('homex').addEventListener('click',()=>{tap();sheet(false)});
+$('shade').addEventListener('click',()=>sheet(false));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('home').hidden)sheet(false)});
+if(navigator.standalone||matchMedia('(display-mode:standalone)').matches)$('add').hidden=true;
+if(embedded)$('homenote').textContent='You’re viewing this inside Claude, so an icon added here opens the Claude page. For the full-screen app, open evilmade.github.io/beans-buddy in Safari and add that instead.';
 
-/* ---------- Sheets ---------- */
-let sheet=null,back=null;
-function show(s){if(sheet)hide();back=document.activeElement;sheet=s;s.style.transform='';s.inert=false;$('shade').hidden=false;app.inert=true;s.querySelector('.x').focus({preventScroll:true});if(s.id==='plan')graph()}
-function hide(){if(!sheet)return;sheet.classList.remove('drag');sheet.style.transform='';sheet.inert=true;sheet=null;$('shade').hidden=true;app.inert=false;back?.focus({preventScroll:true})}
-$('strip').addEventListener('click',()=>{tap();show($('plan'))});
-$('add').addEventListener('click',()=>{tap();show($('home'))});
-$('shade').addEventListener('click',hide);
-addEventListener('keydown',e=>{if(e.key==='Escape'){hide();open_(false)}});
-for(const s of document.querySelectorAll('.sheet')){
-  s.querySelector('.x').addEventListener('click',()=>{tap();hide()});
-  const g=s.querySelector('.grab');let y0=null,dy=0,t0=0;
-  g.addEventListener('pointerdown',e=>{if(e.target.closest('.x'))return;y0=e.clientY;dy=0;t0=e.timeStamp;g.setPointerCapture(e.pointerId);s.classList.add('drag')});
-  g.addEventListener('pointermove',e=>{if(y0===null)return;dy=Math.max(0,e.clientY-y0);s.style.transform=`translateY(${dy}px)`});
-  const up=e=>{if(y0===null)return;y0=null;s.classList.remove('drag');if(dy>110||dy>24&&dy/(e.timeStamp-t0)>.5)hide();else s.style.transform=''};
-  g.addEventListener('pointerup',up);g.addEventListener('pointercancel',up);
+/* ---------- Advice ---------- */
+// One change, from how long the brew took and how it tastes. The sources for each rule are in the PRD.
+function advise(){
+  const same='Keep the coffee, water and temperature the same.',{time,taste,fin,skipped}=st;
+  const grind=(way,n,why,gently)=>({title:'Grind '+way,body:`Go ${n} ${way} on your grinder${gently?' and pour more gently':''}. ${same}`,why,tip:`Last time: grind ${n} ${way}${gently?', pour gently':''}`,keep:'Keep my grind',
+    art:way==='finer'?[COARSE,FINE]:[FINE,COARSE]});
+  if(taste==='good')return{title:'Change nothing',body:'You liked this one. Use the same grind, coffee, water and temperature again.',tip:'Last time was good. Keep it the same.',save:'Save this brew'};
+  if(taste==='sour'){
+    if(time==='early')return grind('finer','2 or 3 clicks','It ran through early and tasted sour, so the water did not pick up enough flavour.');
+    if(time==='ontime')return grind('finer','1 click','The timing was right but it tasted sour, so it needs a little more flavour.');
+    // Late: finer up to 4:00, coarser after that, when a clogged filter is likelier. A brew with no known time counts as after 4:00.
+    return fin!==null&&fin<=240?grind('finer','1 click','It ran a little late but tasted sour, so it still needs a little more flavour.')
+      :grind('coarser','1 click',skipped?'It ran late and tasted sour. A clogged filter can cause that, because the water runs through unevenly.'
+        :'It ran very late and tasted sour. The filter was probably clogged, so the water ran through unevenly.',true);
+  }
+  if(time==='late')return grind('coarser','2 or 3 clicks','It ran late, so the water was held up in the coffee for too long.');
+  if(time==='early'&&heat()>COOLEST)return{title:'Cooler water',body:`Heat the water to ${heat()-3} °C. Keep the grind, coffee and water amount the same.`,why:'It ran through early but tasted bitter, so a finer grind could make it harsher.',
+    tip:COOLER,keep:'Keep my temperature',cool:3,art:[heat(),heat()-3].map(t=>`<b class="t">${t} °C</b>`)};
+  return grind('coarser','1 click',time==='early'?'It tasted bitter, and the water is already cool, so change the grind instead.':'The timing was right but it tasted bitter, so the water picked up a little too much.');
 }
-if(navigator.standalone||matchMedia('(display-mode:standalone)').matches)$('add').style.visibility='hidden';
-if(embedded)$('homenote').textContent='You’re viewing this inside Claude, so an icon added here opens the Claude page. For the real full-screen app, put the downloaded app folder on your own web address and add that instead.';
-
-/* ---------- Curve (strip and sheet) ---------- */
-const pts=()=>R.ph.flatMap(p=>[[p.a,p.from],[p.end,p.to]]).concat([[END,R.total]]);
-function curve(svg,o){                          // o: padding box; returns [x(t), y(g)]
-  const w=svg.clientWidth,h=svg.clientHeight,x=t=>o.l+(w-o.l-o.r)*t/END,y=g=>h-o.b-(h-o.t-o.b)*g/R.total;
-  svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
-  const d='M'+pts().map(([t,g])=>x(t).toFixed(1)+' '+y(g).toFixed(1)).join('L'),id=svg.id;
-  return{w,h,x,y,html:`<defs><linearGradient id="${id}f" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffb45c" stop-opacity=".5"/><stop offset="1" stop-color="#ffb45c" stop-opacity=".04"/></linearGradient><clipPath id="${id}c"><rect class="cl" x="0" y="0" width="0" height="${h}"/></clipPath></defs>
-   ${o.under(x,y,w,h)}
-   <path d="${d}" fill="none" stroke="#ffe2c0" stroke-opacity=".38" stroke-width="2" stroke-linejoin="round"/>
-   <g clip-path="url(#${id}c)"><path d="${d}L${x(END)} ${h-o.b}L${x(0)} ${h-o.b}Z" fill="url(#${id}f)"/><path d="${d}" fill="none" stroke="#ffb45c" stroke-width="2.5" stroke-linejoin="round"/></g>
-   <circle class="halo" r="${o.dot*2.1}" fill="#ffb45c" opacity=".28"/><circle class="dot" r="${o.dot}" fill="#fff1dd"/>`};
+// Coffee grounds: rough little polygons on a jittered grid, the same ones every time.
+function grounds(cell,r){
+  let s=7,d='';const rnd=()=>(s=s*16807%2147483647)/2147483647;
+  for(let y=cell/2,odd=0;y<=64-cell/2.1;y+=cell*.9,odd^=1)for(let x=cell/2+odd*cell/2;x<=240-cell/2.1;x+=cell*1.08){
+    const q=r*(.7+rnd()*.42),n=6+(rnd()*2|0),a=rnd()*6,cx=x+(rnd()-.5)*cell*.24,cy=y+(rnd()-.5)*cell*.24;
+    for(let i=0;i<n;i++){const w=q*(.88+rnd()*.24);d+=(i?'L':'M')+(cx+Math.cos(a+i/n*6.283)*w).toFixed(1)+' '+(cy+Math.sin(a+i/n*6.283)*w).toFixed(1)}d+='Z'}
+  return`<svg viewBox="0 0 240 64" aria-hidden="true"><path fill="currentColor" d="${d}"/></svg>`;
 }
-const charts={};
-function put(id,o){const s=$(id);if(!s.clientWidth)return;const c=curve(s,o);s.innerHTML=c.html;charts[id]={...c,dots:s.querySelectorAll('circle.halo,circle.dot'),cl:s.querySelector('.cl')};dot(id,elapsed())}
-function dot(id,t){const c=charts[id];if(!c)return;const X=c.x(t),Y=c.y(R.poured(t));c.cl.setAttribute('width',X);for(const d of c.dots){d.setAttribute('cx',X);d.setAttribute('cy',Y)}}
-const mini=()=>put('mini',{l:16,r:16,t:9,b:9,dot:4.5,under:(x,y,w,h)=>[0,45,75,105,135,180].map(t=>`<path d="M${x(t)} ${h-9}v5" stroke="#ffe2c0" stroke-opacity=".6" stroke-width="1.5" stroke-linecap="round"/>`).join('')});
-const graph=()=>put('graph',{l:38,r:12,t:14,b:26,dot:6,under:(x,y,w,h)=>{
-  const g=[0,...R.ph.slice(0,4).map(p=>p.to)];
-  return g.map(v=>`<path d="M${x(0)} ${y(v)}H${x(END)}" stroke="#ffe2c0" stroke-opacity=".12"/><text x="30" y="${y(v)+4.5}" text-anchor="end" fill="#d3b9a1" font-size="13">${v}</text>`).join('')+
-   [0,45,75,105,135,180].map(t=>`<path d="M${x(t)} ${y(0)}V${y(R.total)}" stroke="#ffe2c0" stroke-opacity=".1"/><text x="${x(t)}" y="${h-6}" text-anchor="${t===180?'end':t?'middle':'start'}" fill="#d3b9a1" font-size="13">${mmss(t)}</text>`).join('')}});
-function recipe(){
-  $('chipt').textContent=`${st.dose} g · 1:${st.ratio} · ${R.total} g`;
-  $('dose').textContent=st.dose+' g';$('ratio').textContent='1:'+st.ratio;$('water').textContent=R.total+' g';
-  $('d-').disabled=st.dose<=8;$('d+').disabled=st.dose>=40;$('r-').disabled=st.ratio<=12;$('r+').disabled=st.ratio>=20;
-  $('rows').innerHTML=R.ph.map(p=>`<tr><td>${p.n}</td><td>${mmss(p.a)}–${mmss(p.b)}</td><td>${p.to>p.from?'+'+(p.to-p.from)+' g':'–'}</td><td>${p.to} g</td></tr>`).join('');
-  mini();if(sheet?.id==='plan')graph();
-}
+const COARSE=grounds(16,7),FINE=grounds(9,3.8);
 
 /* ---------- Readout ---------- */
 const memo={};
-const set=(id,v,html)=>{if(memo[id]===v)return;memo[id]=v;$(id)[html?'innerHTML':'textContent']=v};
-const ICON={play:'<svg viewBox="0 0 24 24"><path d="M7 4.5l12 7.5-12 7.5z"/></svg>',pause:'<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4.5"/></svg>'};
+const changed=(k,v)=>memo[k]!==v&&(memo[k]=v,true);
+const set=(id,v,html)=>{if(changed(id,v))$(id)[html?'innerHTML':'textContent']=v};
+const num=(id,n,u)=>set(id,`${n}<small>${u}</small>`,1);
+$('segs').innerHTML=PH.map(p=>`<i style="flex:${p.b-p.a}"></i>`).join('');
+const draining=t=>t>=R.ph[3].end;               // nothing left to pour
 let prevT=elapsed();
 function paint(){
-  const t=elapsed();
-  if(t>=END&&st.run){const fresh=raw()-END<1.5;st.run=false;st.off=END;save();wake(false);if(fresh)chime([660,880,1320])}
-  const i=idx(t),p=R.ph[i],done=t>=END,idle=t===0&&!st.run;
+  if(st.stage==='brew')steady();
+  if(st.stage==='brew'&&st.run&&elapsed()>=LIMIT){const now=Date.now()-st.at<(LIMIT-st.off+1.5)*1000;finish(null);save();if(now)chime([660,880,1320])}
+  const view=pours&&st.stage==='setup'?'pours':st.stage;
+  const moved=changed('view',view);
+  if(moved){
+    fresh=memo.once?performance.now():-1e9;
+    for(const s of document.querySelectorAll('.screen'))s.hidden=s.id!==view;
+    const slot={setup:'pic1',brew:'pic2',after:'pic3'}[view];if(slot)$(slot).append($('v60'));$('v60').style.display=slot?'':'none';
+  }
+  ({setup,brew,after,advice,pours:allPours})[view]();
+  const bg=view==='advice'?'yellow':view==='brew'&&memo.pouring?'blue':'white';
+  if(changed('bg',bg)){app.dataset.bg=bg;document.querySelector('meta[name=theme-color]').content={yellow:'#f3bc5b',blue:'#2c6e8a',white:'#fafaf8'}[bg]}
+  if(moved){$(view).scrollTop=0;if(memo.once)$(view).querySelector('h1').focus({preventScroll:true});memo.once=true;draw(0,true)}   // moves VoiceOver to the new screen
+}
+const check=k=>{for(const e of document.getElementsByName(k))e.checked=e.value===st[k]};
+function setup(){
+  num('dose',st.dose,'g');num('water',R.total,'g');set('ratio','1:'+st.ratio);num('temp',heat(),'°C');
+  set('kettle',heat()>=95?'Pour it straight off the boil.':heat()>=92?'Boil it, then wait 30 to 60 seconds.':heat()>=89?'Boil it, then wait about 2 minutes.':'Boil it, then wait 3 minutes or more.');
+  $('d-').disabled=st.dose<=8;$('d+').disabled=st.dose>=40;$('r-').disabled=st.ratio<=12;$('r+').disabled=st.ratio>=20;
+  const n=note();$('tip').hidden=!n;set('tipt',n);$('tipx').setAttribute('aria-label',!st.tip||st.tip===COOLER?'Go back to the usual temperature':'Clear the advice from last time');check('roast');
+}
+function brew(){
+  const t=elapsed(),i=idx(t),p=R.ph[i],drain=draining(t),pour=t>=0&&t<p.end&&!drain,left=t<0?-t:i<4?p.b-t:0;
   if(st.run)for(const q of R.ph)if(q.to>q.from&&prevT<q.a&&t>=q.a&&t-q.a<1.5){chime([784,1175]);$('live').textContent=`Pour now, to ${q.to} grams`}
   prevT=t;
-  const pouring=!idle&&!done&&t<p.end,cue=pouring&&st.run&&t-p.a<4,left=Math.ceil(p.b-t),soon=st.run&&!pouring&&i<3&&left<=5;
-  set('time',mmss(t));set('phase',done?'Done':p.n);
-  set('grams',`<b>${Math.floor(R.poured(t)+1e-6)}</b> / ${p.to} g`,1);
-  set('cue',idle?`Add ${st.dose} g of coffee, then start`:done?`About ${R.cup} g in the server. Enjoy.`:cue?`Pour now to ${p.to} g`:
-    pouring?(st.run?`Keep pouring to ${p.to} g`:'Paused'):!st.run?'Paused':i===4?`Let it drain, ${left} s`:i===3?`Hold, drawdown in ${left} s`:soon?`Get ready, pour in ${left}`:`Hold, next pour in ${left} s`);
-  app.dataset.p=done?5:idle?0:i;
-  app.classList.toggle('running',st.run);app.classList.toggle('pouring',pouring&&st.run);app.classList.toggle('cue',cue);app.classList.toggle('soon',soon);
-  set('go',st.run?ICON.pause+'Pause':ICON.play+(done?'Brew again':idle?'Start':'Resume'),1);
-  $('reset').disabled=idle;$('next').disabled=idle||done;
-  const lock=!idle;if(memo.lock!==lock){memo.lock=lock;$('hint').hidden=!lock;for(const b of document.querySelectorAll('.step button'))b.disabled=lock;if(!lock)recipe()}
-  if(memo.row!==i+'/'+idle+done){memo.row=i+'/'+idle+done;[...$('rows').rows].forEach((r,j)=>r.classList.toggle('on',j===i&&!idle&&!done))}
-  if(memo.snd!==st.sound){memo.snd=st.sound;$('snd').setAttribute('aria-pressed',st.sound);
-    $('snd').innerHTML=`<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/>${st.sound?'<path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.5a8 8 0 0 1 0 11"/>':'<path d="M16 9.5l5 5M21 9.5l-5 5"/>'}</svg>`}
-  dot('mini',t);if(sheet?.id==='plan')dot('graph',t);
-  return{t,pouring,done,idle};
+  memo.pouring=pour&&st.run;
+  set('phase',drain?'Last step':i?`Pour ${i} of 3`:'Bloom');
+  set('cue',!st.run?'Paused':pour?(i?'Pour in slow circles':'Wet all the coffee'):drain?'Let it drain':left<=LEAD?`Pour in ${Math.max(1,Math.ceil(left))}`:`Next pour in ${Math.ceil(left)} s`);
+  set('time',mmss(t));
+  set('gl',drain?'All poured':pour||t<0?'Pour to':'Next, pour to');
+  num('grams',drain?R.total:pour||t<0?p.to:R.ph[i+1].to,'g');
+  set('gs',t<0?'to wet the coffee':pour?`${Math.floor(R.poured(t)+1e-6)} g by now`:drain&&st.run?'put the kettle down':`${p.to} g so far`);
+  PH.forEach((q,j)=>{const k=clamp((t-q.a)/(q.b-q.a),0,1).toFixed(3);if(changed('seg'+j,k))$('segs').children[j].style.setProperty('--k',k)});
+  const label=!st.run?'Resume':drain?'Dripping has stopped':'Pause';
+  if(changed('goLabel',label)){$('go').textContent=label;$('go').classList.toggle('main',label!=='Pause');fresh=Math.max(fresh,memo.once?performance.now():-1e9)}
+  if(changed('snd',st.sound)){$('snd').setAttribute('aria-pressed',st.sound);
+    $('snd').innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/>${st.sound?'<path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.5a8 8 0 0 1 0 11"/>':'<path d="M16 9.5l5 5M21 9.5l-5 5"/>'}</svg>`}
+}
+function after(){
+  const d=st.fin===null?0:st.fin-END,s=Math.abs(d);
+  set('fin',st.fin!==null?`It finished at ${mmss(st.fin)}`:st.skipped?'How long did it take?':'It ran past 4:30');
+  set('off',st.fin===null?(st.skipped?'You skipped a step, so choose the time yourself.':'Choose the brew time yourself.'):s<=15?'That is right on time.':`That is ${s} seconds ${d<0?'early':'late'}.`);
+  check('time');check('taste');num('cupg',R.cup,'g');$('see2').disabled=!(st.time&&st.taste);
+}
+function advice(){
+  if(!changed('adv',[st.time,st.taste,st.fin,st.skipped,heat()].join()))return;
+  const a=advise();
+  $('at').textContent=a.title;$('ab').textContent=a.body;$('aw').textContent=a.why||'';$('keep').textContent=a.save||'Save for next brew';
+  $('versus').innerHTML=a.art?`<span>This brew</span>${a.art[0]}<span>Next brew</span>${a.art[1]}`:'';$('versus').hidden=!a.art;
+  $('skip').hidden=!a.keep;$('skip').textContent=a.keep||'';
+}
+function allPours(){
+  if(!changed('rows',st.dose+'/'+st.ratio))return;
+  $('rows').innerHTML=R.ph.map((p,i)=>`<tr><th scope="row">${mmss(p.a)}</th>${i<4?`<td>${p.n}</td><td>to ${p.to} g</td>`:'<td colspan="2" style="text-align:left;font-size:inherit;font-weight:inherit">Drain, until about 3:00</td>'}</tr>`).join('');
+  const pts=R.ph.flatMap(p=>[[p.a,p.from],[p.end,p.to]]).concat([[END,R.total]]);
+  $('curve').setAttribute('viewBox','0 0 180 100');$('curve').setAttribute('preserveAspectRatio','none');
+  $('curve').innerHTML=`<path fill="currentColor" d="M0 100L${pts.map(([t,g])=>t.toFixed(1)+' '+(100-100*g/R.total).toFixed(1)).join('L')}L180 100Z"/>`;
 }
 
-/* ---------- The V60, drawn in a 400-unit-wide space ---------- */
-const cv=$('cv'),g=cv.getContext('2d'),CX=184,TAU=Math.PI*2;
-const RIM=94,FOOT=236,coneR=h=>lerp(33,114,h),coneY=h=>lerp(FOOT,RIM,h),FL=.21;      // h: 0 foot … 1 rim
-// Server silhouette: [y, radius], smoothed with a Catmull-Rom spline
-const PR=[[276,69],[290,62],[312,67],[352,92],[402,115],[446,125],[482,122],[506,108],[520,86]],prof=[];
-for(let i=0;i<PR.length-1;i++)for(let k=0;k<10;k++){const q=j=>PR[clamp(i+j,0,PR.length-1)],u=k/10,c=n=>.5*(2*q(0)[n]+(q(1)[n]-q(-1)[n])*u+(2*q(-1)[n]-5*q(0)[n]+4*q(1)[n]-q(2)[n])*u*u+(3*q(0)[n]-q(-1)[n]-3*q(1)[n]+q(2)[n])*u*u*u);prof.push([c(0),c(1)])}
-prof.push(PR.at(-1));
-const sR=y=>{for(let i=1;i<prof.length;i++)if(prof[i][0]>=y){const a=prof[i-1],b=prof[i];return lerp(a[1],b[1],clamp((y-a[0])/(b[0]-a[0]),0,1))}return PR.at(-1)[1]};
-// Volume below each height, so equal grams give equal volume in the glass
-const vol=[];{let v=0;for(let y=516;y>=330;y--){v+=sR(y)**2;vol.push(v)}}
-const fillY=f=>{const v=f*vol.at(-1);let i=vol.findIndex(x=>x>=v);return f<=0?518:516-Math.max(0,i)};
-const grad=(c,x0,y0,x1,y1,s)=>{const q=c.createLinearGradient(x0,y0,x1,y1);s.forEach(([o,k])=>q.addColorStop(o,k));return q};
-const oval=(c,x,y,rx,ry,a=0,b=TAU)=>c.ellipse(x,y,Math.max(0,rx),Math.max(0,ry),0,a,b);
-function serverPath(c,inset=0,top=0){c.beginPath();let first=true;
-  for(const[y,r]of prof)if(y>=top){c[first?'moveTo':'lineTo'](CX+r-inset,y);first=false}
-  oval(c,CX,520,86-inset,13-inset*.5,0,Math.PI);
-  for(let i=prof.length-1;i>=0;i--)if(prof[i][0]>=top)c.lineTo(CX-prof[i][1]+inset,prof[i][0])}
-function conePath(c,inset=0,h=1){const r=coneR(h)-inset,y=coneY(h);c.beginPath();c.moveTo(CX+r,y);c.lineTo(CX+33-inset*.7,FOOT);oval(c,CX,FOOT,33-inset*.7,7,0,Math.PI);c.lineTo(CX-r,y);oval(c,CX,y,r,r*FL,Math.PI,0)}
-
-let S=1,OX=0,OY=0,W=0,H=0,D=1,L={};
-function layer(f){const c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;const x=c.getContext('2d');x.setTransform(D*S,0,0,D*S,D*OX,D*OY);x.lineCap=x.lineJoin='round';f(x);return c}
-function size(){
-  const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;
-  W=w;H=h;D=Math.min(devicePixelRatio||1,3);cv.width=Math.round(w*D);cv.height=Math.round(h*D);
-  S=Math.min(w/400,h/515);OX=(w-400*S)/2+4*S;OY=h-556*S-Math.max(0,(h-515*S)*.22);
-  L={back:layer(drawBack),cone:layer(drawCone),ribs:layer(drawRibs),front:layer(drawFront)};
-}
-function tube(c,path,w,stops){for(const[k,col,dx=0,dy=0]of stops){c.save();c.translate(dx,dy);c.beginPath();path(c);c.lineWidth=w*k;c.strokeStyle=col;c.stroke();c.restore()}}
-
-function drawBack(c){
-  // contact shadow
-  c.save();c.translate(CX+6,533);c.scale(1,.13);let q=c.createRadialGradient(0,0,30,0,0,170);q.addColorStop(0,'rgba(8,2,0,.75)');q.addColorStop(1,'rgba(8,2,0,0)');c.fillStyle=q;c.beginPath();c.arc(0,0,170,0,TAU);c.fill();c.restore();
-  // glass handle
-  const hp=x=>{x.moveTo(CX+66,306);x.bezierCurveTo(CX+132,286,CX+186,318,CX+180,372);x.bezierCurveTo(CX+176,414,CX+150,440,CX+121,446)};
-  c.save();c.globalAlpha=.95;
-  tube(c,hp,17,[[1,'rgba(255,236,214,.42)'],[.82,'rgba(92,50,26,.9)'],[.55,'rgba(150,92,52,.55)'],[.2,'rgba(255,244,230,.75)',-2.5,-3.5],[.09,'rgba(255,214,160,.6)',4.5,4]]);c.restore();
-  // spout and body
-  c.beginPath();c.moveTo(CX-60,273);c.bezierCurveTo(CX-78,270,CX-88,263,CX-98,264);c.bezierCurveTo(CX-92,276,CX-74,284,CX-63,300);c.closePath();
-  c.fillStyle='rgba(255,232,208,.16)';c.fill();c.strokeStyle='rgba(255,243,228,.6)';c.lineWidth=1.8;c.stroke();
-  serverPath(c);c.fillStyle=grad(c,CX-125,0,CX+125,0,[[0,'rgba(255,230,200,.3)'],[.1,'rgba(255,220,185,.1)'],[.5,'rgba(30,12,4,.2)'],[.9,'rgba(255,220,185,.08)'],[1,'rgba(255,230,200,.26)']]);c.fill();
-  c.beginPath();oval(c,CX,276,69,13,Math.PI,TAU);c.strokeStyle='rgba(255,243,228,.4)';c.lineWidth=2;c.stroke();
-}
-const CER=[[0,'#b48d69'],[.1,'#dcbf9c'],[.3,'#fff3df'],[.52,'#f3dfc3'],[.78,'#cda983'],[.94,'#9a7452'],[1,'#b98f69']];
-function drawCone(c){
-  // copper collar
-  const col=(y0,r0,y1,r1)=>{c.beginPath();c.moveTo(CX-r0,y0);c.lineTo(CX-r1,y1);oval2(c,CX,y1,r1,r1*.17);c.lineTo(CX+r0,y0);oval(c,CX,y0,r0,r0*.17,0,Math.PI,true);c.closePath()};
-  const oval2=(x,cx,cy,rx,ry)=>x.ellipse(cx,cy,rx,ry,0,Math.PI,0,true);
-  col(250,63,273,67);c.fillStyle=grad(c,CX-67,0,CX+67,0,[[0,'#5b2410'],[.1,'#a9522b'],[.24,'#ffc79b'],[.34,'#e08a55'],[.55,'#b45a30'],[.76,'#7c3619'],[.9,'#d98152'],[1,'#5b2410']]);c.fill();
-  for(const[y,a,k]of[[253,.6,'#ffe0c2'],[270,.55,'#ffd2ab'],[268,.45,'#3b1406']]){c.beginPath();oval(c,CX,y,65,11,.12,Math.PI-.12);c.globalAlpha=a;c.strokeStyle=k;c.lineWidth=1.3;c.stroke();c.globalAlpha=1}
-  // ceramic flange
-  const fl=(y,r,f)=>{c.beginPath();oval(c,CX,y,r,r*.17);c.fillStyle=f;c.fill()};
-  fl(250,88,'#7f5a3c');c.fillStyle=grad(c,CX-90,0,CX+90,0,CER);c.beginPath();c.moveTo(CX-90,240);c.lineTo(CX-88,247);oval2(c,CX,247,88,15);c.lineTo(CX+90,240);c.fill();
-  fl(240,90,grad(c,CX-90,0,CX+90,0,[[0,'#d9bb97'],[.35,'#fff6e6'],[.6,'#e9d0af'],[1,'#ab8560']]));
-  c.save();c.beginPath();oval(c,CX,240,90,15.3);c.clip();c.beginPath();oval(c,CX+9,241,54,11);c.fillStyle='rgba(84,46,20,.38)';c.fill();c.restore();
-  // handle
-  const hp=x=>{x.moveTo(CX+96,124);x.bezierCurveTo(CX+150,104,CX+166,136,CX+146,166);x.bezierCurveTo(CX+130,188,CX+98,196,CX+66,190)};
-  tube(c,hp,18,[[1,'#8d6746'],[.86,'#d9ba95',-1,-1],[.55,'#f3dec1',-2,-2.5],[.2,'#fffaf0',-3,-4.5]]);
-  // inside of the cone and paper filter
-  c.beginPath();oval(c,CX,RIM,114,24);c.fillStyle=grad(c,CX-114,0,CX+114,0,[[0,'#8d6a4b'],[.5,'#cdae8a'],[1,'#e6cda9']]);c.fill();
-  c.beginPath();c.moveTo(CX-107,RIM+1);c.lineTo(CX-111,RIM-11);oval(c,CX,RIM-11,111,24,Math.PI,TAU);c.lineTo(CX+107,RIM+1);oval(c,CX,RIM+1,107,21,0,Math.PI);c.closePath();
-  c.fillStyle=grad(c,CX-111,0,CX+111,0,[[0,'#bfa284'],[.25,'#e2cdb0'],[.7,'#fff8ea'],[1,'#ead7bb']]);c.fill();
-  c.save();c.clip();for(let a=-1.45;a<1.5;a+=.17){c.beginPath();c.moveTo(CX+Math.sin(a)*111,RIM-11-Math.cos(a)*24);c.lineTo(CX+Math.sin(a+.12)*70,RIM+24);c.strokeStyle='rgba(120,80,46,.2)';c.lineWidth=1.4;c.stroke()}c.restore();
-  c.beginPath();oval(c,CX,RIM-11,111,24,Math.PI,TAU);c.strokeStyle='rgba(255,255,248,.75)';c.lineWidth=1.3;c.stroke();
-}
-function frontWall(c){const r=114;c.beginPath();c.moveTo(CX-r,RIM);c.lineTo(CX-33,FOOT);c.ellipse(CX,FOOT,33,7,0,Math.PI,0,true);c.lineTo(CX+r,RIM);c.ellipse(CX,RIM,r,24,0,0,Math.PI);c.closePath()}
-function drawRibs(c){
-  // spiral ribs, projected from the real cone surface
-  c.save();frontWall(c);c.clip();
-  for(let k=0;k<30;k++){const a0=k/30*TAU;
-    for(const[off,col,w]of[[0,'rgba(104,62,30,A)',2.6],[-.045,'rgba(255,253,244,A)',2.1]]){
-      let pv=null;for(let h=.04;h<.945;h+=.05){const a=a0+off+h*.75,cs=Math.cos(a),r=coneR(h),p=[CX+Math.sin(a)*r,coneY(h)+cs*r*FL];
-        if(pv&&cs>0){c.beginPath();c.moveTo(...pv);c.lineTo(...p);c.strokeStyle=col.replace('A',(.12+.4*Math.min(1,cs*1.6)).toFixed(2));c.lineWidth=w*(.45+.6*h);c.stroke()}pv=p}}}
-  // shading over the form
-  c.fillStyle=grad(c,CX-114,0,CX+114,0,[[0,'rgba(92,50,20,.35)'],[.2,'rgba(255,250,238,.16)'],[.34,'rgba(255,250,238,.2)'],[.62,'rgba(90,50,22,0)'],[1,'rgba(70,34,12,.5)']]);c.fillRect(0,60,400,190);
-  c.fillStyle=grad(c,0,190,0,244,[[0,'rgba(70,34,12,0)'],[1,'rgba(70,34,12,.4)']]);c.fillRect(0,190,400,60);
-  // soft window reflection
-  c.beginPath();c.moveTo(CX-78,120);c.quadraticCurveTo(CX-66,126,CX-54,128);c.lineTo(CX-26,218);c.lineTo(CX-34,214);c.closePath();c.fillStyle=grad(c,0,120,0,218,[[0,'rgba(255,255,255,.6)'],[1,'rgba(255,255,255,0)']]);c.fill();
-  c.restore();
-  // rolled rim
-  c.beginPath();oval(c,CX,RIM,114,24,0,Math.PI);c.lineWidth=8;c.strokeStyle=grad(c,CX-114,0,CX+114,0,CER);c.stroke();
-  c.beginPath();oval(c,CX,RIM-1.5,113.5,24,.5,Math.PI-.12);c.lineWidth=2.4;c.strokeStyle='rgba(255,255,250,.85)';c.stroke();
-  c.beginPath();oval(c,CX,RIM+4,114,24,.05,Math.PI-.05);c.lineWidth=1.2;c.strokeStyle='rgba(100,60,30,.35)';c.stroke();
-}
-function drawFront(c){
-  // glass edges and reflections, over the coffee
-  serverPath(c,1);c.lineWidth=2.4;c.strokeStyle=grad(c,0,276,0,530,[[0,'rgba(255,245,232,.75)'],[.5,'rgba(255,235,212,.42)'],[1,'rgba(255,240,222,.75)']]);c.stroke();
-  serverPath(c,5);c.lineWidth=1;c.strokeStyle='rgba(255,235,212,.16)';c.stroke();
-  const band=(i0,i1,y0,y1,s,al)=>{const p=prof.filter(v=>v[0]>=y0&&v[0]<=y1);c.beginPath();p.forEach(([y,r],i)=>c[i?'lineTo':'moveTo'](CX+s*r*i0,y));p.reverse().forEach(([y,r],i)=>{const k=i/(p.length-1);c.lineTo(CX+s*r*lerp(i0,i1,Math.sin(k*Math.PI)**.6),y)});c.closePath();c.fillStyle=grad(c,0,y0,0,y1,[[0,`rgba(255,255,255,${al})`],[.55,`rgba(255,250,240,${al*.45})`],[1,'rgba(255,250,240,0)']]);c.fill()};
-  band(.88,.68,304,500,-1,.62);band(.6,.55,322,440,-1,.3);band(.92,.86,330,496,1,.4);
-  c.beginPath();oval(c,CX,519,78,10,.25,Math.PI-.25);c.lineWidth=3;c.strokeStyle='rgba(255,236,212,.34)';c.stroke();
-  c.beginPath();oval(c,CX,508,84,11,.5,1.2);c.lineWidth=2.4;c.strokeStyle='rgba(255,252,244,.5)';c.stroke();
+/* ---------- The V60: V's picture, with the parts that move ---------- */
+// Inside of the server as [y, half width]; below FLOOR the bottom is half an ellipse.
+const FLOOR=1950,DEEP=197,WIDE=484,WALL=[[1250,303],[1752,437],[1870,470],[FLOOR,WIDE]];
+const half=y=>{if(y>=FLOOR)return WIDE*Math.sqrt(Math.max(0,1-((y-FLOOR)/DEEP)**2));for(let i=1;i<WALL.length;i++)if(y<=WALL[i][0]){const a=WALL[i-1],b=WALL[i];return lerp(a[1],b[1],clamp((y-a[0])/(b[0]-a[0]),0,1))}};
+// Volume below each height, so equal grams give equal volume in the glass.
+const FULL=1600,vol=[];{let v=0;for(let y=FLOOR+DEEP-2;y>=FULL;y-=2){v+=half(y)**2;vol.push(v)}}
+const fillY=f=>FLOOR+DEEP-2-2*Math.max(0,vol.findIndex(v=>v>=f*vol.at(-1)));
+const attr=(e,o)=>{for(const k in o)e.setAttribute(k,typeof o[k]==='number'?o[k].toFixed(1):o[k])};
+const drops=document.querySelectorAll('.drop');
+let clk=0,cup=0,lvl=0;
+function draw(dt,snap){
+  const on=st.stage==='brew',t=on?elapsed():0,still=calm.matches;clk+=dt;
+  const ease=snap?1:1-Math.exp(-dt*6);
+  // The filter holds the wet grounds at first; at the end they sink out of sight.
+  const dry=on?lerp(.15,-.9,clamp((t-135)/35,0,1)):-.9;
+  cup=lerp(cup,st.stage==='after'?1:on?clamp(look(R.D,t)/R.cup,0,1):0,ease);
+  lvl=lerp(lvl,dry+(1-dry)*(on?look(R.V,t)/R.vm:0),ease);
+  const y=fillY(cup),rx=half(y);
+  $('cup').style.display=cup>.004?'':'none';attr($('cupB'),{y});attr($('cupT'),{cy:y,rx,ry:rx*.226});
+  const cy=lerp(185,146,lvl),bx=lerp(330,447,lvl),by=lerp(34,60,lvl);
+  $('bed').style.display=lvl>-.8?'':'none';attr($('bed'),{cy,rx:bx,ry:by});
+  const pour=on&&memo.pouring,wx=571+(still?0:Math.sin(clk*1.7)*70);
+  $('stream').style.display=$('ring').style.display=pour?'':'none';
+  if(pour){attr($('stream'),{d:`M${wx.toFixed(1)} -250V${(cy+14).toFixed(1)}`});attr($('ring'),{cx:lerp(571,wx,.5),cy:cy+6,rx:bx*.52,ry:by*.5})}
+  // Drops fall from the dripper to the coffee: two at a time, or one when the server is nearly full.
+  const drip=on&&!still&&look(R.D,t)>.5,room=y-130-1190,n=room>420?2:1;
+  drops.forEach((e,i)=>{const k=(clk/1.1+i/n)%1;e.style.display=drip&&i<n?'':'none';e.setAttribute('transform',`translate(0 ${(1100+(room+150)*k*k).toFixed(1)})`)});
 }
 
-const puff=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),q=x.createRadialGradient(32,32,0,32,32,32);q.addColorStop(0,'rgba(255,240,224,.5)');q.addColorStop(.5,'rgba(255,236,216,.16)');q.addColorStop(1,'rgba(255,236,216,0)');x.fillStyle=q;x.fillRect(0,0,64,64);return c})();
-const BED=.44,A={lvl:BED,fill:0,flow:0,pour:0,wet:0,heat:0};let clk=0,dropAt=0,drops=[],rings=[],last=0,crumbs=[];
-for(let i=0;i<46;i++)crumbs.push([Math.random()*TAU,Math.sqrt(Math.random()),Math.random()*1.5+.7]);
-const blit=l=>{g.setTransform(1,0,0,1,0,0);g.drawImage(l,0,0);g.setTransform(D*S,0,0,D*S,D*OX,D*OY)};
-
-function scene(dt,s){
-  const t=s.t,V=look(R.V,t),free=V/R.vm,act=st.run?1:0,ease=k=>1-Math.exp(-dt*k),still=calm.matches;
-  clk+=still?0:dt;
-  const top=Math.cbrt(BED**3+(.88**3-BED**3)*free);
-  const go=(k,v,r)=>A[k]+=(v-A[k])*ease(r);
-  go('lvl',s.idle?BED:top,3.2);go('fill',look(R.D,t)/R.cup,3.2);go('wet',s.idle?0:1,2);go('heat',s.idle?.25:s.done?.7:1,1);
-  go('flow',act*look(R.Q,t)/R.qm,3.5);go('pour',act&&s.pouring?1:0,s.pouring?7:5);
-  if(!L.back)return;
-  g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);
-  g.setTransform(D*S,0,0,D*S,D*OX,D*OY);g.lineCap=g.lineJoin='round';
-
-  // amber light pooling under the glass
-  g.save();g.translate(CX,534);g.scale(1,.12);let q=g.createRadialGradient(0,0,0,0,0,190);q.addColorStop(0,`rgba(255,150,50,${.12+.4*A.fill})`);q.addColorStop(1,'rgba(255,150,50,0)');g.fillStyle=q;g.beginPath();g.arc(0,0,190,0,TAU);g.fill();g.restore();
-  blit(L.back);
-
-  /* coffee in the server */
-  const f=clamp(A.fill,0,1),sy=fillY(f*.96),sr=sR(sy)-5,sry=Math.min(sr*.15,(520-sy)*.6+3),amp=still?0:.35+A.flow*1.5,has=f>.004;
-  if(has){
-    g.save();serverPath(g,4.5);g.clip();
-    const edge=x=>Math.sqrt(Math.max(0,1-((x-CX)/sr)**2))*sry;
-    const wav=x=>(Math.sin(x*.075+clk*3.1)+.6*Math.sin(x*.13-clk*4.3))*amp;
-    g.beginPath();g.moveTo(CX-sr-6,sy);for(let x=-sr;x<=sr;x+=6)g.lineTo(CX+x,sy+edge(CX+x)+wav(CX+x)*.5);g.lineTo(CX+sr+6,sy);g.lineTo(CX+160,540);g.lineTo(CX-160,540);g.closePath();
-    g.fillStyle=grad(g,CX-125,0,CX+125,0,[[0,'#b3591b'],[.09,'#6e2d0c'],[.3,'#331306'],[.6,'#1d0a04'],[.88,'#52200a'],[.96,'#95450f'],[1,'#d27a2a']]);g.fill();
-    g.fillStyle=grad(g,0,sy,0,528,[[0,'rgba(255,140,50,.05)'],[.7,'rgba(255,130,40,.05)'],[1,'rgba(255,150,60,.42)']]);g.fillRect(40,sy,300,540-sy);
-    // surface
-    g.beginPath();for(let a=0;a<TAU;a+=.13)g.lineTo(CX+Math.cos(a)*sr,sy+Math.sin(a)*sry+wav(CX+Math.cos(a)*sr)*.5);g.closePath();
-    g.fillStyle=grad(g,CX-sr,sy-sry,CX+sr*.6,sy+sry,[[0,'#c98046'],[.28,'#7b3b16'],[.62,'#3d180a'],[1,'#8f4a1c']]);g.fill();
-    g.strokeStyle='rgba(255,186,110,.75)';g.lineWidth=1.5;g.stroke();
-    g.save();g.clip();
-    for(const r of rings){const k=r.a/1.5;g.beginPath();oval(g,r.x,sy,k*sr*r.s,k*sry*r.s);g.strokeStyle=`rgba(255,214,166,${.6*(1-k)*r.v})`;g.lineWidth=1.8*(1-k)+.4;g.stroke()}
-    // gloss
-    const sh=still?0:Math.sin(clk*.9)*5;
-    g.beginPath();oval(g,CX-sr*.4+sh,sy-sry*.3,sr*.36,sry*.2);g.fillStyle='rgba(255,244,228,.42)';g.fill();
-    g.beginPath();oval(g,CX+sr*.5-sh,sy+sry*.4,sr*.2,sry*.12);g.fillStyle='rgba(255,226,190,.26)';g.fill();
-    g.restore();g.restore();
-  }
-
-  /* stream from the dripper: a ribbon while it flows, separate drops as it thins */
-  const y0=280,land=has?sy:516,fl=A.flow,rib=clamp((fl-.2)/.18,0,1);
-  if(rib>0){const wd=1.6+3.6*fl;g.beginPath();const n=16,X=(y,sd)=>{const k=(y-y0)/(land-y0);return CX+Math.sin(y*.07-clk*9)*.8*k+sd*wd*(1-.45*k+Math.sin(y*.11-clk*16)*.1)*rib};
-    for(let i=0;i<=n;i++)g.lineTo(X(lerp(y0,land,i/n),-1),lerp(y0,land,i/n));for(let i=n;i>=0;i--)g.lineTo(X(lerp(y0,land,i/n),1),lerp(y0,land,i/n));g.closePath();
-    g.fillStyle=grad(g,CX-wd,0,CX+wd,0,[[0,'#c56e2a'],[.35,'#f0a75c'],[.55,'#7a3310'],[1,'#a04f18']]);g.fill();
-    g.beginPath();oval(g,CX,land,wd*2.2,wd*.7);g.fillStyle='rgba(255,196,128,.5)';g.fill()}
-  dropAt-=dt;
-  if(dropAt<=0){
-    if(rib<.6&&fl>.012&&!still)drops.push({y:y0,v:12,r:2+1.6*Math.min(1,fl*4)});
-    if(rib>.3&&has)rings.push({x:CX,a:0,v:.8,s:.95});
-    dropAt=rib>.3?.32:lerp(.95,.17,clamp(fl/.35,0,1));
-  }
-  g.fillStyle='#d07a34';
-  drops=drops.filter(d=>{d.v+=620*dt;d.y+=d.v*dt;if(d.y>=land){if(has)rings.push({x:CX,a:0,v:1,s:.8});return false}
-    const e=1+Math.min(.9,d.v/420);g.fillStyle='#c26c2a';g.beginPath();oval(g,CX,d.y,d.r/Math.sqrt(e),d.r*e);g.fill();g.fillStyle='rgba(255,226,186,.85)';g.beginPath();oval(g,CX-d.r*.3,d.y-d.r*.3,d.r*.25,d.r*.45);g.fill();return true});
-  rings=rings.filter(r=>(r.a+=dt)<1.5).slice(-9);
-  blit(L.front);
-
-  /* dripper */
-  blit(L.cone);
-  const lv=A.lvl,ly=coneY(lv),lr=coneR(lv)-7,lry=lr*FL,swirl=clk*1.9,px=CX+Math.cos(swirl)*lr*.34,py=ly+Math.sin(swirl)*lry*.34;
-  const jet=a=>{if(A.pour<.02)return;const yt=-OY/S-10,ye=lerp(yt,py,clamp(A.pour*1.4,0,1));g.save();g.globalAlpha=a*clamp(A.pour*2,0,1);g.beginPath();
-    const n=14,sx=px,X=(k,sd)=>sx+Math.sin(k*9-clk*11)*.7*k+sd*lerp(5.4,3.4,k);for(let i=0;i<=n;i++)g.lineTo(X(i/n,-1),lerp(yt,ye,i/n));for(let i=n;i>=0;i--)g.lineTo(X(i/n,1),lerp(yt,ye,i/n));g.closePath();
-    g.fillStyle=grad(g,sx-4.5,0,sx+4.5,0,[[0,'rgba(255,240,220,.9)'],[.3,'rgba(255,255,255,.95)'],[.6,'rgba(236,214,190,.8)'],[1,'rgba(255,246,232,.9)']]);g.fill();g.restore()};
-  const slurry=()=>{                                   // surface disc
-    g.beginPath();oval(g,CX,ly,lr,lry);
-    const wet=A.wet,q=g.createRadialGradient(px,py,2,CX,ly,lr);q.addColorStop(0,wet>.5?'#d79a5e':'#6d4122');q.addColorStop(.45,'#82481f');q.addColorStop(1,'#4c2410');g.fillStyle=q;g.fill();
-    g.save();g.clip();
-    for(const[a,r,z]of crumbs){const b=a+clk*.25*wet;g.beginPath();oval(g,CX+Math.cos(b)*r*lr*.95,ly+Math.sin(b)*r*lry*.95,z*1.5,z*.8);g.fillStyle=z>1.4?'rgba(240,196,142,.55)':'rgba(40,16,5,.6)';g.fill()}
-    if(A.pour>.1&&!still)for(let i=0;i<3;i++){const k=(clk*1.1+i/3)%1;g.beginPath();oval(g,px,py,k*46,k*46*FL);g.strokeStyle=`rgba(255,232,200,${.6*(1-k)*A.pour})`;g.lineWidth=1.6;g.stroke()}
-    g.restore();g.strokeStyle='rgba(255,214,164,.7)';g.lineWidth=1.3;g.beginPath();oval(g,CX,ly,lr,lry);g.stroke()};
-  slurry();jet(1);
-  // front wall: thin porcelain with the light behind it, so the slurry shows through
-  frontWall(g);g.fillStyle=grad(g,CX-114,0,CX+114,0,CER);g.fill();
-  g.save();g.clip();
-  conePath(g,7,lv);g.fillStyle=grad(g,0,ly-lry,0,FOOT,[[0,`rgba(176,98,42,${lerp(.4,.56,A.wet)})`],[.5,`rgba(112,54,20,${lerp(.5,.74,A.wet)})`],[1,'rgba(62,26,9,.92)']]);g.fill();
-  const bl=Math.min(lv,BED*.98),by=coneY(bl),br=coneR(bl)-7;conePath(g,7,bl);g.fillStyle=grad(g,0,by-10,0,FOOT,[[0,'rgba(58,24,8,.72)'],[1,'rgba(34,13,4,.85)']]);g.fill();
-  g.globalAlpha=.9;slurry();g.globalAlpha=1;jet(.35);
-  g.restore();
-  blit(L.ribs);
-
-  /* steam */
-  if(!still&&A.heat>.3)for(let i=0;i<7;i++){const k=(clk*.13+i/7)%1,z=50+90*k;g.globalAlpha=Math.sin(k*Math.PI)*.42*(A.heat-.25);g.drawImage(puff,CX+Math.sin(i*2.4+k*4+clk*.3)*(30+30*k)-z/2,RIM-10-k*110-z/2,z,z)}
-  g.globalAlpha=1;
-}
-
-function frame(n){
-  const dt=Math.min(.05,(n-last)/1000||0);last=n;
-  scene(dt,paint());requestAnimationFrame(frame);
-}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(st.run){wake(true);if(ac&&ac.state!=='running')ac.resume().catch(()=>{})}
-  const t=elapsed();A.fill=look(R.D,t)/R.cup;paint()});
+/* ---------- Run ---------- */
+let last=0;
+function frame(n){const dt=Math.min(.05,(n-last)/1000||0);last=n;if(st.stage==='brew'){paint();draw(dt)}requestAnimationFrame(frame)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){save();return}
+  if(stale()){home();save()}
+  if(st.run){wake();if(ac&&ac.state!=='running')ac.resume().catch(()=>{})}
+  paint();draw(0,true)});
 addEventListener('pagehide',save);
-build();recipe();paint();size();
-{const t=elapsed();A.fill=look(R.D,t)/R.cup}
-const ro=new ResizeObserver(()=>{size();mini();if(sheet?.id==='plan')graph()});ro.observe($('stage'));
-if(st.run)wake(true);
+if(stale()){home();save()}
+build();paint();
+if(st.run)wake();
 requestAnimationFrame(frame);
 if(!embedded&&isSecureContext&&'serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
