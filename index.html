@@ -241,15 +241,16 @@ const embedded=(()=>{try{return self.top!==self}catch{return true}})();
 
 /* ---------- State ---------- */
 const PH=[{n:'Bloom',a:0,b:45},{n:'Pour 1',a:45,b:75},{n:'Pour 2',a:75,b:105},{n:'Pour 3',a:105,b:135},{n:'Drain',a:135,b:180}];
-const HEAT={light:96,medium:93,dark:90};
+const HEAT={light:96,medium:93,dark:90}, COOLEST=84, COOLER='Last time: water 3 °C cooler';
 const pick=(v,list,or)=>list.includes(v)?v:or;
 // stage: setup, brew, after (the questions) or advice. at: epoch ms when last started; off: seconds banked before that, below 0 during the first countdown.
-// fin: seconds the brew took, or null when unknown. cool: degrees taken off by earlier advice. tip: the reminder on Set up.
-let st={dose:15,ratio:16,roast:'medium',sound:true,stage:'setup',run:false,at:0,off:0,fin:null,skipped:false,time:null,taste:null,cool:0,tip:''};
+// seen: the last elapsed time shown, in case the phone's clock moves back.
+// fin: seconds the brew took, or null when unknown. cool: degrees taken off by earlier advice. tip: the advice from last time, shown on Set up.
+let st={dose:15,ratio:16,roast:'medium',sound:true,stage:'setup',run:false,at:0,off:0,seen:0,fin:null,skipped:false,time:null,taste:null,cool:0,tip:''};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s){
   st.dose=clamp(Math.round(+s.dose)||15,8,40);st.ratio=clamp(Math.round((+s.ratio||16)*2)/2,12,20);
-  st.roast=pick(s.roast,['light','medium','dark'],'medium');st.sound=s.sound!==false;st.cool=clamp(+s.cool||0,0,9);st.tip=typeof s.tip==='string'?s.tip:'';
-  st.run=!!s.run;st.at=+s.at||0;st.off=clamp(+s.off||0,-LEAD,LIMIT);
+  st.roast=pick(s.roast,['light','medium','dark'],'medium');st.sound=s.sound!==false;st.cool=clamp(+s.cool||0,0,HEAT.light-COOLEST);st.tip=typeof s.tip==='string'?s.tip:'';
+  st.run=!!s.run;st.at=+s.at||0;st.off=clamp(+s.off||0,-LEAD,LIMIT);st.seen=typeof s.seen==='number'?clamp(s.seen,-LEAD,LIMIT):st.off;
   // Version 1 saved no stage: a brew under way goes on, a finished one does not.
   st.stage=pick(s.stage,['setup','brew','after','advice'],st.run||st.off>0&&st.off<END?'brew':'setup');
   st.fin=typeof s.fin==='number'?clamp(s.fin,0,LIMIT):null;st.skipped=!!s.skipped;
@@ -259,9 +260,16 @@ try{const s=JSON.parse(localStorage.getItem(KEY));if(s){
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
 // Elapsed time always comes from the clock, never from counted frames, so a locked screen costs nothing.
 const elapsed=()=>Math.min(LIMIT,st.off+(st.run?Math.max(0,Date.now()-st.at)/1000:0));
+// If the phone's clock was moved back, carry on from the last time shown instead of freezing or repeating a pour.
+function steady(){
+  if(st.run&&st.off+(Date.now()-st.at)/1000<st.seen-1){st.off=prevT=st.seen;st.at=Date.now();save()}
+  st.seen=elapsed();
+}
 // An old brew: over 35 minutes since it last started, or half a day for its questions. Either way in case the clock moved.
 const stale=()=>st.stage!=='setup'&&Math.abs(Date.now()-st.at)>(st.stage==='brew'?LIMIT+1800:43200)*1000;
-const heat=()=>HEAT[st.roast]-st.cool;
+const heat=()=>Math.max(COOLEST,HEAT[st.roast]-st.cool);
+// While earlier advice keeps the water cooler, Set up always says so and offers a way back.
+const note=()=>st.tip||(st.cool?`Water ${HEAT[st.roast]-heat()} °C cooler than usual`:'');
 
 /* ---------- Recipe ---------- */
 let R;                                        // everything derived from dose and ratio
@@ -313,7 +321,7 @@ async function wake(){                         // hold the screen awake exactly 
 
 /* ---------- Actions ---------- */
 function begin(){st.stage='brew';st.off=-LEAD;st.skipped=false;resume()}
-function resume(){st.at=Date.now();st.run=true;prevT=st.off-.001;unlock();wake()}
+function resume(){st.at=Date.now();st.seen=st.off;st.run=true;prevT=st.off-.001;unlock();wake()}
 function pause(){st.off=elapsed();st.run=false;wake()}
 function home(){st.stage='setup';st.run=false;st.off=0;wake()}
 // Skipping stays paused and stops just before the next pour, so its countdown still runs after Resume.
@@ -331,7 +339,8 @@ act('snd',()=>{st.sound=!st.sound;unlock();if(st.sound)chime([880])});
 act('see2',()=>{st.stage='advice'});
 act('keep',()=>{const a=advise();st.tip=a.tip;st.cool+=a.cool||0;home()});
 act('skip',()=>{st.tip='';home()});
-act('tipx',()=>{st.tip='';st.cool=0;$('setup').querySelector('h1').focus({preventScroll:true})});
+// Closing grind advice leaves the temperature alone. The pause keeps a double tap from also closing the temperature note under it.
+act('tipx',()=>{if(!st.tip||st.tip===COOLER)st.cool=0;st.tip='';fresh=performance.now();$('setup').querySelector('h1').focus({preventScroll:true})});
 let pours=false;
 act('see',()=>{pours=true});act('back',()=>{pours=false});
 for(const k of['roast','time','taste'])for(const e of document.getElementsByName(k))e.addEventListener('change',()=>{tap();st[k]=e.value;save();paint()});
@@ -356,7 +365,7 @@ if(embedded)$('homenote').textContent='You’re viewing this inside Claude, so a
 /* ---------- Advice ---------- */
 // One change, from how long the brew took and how it tastes. The sources for each rule are in the PRD.
 function advise(){
-  const same='Keep the coffee, water and temperature the same.',{time,taste,fin}=st;
+  const same='Keep the coffee, water and temperature the same.',{time,taste,fin,skipped}=st;
   const grind=(way,n,why,gently)=>({title:'Grind '+way,body:`Go ${n} ${way} on your grinder${gently?' and pour more gently':''}. ${same}`,why,tip:`Last time: grind ${n} ${way}${gently?', pour gently':''}`,keep:'Keep my grind',
     art:way==='finer'?[COARSE,FINE]:[FINE,COARSE]});
   if(taste==='good')return{title:'Change nothing',body:'You liked this one. Use the same grind, coffee, water and temperature again.',tip:'Last time was good. Keep it the same.',save:'Save this brew'};
@@ -365,11 +374,12 @@ function advise(){
     if(time==='ontime')return grind('finer','1 click','The timing was right but it tasted sour, so it needs a little more flavour.');
     // Late: finer up to 4:00, coarser after that, when a clogged filter is likelier. A brew with no known time counts as after 4:00.
     return fin!==null&&fin<=240?grind('finer','1 click','It ran a little late but tasted sour, so it still needs a little more flavour.')
-      :grind('coarser','1 click','It ran very late and tasted sour. The filter was probably clogged, so the water ran through unevenly.',true);
+      :grind('coarser','1 click',skipped?'It ran late and tasted sour. A clogged filter can cause that, because the water runs through unevenly.'
+        :'It ran very late and tasted sour. The filter was probably clogged, so the water ran through unevenly.',true);
   }
   if(time==='late')return grind('coarser','2 or 3 clicks','It ran late, so the water was held up in the coffee for too long.');
-  if(time==='early'&&heat()>84)return{title:'Cooler water',body:`Heat the water to ${heat()-3} °C. Keep the grind, coffee and water amount the same.`,why:'It ran through early but tasted bitter, so a finer grind could make it harsher.',
-    tip:'Last time: water 3 °C cooler',keep:'Keep my temperature',cool:3,art:[heat(),heat()-3].map(t=>`<b class="t">${t} °C</b>`)};
+  if(time==='early'&&heat()>COOLEST)return{title:'Cooler water',body:`Heat the water to ${heat()-3} °C. Keep the grind, coffee and water amount the same.`,why:'It ran through early but tasted bitter, so a finer grind could make it harsher.',
+    tip:COOLER,keep:'Keep my temperature',cool:3,art:[heat(),heat()-3].map(t=>`<b class="t">${t} °C</b>`)};
   return grind('coarser','1 click',time==='early'?'It tasted bitter, and the water is already cool, so change the grind instead.':'The timing was right but it tasted bitter, so the water picked up a little too much.');
 }
 // Coffee grounds: rough little polygons on a jittered grid, the same ones every time.
@@ -391,6 +401,7 @@ $('segs').innerHTML=PH.map(p=>`<i style="flex:${p.b-p.a}"></i>`).join('');
 const draining=t=>t>=R.ph[3].end;               // nothing left to pour
 let prevT=elapsed();
 function paint(){
+  if(st.stage==='brew')steady();
   if(st.stage==='brew'&&st.run&&elapsed()>=LIMIT){const now=Date.now()-st.at<(LIMIT-st.off+1.5)*1000;finish(null);save();if(now)chime([660,880,1320])}
   const view=pours&&st.stage==='setup'?'pours':st.stage;
   const moved=changed('view',view);
@@ -409,7 +420,7 @@ function setup(){
   num('dose',st.dose,'g');num('water',R.total,'g');set('ratio','1:'+st.ratio);num('temp',heat(),'°C');
   set('kettle',heat()>=95?'Pour it straight off the boil.':heat()>=92?'Boil it, then wait 30 to 60 seconds.':heat()>=89?'Boil it, then wait about 2 minutes.':'Boil it, then wait 3 minutes or more.');
   $('d-').disabled=st.dose<=8;$('d+').disabled=st.dose>=40;$('r-').disabled=st.ratio<=12;$('r+').disabled=st.ratio>=20;
-  $('tip').hidden=!st.tip;set('tipt',st.tip);check('roast');
+  const n=note();$('tip').hidden=!n;set('tipt',n);$('tipx').setAttribute('aria-label',!st.tip||st.tip===COOLER?'Go back to the usual temperature':'Clear the advice from last time');check('roast');
 }
 function brew(){
   const t=elapsed(),i=idx(t),p=R.ph[i],drain=draining(t),pour=t>=0&&t<p.end&&!drain,left=t<0?-t:i<4?p.b-t:0;
@@ -436,7 +447,7 @@ function after(){
   check('time');check('taste');num('cupg',R.cup,'g');$('see2').disabled=!(st.time&&st.taste);
 }
 function advice(){
-  if(!changed('adv',[st.time,st.taste,st.fin,heat()].join()))return;
+  if(!changed('adv',[st.time,st.taste,st.fin,st.skipped,heat()].join()))return;
   const a=advise();
   $('at').textContent=a.title;$('ab').textContent=a.body;$('aw').textContent=a.why||'';$('keep').textContent=a.save||'Save for next brew';
   $('versus').innerHTML=a.art?`<span>This brew</span>${a.art[0]}<span>Next brew</span>${a.art[1]}`:'';$('versus').hidden=!a.art;
@@ -482,7 +493,7 @@ function draw(dt,snap){
 /* ---------- Run ---------- */
 let last=0;
 function frame(n){const dt=Math.min(.05,(n-last)/1000||0);last=n;if(st.stage==='brew'){paint();draw(dt)}requestAnimationFrame(frame)}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)return;
+document.addEventListener('visibilitychange',()=>{if(document.hidden){save();return}
   if(stale()){home();save()}
   if(st.run){wake();if(ac&&ac.state!=='running')ac.resume().catch(()=>{})}
   paint();draw(0,true)});
