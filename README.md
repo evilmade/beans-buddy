@@ -16,6 +16,7 @@ A V60 pour-over coffee guide for home brewers. Set your dose, ratio and roast, p
 - **Suggests a water temperature** from how dark the roast is.
 - **Tells you when to pour**, with a countdown before each pour and an optional chime. The time and the target weight are the same size, and the screen turns blue while you pour.
 - **Shows the ideal pour** as an animated V60 with coffee rising in the server.
+- **Lets you pause, skip a step or start over** at any point in the brew.
 - **Suggests one change after the brew**, such as a finer grind, from how long it took and how it tastes.
 - **Installs on your Home Screen** and works offline after the first launch.
 - **Keeps time when your phone locks**, and asks the screen to stay awake while you brew.
