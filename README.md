@@ -1,23 +1,25 @@
 # Beans Buddy
 
-A V60 pour-over coffee guide for home brewers. Set your coffee dose and ratio, press Start, and Beans Buddy tells you when to pour and to what weight, from bloom to drawdown.
+A V60 pour-over coffee guide for home brewers. Set your dose, ratio and roast, press Start, and Beans Buddy tells you when to pour and to what weight, from bloom to drain. Afterwards it suggests one change for your next brew.
 
 **[Open the app](https://evilmade.github.io/beans-buddy/)**
 
 <p>
-  <img src="docs/ready.jpg" width="250" alt="Ready to brew: a ceramic V60 dripper on an empty glass server, with the timer at 0:00">
-  <img src="docs/brew.jpg" width="250" alt="Mid-brew: water pouring into the dripper, with the prompt Keep pouring to 168 g">
-  <img src="docs/plan.jpg" width="250" alt="The brew plan: a graph of water over time above a table of phases">
+  <img src="docs/ready.jpg" width="250" alt="Set up: 15 g of coffee, 240 g of water, a medium roast and water at 93 °C, beside a coral V60 on a glass server">
+  <img src="docs/brew.jpg" width="250" alt="Mid-brew on a blue screen: 1:24 on the timer, Pour to 168 g, and water streaming into the V60">
+  <img src="docs/advice.jpg" width="250" alt="Advice on a yellow screen: Grind finer, 2 or 3 clicks, with pictures of this brew’s and the next brew’s grounds">
 </p>
 
 ## Features
 
 - **Works out the water for you** from your dose (8 to 40 g) and ratio (1:12 to 1:20).
-- **Tells you when to pour**, with a countdown before each pour and an optional chime.
-- **Shows the ideal pour** as an animated V60, a running weight target and a graph of the whole brew.
+- **Suggests a water temperature** from how dark the roast is.
+- **Tells you when to pour**, with a countdown before each pour and an optional chime. The time and the target weight are the same size, and the screen turns blue while you pour.
+- **Shows the ideal pour** as an animated V60 with coffee rising in the server.
+- **Suggests one change after the brew**, such as a finer grind, from how long it took and how it tastes.
 - **Installs on your Home Screen** and works offline after the first launch.
 - **Keeps time when your phone locks**, and asks the screen to stay awake while you brew.
-- **Needs no account.** Your recipe and the brew in progress are saved only on your device.
+- **Needs no account.** Your recipe, the brew in progress and your last advice are saved only on your device.
 
 ## The recipe
 
@@ -29,7 +31,13 @@ Total water is the coffee dose multiplied by the ratio. The default is 15 g of c
 | Pour 1 | 0:45–1:15 | 40% of the water | 96 g |
 | Pour 2 | 1:15–1:45 | 70% of the water | 168 g |
 | Pour 3 | 1:45–2:15 | 100% of the water | 240 g |
-| Drawdown | 2:15–3:00 | No pour | 240 g |
+| Drain | 2:15–3:00 | No pour | 240 g |
+
+| Roast | Heat the water to |
+| --- | --- |
+| Light | 96 °C |
+| Medium | 93 °C |
+| Dark | 90 °C |
 
 You need a kitchen or coffee scale. The app shows how much you should have poured, and it can't measure what you actually pour.
 
@@ -59,6 +67,7 @@ Then open <http://localhost:8000>.
 | `manifest.json` | Name, icons and colours for the installed app |
 | `sw.js` | Service worker that keeps the app working offline |
 | `icon-*.png` | App icons |
+| `fonts/` | Sofia Sans and Sofia Sans Extra Condensed, under the [SIL Open Font License](fonts/OFL.txt) |
 | `docs/` | Screenshots for this page |
 
 The site is hosted on GitHub Pages and updates when a change reaches `main`.
