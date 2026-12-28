@@ -377,17 +377,15 @@ if(embedded)$('homenote').textContent='You’re viewing this inside Claude, so a
 /* ---------- Advice ---------- */
 // One change, from how long the brew took and how it tastes. The sources for each rule are in the PRD.
 function advise(){
-  const same='Keep the coffee, water and temperature the same.',{time,taste,fin,skipped}=st;
+  const same='Keep the coffee, water and temperature the same.',{time,taste}=st;
   const grind=(way,n,why,gently)=>({title:'Grind '+way,body:`Go ${n} ${way} on your grinder${gently?' and pour more gently':''}. ${same}`,why,tip:`Last time: grind ${n} ${way}${gently?', pour gently':''}`,keep:'Keep my grind',
     art:way==='finer'?[COARSE,FINE]:[FINE,COARSE]});
   if(taste==='good')return{title:'Change nothing',body:'You liked this one. Use the same grind, coffee, water and temperature again.',tip:'Last time was good. Keep it the same.',save:'Save this brew'};
   if(taste==='sour'){
     if(time==='early')return grind('finer','2 or 3 clicks','It ran through early and tasted sour, so the water did not pick up enough flavour.');
     if(time==='ontime')return grind('finer','1 click','The timing was right but it tasted sour, so it needs a little more flavour.');
-    // Late: finer up to 4:00, coarser after that, when a clogged filter is likelier. A brew with no known time counts as after 4:00.
-    return fin!==null&&fin<=240?grind('finer','1 click','It ran a little late but tasted sour, so it still needs a little more flavour.')
-      :grind('coarser','1 click',skipped?'It ran late and tasted sour. A clogged filter can cause that, because the water runs through unevenly.'
-        :'It ran very late and tasted sour. The filter was probably clogged, so the water ran through unevenly.',true);
+    // Late and sour: grinding finer would slow the brew even more, so let the water through more easily.
+    return grind('coarser','1 click','It ran late and tasted sour. A clogged filter can cause that, because the water runs through unevenly.',true);
   }
   if(time==='late')return grind('coarser','2 or 3 clicks','It ran late, so the water was held up in the coffee for too long.');
   if(time==='early'&&heat()>COOLEST)return{title:'Cooler water',body:`Heat the water to ${heat()-3} °C. Keep the grind, coffee and water amount the same.`,why:'It ran through early but tasted bitter, so a finer grind could make it harsher.',
