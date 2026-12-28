@@ -1,5 +1,5 @@
 // Network first, so updates show up; the cached copy is used when offline, and for page loads when the network is slow or failing.
-const CACHE = 'beans-buddy-2';
+const CACHE = 'beans-buddy-3';
 const FILES = ['./', 'manifest.json', 'icon-180.png', 'icon-192.png', 'icon-512.png',
   'fonts/sofia-sans.woff2', 'fonts/sofia-sans-extra-condensed-800.woff2'];
 self.addEventListener('install', e => {
