@@ -1,7 +1,7 @@
 {
-  "name": "Beans Buddy",
-  "short_name": "Beans Buddy",
-  "start_url": "./",
+  "name": "Buddy test",
+  "short_name": "Buddy test",
+  "start_url": "index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
