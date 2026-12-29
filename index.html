@@ -416,7 +416,7 @@ const steps=!ios?[[dots,'Open your browser’s menu',''],[plus,'Tap Add to Home 
   /Version\/.*Safari/.test(ua)&&!/FxiOS|EdgiOS/.test(ua)?[[dots,'Tap •••','Next to the address bar. Not there? Go to Share.'],[share,'Tap Share',''],...last2]:
   [[compass,'Open this page in Safari','It’s the simplest way on an iPhone.'],[share,'Tap Share','If you don’t see it, tap ••• first.'],...last2];
 $('homesteps').innerHTML=steps.map(([i,b,t])=>`<li><i aria-hidden="true">${i}</i><span><b>${b}</b>${t}</span></li>`).join('');
-function invite(){$('keepit').hidden=embedded||installed()||declined||!$('tip').hidden||!(ios||offer);$('add').hidden=installed()}
+function invite(){$('keepit').hidden=embedded||installed()||declined||!$('tip').hidden&&innerHeight<760||!(ios||offer);$('add').hidden=installed()}
 async function install(from){
   if(!offer)return sheet('home',from);
   const o=offer;offer=null;try{await o.prompt();await o.userChoice}catch{}invite();
