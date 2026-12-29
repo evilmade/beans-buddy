@@ -73,11 +73,11 @@ Then open <http://localhost:8000>.
 
 The site is hosted on GitHub Pages and updates when a change reaches `main`.
 
-## Made with AI
+## Made by people who love coffee
 
-Beans Buddy is designed and directed by [evilmade](https://github.com/evilmade), and built with the help of AI. Claude, an AI assistant, wrote the code and helped with the design and testing. evilmade makes the decisions and approves every release.
+Beans Buddy was imagined, tested, improved and approved by people who love brewing at home. AI is only the tool that helped turn their dream into a real app: Claude, an AI assistant, wrote the code and helped with the design.
 
-The brew advice isn't made up by the AI. It follows published guides:
+The brew advice follows published guides:
 
 - [Seattle Coffee Gear: how to dial in pour-over](https://www.seattlecoffeegear.com/blogs/learning-center/how-to-dial-in-pour-over)
 - [Blue Bottle: dialing in the grind](https://blog.bluebottlecoffee.com/posts/dialing-in-the-grind)

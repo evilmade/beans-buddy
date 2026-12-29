@@ -76,7 +76,7 @@ svg{display:block}
 .pms output{flex:1;text-align:center;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
 #heat{background:var(--blue);color:#fff;margin:auto -50vw 0;padding:var(--gap) 50vw max(20px,env(safe-area-inset-bottom));display:grid;gap:var(--gap)}
 #heat .row{align-items:stretch}
-#cred{align-self:center;justify-self:center;padding:0 16px;margin:-8px 0 -12px}
+#cred{align-self:center;justify-self:center;padding:0 16px;margin:-8px 0 -12px;font-size:13px;opacity:.85}
 #heat .words{flex:1;align-self:center}
 #heat .pic{flex:0 0 38%;min-height:min(236px,28vh)}
 
@@ -117,11 +117,11 @@ td:last-child{text-align:right;font-weight:800;font-size:20px}
 .steps{padding:8px 0 12px 1.3em}
 .steps li{padding:8px 0 8px 6px}
 .steps li::marker{font-weight:800}
-#credits h3{font-size:17px;font-weight:800;margin:20px 0 4px}
-#credits p{margin-top:4px}
-#credits a{color:var(--blue);font-weight:700;text-underline-offset:3px}
-#credits ul{list-style:none;margin:0;padding:0}
-#credits li a{display:flex;align-items:center;min-height:44px}
+#credits .lead{font-size:20px;font-weight:700;line-height:1.3;margin-top:8px}
+#credits .lead+p{margin-top:8px}
+#credits .fine{margin-top:24px;padding-top:16px;border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent);font-size:14px;line-height:1.7;color:color-mix(in srgb,var(--ink) 75%,var(--white))}
+#credits .fine p+p{margin-top:8px}
+#credits a{color:inherit;text-underline-offset:3px}
 #credits a:focus-visible{outline:3px solid currentColor;outline-offset:2px}
 
 @media(max-width:380px){#setup .nums{grid-template-columns:5fr 6fr;gap:0 8px}.pm{width:44px;height:44px}.pms{gap:2px}.pms output{font-size:16px}}
@@ -247,20 +247,13 @@ td:last-child{text-align:right;font-weight:800;font-size:20px}
 </section>
 <section class="sheet" id="credits" role="dialog" aria-modal="true" aria-label="Credits" hidden>
  <div class="row"><h2>Credits</h2><button class="x" id="credx" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
- <p>Beans Buddy is a free app for home brewers, by <a href="https://github.com/evilmade" target="_blank" rel="noopener">evilmade</a>.</p>
- <h3>Made with AI</h3>
- <p>Claude, an AI assistant, wrote the code and helped with the design. evilmade makes the decisions and approves every release.</p>
- <h3>Where the brew advice comes from</h3>
- <ul>
-  <li><a href="https://www.seattlecoffeegear.com/blogs/learning-center/how-to-dial-in-pour-over" target="_blank" rel="noopener">Seattle Coffee Gear</a></li>
-  <li><a href="https://blog.bluebottlecoffee.com/posts/dialing-in-the-grind" target="_blank" rel="noopener">Blue Bottle Coffee</a></li>
-  <li><a href="https://www.coffeegearhub.com/pour-over-troubleshooting/" target="_blank" rel="noopener">Coffee Gear Hub</a></li>
-  <li><a href="https://coffeechronicler.com/stalling-choking-pour-over/" target="_blank" rel="noopener">The Coffee Chronicler</a></li>
-  <li><a href="https://completehomebarista.com/problems/pour-over-failure/" target="_blank" rel="noopener">Complete Home Barista</a></li>
- </ul>
- <p>The number of clicks is a starting point, because every grinder is different.</p>
- <h3>Copyright</h3>
- <p>© 2026 evilmade. All rights reserved. The font is Sofia Sans, under the <a href="fonts/OFL.txt" target="_blank" rel="noopener">SIL Open Font License</a>.</p>
+ <p class="lead">Made by people who love coffee</p>
+ <p>Beans Buddy was imagined, tested, improved and approved by people who love brewing at home. AI is only the tool that helped turn their dream into a real app.</p>
+ <div class="fine">
+  <p>The brew advice follows guides by <a href="https://www.seattlecoffeegear.com/blogs/learning-center/how-to-dial-in-pour-over" target="_blank" rel="noopener">Seattle Coffee Gear</a>, <a href="https://blog.bluebottlecoffee.com/posts/dialing-in-the-grind" target="_blank" rel="noopener">Blue Bottle Coffee</a>, <a href="https://www.coffeegearhub.com/pour-over-troubleshooting/" target="_blank" rel="noopener">Coffee Gear Hub</a>, <a href="https://coffeechronicler.com/stalling-choking-pour-over/" target="_blank" rel="noopener">The Coffee Chronicler</a> and <a href="https://completehomebarista.com/problems/pour-over-failure/" target="_blank" rel="noopener">Complete Home Barista</a>. Every grinder is different, so take the clicks as a starting point.</p>
+  <p>Font: Sofia Sans, under the <a href="fonts/OFL.txt" target="_blank" rel="noopener">SIL Open Font License</a>.</p>
+  <p>© 2026 evilmade. All rights reserved.</p>
+ </div>
 </section>
 <label class="hap" aria-hidden="true"><input type="checkbox" switch tabindex="-1" id="hapin"></label>
 
