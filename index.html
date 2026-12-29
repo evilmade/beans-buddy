@@ -70,6 +70,11 @@ svg{display:block}
 #tip{display:flex;align-items:center;gap:8px;background:var(--yellow);border-radius:16px;padding:2px 4px 2px 16px;font-weight:700}
 #tip span{flex:1;padding:8px 0}
 #tip button{width:44px;height:44px;display:grid;place-items:center}
+#keepit{display:flex;align-items:center;gap:4px;background:var(--quiet);border-radius:16px;padding:4px 4px 4px 16px;font-weight:700;line-height:1.25}
+#keepit span{flex:1;padding:4px 0}
+#keepit .yes{min-height:44px;padding:0 18px;border-radius:12px;background:var(--ink);color:#fff;font-weight:800}
+#keepit .no{width:44px;height:44px;display:grid;place-items:center}
+@media(max-height:600px){#keepit{display:none!important}}   /* it would push Start off a small screen; All pours still has it */
 .pms{display:flex;align-items:center;gap:6px;margin-top:4px}
 .pm{width:48px;height:48px;flex:none;border-radius:50%;background:var(--quiet);font-size:27px;font-weight:700;line-height:1;touch-action:none}
 .pm:disabled{opacity:.4}
@@ -85,7 +90,7 @@ svg{display:block}
 #segs i{height:6px;border-radius:3px;background:color-mix(in srgb,currentColor 24%,transparent);overflow:hidden}
 #segs i::before{content:"";display:block;height:100%;border-radius:3px;background:currentColor;transform-origin:0 0;transform:scaleX(var(--k,0))}
 #snd{width:44px;height:44px;margin:-10px -10px -10px 0;display:grid;place-items:center}
-#snd svg,#tip svg,.x svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#snd svg,#tip svg,#keepit svg,.x svg,.steps svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .sub{min-height:1.35em}
 #brew .pic{margin-top:clamp(8px,3.5vh,34px)}
 #more .btn{min-height:48px;font-size:18px;padding:6px 8px}
@@ -114,9 +119,11 @@ td:last-child{text-align:right;font-weight:800;font-size:20px}
 .sheet h2{font-size:24px;font-weight:700}
 .x{width:44px;height:44px;border-radius:50%;background:var(--quiet);display:grid;place-items:center}
 .x svg{width:20px;height:20px}
-.steps{padding:8px 0 12px 1.3em}
-.steps li{padding:8px 0 8px 6px}
-.steps li::marker{font-weight:800}
+.steps{list-style:none;padding:12px 0 8px}
+.steps li{display:flex;align-items:center;gap:16px;padding:8px 0}
+.steps i{flex:none;width:56px;height:56px;border-radius:16px;background:var(--blue);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:800}
+.steps svg{width:28px;height:28px}
+.steps b{display:block;font-size:20px;font-weight:800;line-height:1.2}
 #credits .lead{font-size:20px;font-weight:700;line-height:1.3;margin-top:8px}
 #credits .lead+p{margin-top:8px}
 #credits .fine{margin-top:24px;padding-top:16px;border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent);font-size:14px;line-height:1.7;color:color-mix(in srgb,var(--ink) 75%,var(--white))}
@@ -152,6 +159,7 @@ td:last-child{text-align:right;font-weight:800;font-size:20px}
  <main class="screen" id="setup" hidden>
   <div class="row"><h1 tabindex="-1" style="font-size:24px;font-weight:800">Beans Buddy</h1><button class="link" id="see">See all pours</button></div>
   <div id="tip" hidden><span id="tipt"></span><button id="tipx" aria-label="Clear the advice from last time"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div>
+  <div id="keepit" hidden><span>Keep Beans Buddy on your Home Screen</span><button class="yes" id="keepyes">Add</button><button class="no" id="keepno" aria-label="Not now"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div>
   <div class="nums">
    <div><span class="label">Coffee</span><output class="num" id="dose"></output>
     <div class="pms"><button class="pm" id="d-" aria-label="Less coffee">−</button><button class="pm" id="d+" aria-label="More coffee">+</button></div></div>
@@ -242,8 +250,8 @@ td:last-child{text-align:right;font-weight:800;font-size:20px}
 <div id="shade" hidden></div>
 <section class="sheet" id="home" role="dialog" aria-modal="true" aria-label="Add to Home Screen" hidden>
  <div class="row"><h2>Add to Home Screen</h2><button class="x" id="homex" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
- <ol class="steps"><li>Open this page in Safari on your iPhone.</li><li>Tap Share. If you don’t see it, tap ••• first.</li><li>Choose Add to Home Screen. Keep Open as Web App on if it’s shown, then tap Add.</li></ol>
- <p id="homenote">It then opens full-screen, with no Safari bars, and works offline after the first launch.</p>
+ <ol class="steps" id="homesteps"></ol>
+ <p id="homenote">It then opens full-screen and works offline, like any other app.</p>
 </section>
 <section class="sheet" id="credits" role="dialog" aria-modal="true" aria-label="Credits" hidden>
  <div class="row"><h2>Credits</h2><button class="x" id="credx" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -388,11 +396,37 @@ for(const id of['d-','d+','r-','r+']){                 // tap once, or hold to r
 let opened;                                     // the open sheet and the button that gets focus back
 function sheet(id,from){opened=[id,from];$(id).hidden=$('shade').hidden=false;$(id).scrollTop=0;app.inert=true;$(id).querySelector('.x').focus({preventScroll:true})}
 function shut(){if(!opened)return;const[id,from]=opened;opened=null;$(id).hidden=$('shade').hidden=true;app.inert=false;$(from).focus({preventScroll:true})}
-for(const[from,id]of[['add','home'],['cred','credits']])$(from).addEventListener('click',()=>{tap();sheet(id,from)});
+$('cred').addEventListener('click',()=>{tap();sheet('credits','cred')});
 for(const x of['homex','credx'])$(x).addEventListener('click',()=>{tap();shut()});
 $('shade').addEventListener('click',shut);
 addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
-if(navigator.standalone||matchMedia('(display-mode:standalone)').matches)$('add').hidden=true;
+
+/* ---------- Add to Home Screen ---------- */
+// Android and desktop Chrome hand the page an install prompt, so one tap is enough. iPhone has no such thing, so the sheet shows what to tap.
+const ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua)||/Macintosh/.test(ua)&&navigator.maxTouchPoints>1;
+const installed=()=>!!navigator.standalone||matchMedia('(display-mode:standalone)').matches;
+const NO='beansbuddy.home';let offer=null,declined=false;try{declined=!!localStorage.getItem(NO)}catch{}
+const dots='<svg viewBox="0 0 24 24"><path stroke-width="3.4" d="M5 12h.01M12 12h.01M19 12h.01"/></svg>',
+  share='<svg viewBox="0 0 24 24"><path d="M12 15V3M8 6.5L12 2.8l4 3.7M8 10H6v11h12V10h-2"/></svg>',
+  plus='<svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></svg>',
+  compass='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.8 8.2l-2.2 5.4-5.4 2.2 2.2-5.4z"/></svg>';
+const last2=[[plus,'Tap Add to Home Screen','Scroll down if you don’t see it.'],['Add','Tap Add','Keep Open as Web App on.']];
+const steps=!ios?[[dots,'Open your browser’s menu',''],[plus,'Tap Add to Home Screen','It may be called Install app.']]:
+  /CriOS/.test(ua)?[[share,'Tap Share','At the top right, in the address bar.'],...last2]:
+  /Version\/.*Safari/.test(ua)&&!/FxiOS|EdgiOS/.test(ua)?[[dots,'Tap •••','Next to the address bar. Not there? Go to Share.'],[share,'Tap Share',''],...last2]:
+  [[compass,'Open this page in Safari','It’s the simplest way on an iPhone.'],[share,'Tap Share','If you don’t see it, tap ••• first.'],...last2];
+$('homesteps').innerHTML=steps.map(([i,b,t])=>`<li><i aria-hidden="true">${i}</i><span><b>${b}</b>${t}</span></li>`).join('');
+function invite(){$('keepit').hidden=embedded||installed()||declined||!$('tip').hidden||!(ios||offer);$('add').hidden=installed()}
+async function install(from){
+  if(!offer)return sheet('home',from);
+  const o=offer;offer=null;try{await o.prompt();await o.userChoice}catch{}invite();
+}
+function decline(){declined=true;try{localStorage.setItem(NO,'1')}catch{}invite();$('setup').querySelector('h1').focus({preventScroll:true})}
+$('add').addEventListener('click',()=>{tap();install('add')});
+$('keepyes').addEventListener('click',()=>{tap();install('keepyes')});
+$('keepno').addEventListener('click',()=>{tap();decline()});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();offer=e;invite()});
+addEventListener('appinstalled',()=>{offer=null;declined=true;invite()});
 if(embedded)$('homenote').textContent='You’re viewing this inside Claude, so an icon added here opens the Claude page. For the full-screen app, open evilmade.github.io/beans-buddy in Safari and add that instead.';
 
 /* ---------- Advice ---------- */
@@ -452,7 +486,7 @@ function setup(){
   num('dose',st.dose,'g');num('water',R.total,'g');set('ratio','1:'+st.ratio);num('temp',heat(),'°C');
   set('kettle',heat()>=95?'Pour it straight off the boil.':heat()>=92?'Boil it, then wait 30 to 60 seconds.':heat()>=89?'Boil it, then wait about 2 minutes.':'Boil it, then wait 3 minutes or more.');
   $('d-').disabled=st.dose<=8;$('d+').disabled=st.dose>=40;$('r-').disabled=st.ratio<=12;$('r+').disabled=st.ratio>=20;
-  const n=note();$('tip').hidden=!n;set('tipt',n);$('tipx').setAttribute('aria-label',!st.tip||st.tip===COOLER?'Go back to the usual temperature':'Clear the advice from last time');check('roast');
+  const n=note();$('tip').hidden=!n;set('tipt',n);$('tipx').setAttribute('aria-label',!st.tip||st.tip===COOLER?'Go back to the usual temperature':'Clear the advice from last time');check('roast');invite();
 }
 function brew(){
   const t=elapsed(),i=idx(t),p=R.ph[i],drain=draining(t),pour=t>=0&&t<p.end&&!drain,left=t<0?-t:i<4?p.b-t:0;
