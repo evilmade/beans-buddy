@@ -49,8 +49,8 @@ On a phone, tap **Add** in the invite on the first screen. On Android with Chrom
 The steps on an iPhone:
 
 1. Open the [app](https://evilmade.github.io/beans-buddy/) in Safari.
-2. Tap Share. If you don't see it, tap ••• first.
-3. Choose **Add to Home Screen**. Keep **Open as Web App** on if it's shown, then tap **Add**.
+2. On iOS 27, tap the menu icon at the left of the address bar, then **Share**. On iOS 26, tap ••• first. If Share is already on the bar, just tap it.
+3. Choose **Add to Home Screen**. If it isn't there, tap **View More** or scroll down. Keep **Open as Web App** on, then tap **Add**.
 
 The chime doesn't play while the phone is locked, and Safari doesn't let web apps vibrate for pour cues.
 

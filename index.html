@@ -406,15 +406,19 @@ addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
 const ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua)||/Macintosh/.test(ua)&&navigator.maxTouchPoints>1;
 const installed=()=>!!navigator.standalone||matchMedia('(display-mode:standalone)').matches;
 const NO='beansbuddy.home';let offer=null,declined=false;try{declined=!!localStorage.getItem(NO)}catch{}
-const dots='<svg viewBox="0 0 24 24"><path stroke-width="3.4" d="M5 12h.01M12 12h.01M19 12h.01"/></svg>',
+const menu='<svg viewBox="0 0 24 24"><path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h10.5"/></svg>',
+  dots='<svg viewBox="0 0 24 24"><path stroke-width="3.4" d="M5 12h.01M12 12h.01M19 12h.01"/></svg>',
   share='<svg viewBox="0 0 24 24"><path d="M12 15V3M8 6.5L12 2.8l4 3.7M8 10H6v11h12V10h-2"/></svg>',
   plus='<svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></svg>',
   compass='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.8 8.2l-2.2 5.4-5.4 2.2 2.2-5.4z"/></svg>';
-const last2=[[plus,'Tap Add to Home Screen','Scroll down if you don’t see it.'],['Add','Tap Add','Keep Open as Web App on.']];
+const last2=[[plus,'Tap Add to Home Screen','Not there? Tap View More or scroll down.'],['Add','Tap Add','Keep Open as Web App on.']];
+// Safari 27 moved Share into the menu at the left of the address bar; Safari 26 had it under •••. Before that, and in the other tab layouts, Share is on the bar.
+const safari=+(/Version\/(\d+)/.exec(ua)||[])[1]||0;
+const where=safari>=27?[[menu,'Tap the menu icon','Left of the address, in the bar. Not there? Go to Share.']]:safari===26?[[dots,'Tap •••','Next to the address bar. Not there? Go to Share.']]:[];
 const steps=!ios?[[dots,'Open your browser’s menu',''],[plus,'Tap Add to Home Screen','It may be called Install app.']]:
   /CriOS/.test(ua)?[[share,'Tap Share','At the top right, in the address bar.'],...last2]:
-  /Version\/.*Safari/.test(ua)&&!/FxiOS|EdgiOS/.test(ua)?[[dots,'Tap •••','Next to the address bar. Not there? Go to Share.'],[share,'Tap Share',''],...last2]:
-  [[compass,'Open this page in Safari','It’s the simplest way on an iPhone.'],[share,'Tap Share','If you don’t see it, tap ••• first.'],...last2];
+  /Version\/.*Safari/.test(ua)&&!/FxiOS|EdgiOS/.test(ua)?[...where,[share,'Tap Share',''],...last2]:
+  [[compass,'Open this page in Safari','It’s the simplest way on an iPhone.'],[share,'Tap Share','Not there? Tap the menu in the address bar first.'],...last2];
 $('homesteps').innerHTML=steps.map(([i,b,t])=>`<li><i aria-hidden="true">${i}</i><span><b>${b}</b>${t}</span></li>`).join('');
 function invite(){$('keepit').hidden=embedded||installed()||declined||!$('tip').hidden&&innerHeight<760||!(ios||offer);$('add').hidden=installed()}
 async function install(from){
