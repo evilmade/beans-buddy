@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Beans Buddy. Copyright (C) 2026 evilmade. All rights reserved. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -106,7 +107,7 @@ td,th{padding:min(1.45vh,12px) 0;text-align:left;font-weight:500}
 th{font-weight:800;font-size:20px;width:68px}
 td:last-child{text-align:right;font-weight:800;font-size:20px}
 
-/* ---------- Add to Home Screen ---------- */
+/* ---------- Sheets: Add to Home Screen, Credits ---------- */
 #shade{position:fixed;inset:0;z-index:8;background:rgba(42,20,16,.5)}
 .sheet{position:fixed;z-index:9;bottom:0;left:0;right:0;margin:auto;max-width:480px;max-height:92%;overflow-y:auto;border-radius:24px 24px 0 0;background:var(--white);padding:20px 24px max(24px,env(safe-area-inset-bottom))}
 .sheet h2{font-size:24px;font-weight:700}
@@ -115,6 +116,12 @@ td:last-child{text-align:right;font-weight:800;font-size:20px}
 .steps{padding:8px 0 12px 1.3em}
 .steps li{padding:8px 0 8px 6px}
 .steps li::marker{font-weight:800}
+#credits h3{font-size:17px;font-weight:800;margin:20px 0 4px}
+#credits p{margin-top:4px}
+#credits a{color:var(--blue);font-weight:700;text-underline-offset:3px}
+#credits ul{list-style:none;margin:0;padding:0}
+#credits li a{display:flex;align-items:center;min-height:44px}
+#credits a:focus-visible{outline:3px solid currentColor;outline-offset:2px}
 
 @media(max-width:380px){#setup .nums{grid-template-columns:5fr 6fr;gap:0 8px}.pm{width:44px;height:44px}.pms{gap:2px}.pms output{font-size:16px}}
 @media(max-height:700px){h1{font-size:28px}.btn{min-height:56px}#advice .body{font-size:20px}#advice h1{font-size:min(26vw,12.5vh)}#heat .pic{min-height:25vh}#heat{padding-bottom:max(16px,env(safe-area-inset-bottom))}}
@@ -193,7 +200,7 @@ td:last-child{text-align:right;font-weight:800;font-size:20px}
  </main>
 
  <main class="screen" id="pours" hidden>
-  <h1 tabindex="-1">All pours</h1>
+  <div class="row"><h1 tabindex="-1">All pours</h1><button class="link" id="cred">Credits</button></div>
   <svg id="curve" role="img" aria-label="Water poured over time, rising in four steps"></svg>
   <table><tbody id="rows"></tbody></table>
   <div class="fill"></div>
@@ -235,6 +242,23 @@ td:last-child{text-align:right;font-weight:800;font-size:20px}
  <div class="row"><h2>Add to Home Screen</h2><button class="x" id="homex" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
  <ol class="steps"><li>Open this page in Safari on your iPhone.</li><li>Tap Share. If you don’t see it, tap ••• first.</li><li>Choose Add to Home Screen. Keep Open as Web App on if it’s shown, then tap Add.</li></ol>
  <p id="homenote">It then opens full-screen, with no Safari bars, and works offline after the first launch.</p>
+</section>
+<section class="sheet" id="credits" role="dialog" aria-modal="true" aria-label="Credits" hidden>
+ <div class="row"><h2>Credits</h2><button class="x" id="credx" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ <p>Beans Buddy is a free app for home brewers, by <a href="https://github.com/evilmade" target="_blank" rel="noopener">evilmade</a>.</p>
+ <h3>Made with AI</h3>
+ <p>Claude, an AI assistant, wrote the code and helped with the design. evilmade makes the decisions and approves every release.</p>
+ <h3>Where the brew advice comes from</h3>
+ <ul>
+  <li><a href="https://www.seattlecoffeegear.com/blogs/learning-center/how-to-dial-in-pour-over" target="_blank" rel="noopener">Seattle Coffee Gear</a></li>
+  <li><a href="https://blog.bluebottlecoffee.com/posts/dialing-in-the-grind" target="_blank" rel="noopener">Blue Bottle Coffee</a></li>
+  <li><a href="https://www.coffeegearhub.com/pour-over-troubleshooting/" target="_blank" rel="noopener">Coffee Gear Hub</a></li>
+  <li><a href="https://coffeechronicler.com/stalling-choking-pour-over/" target="_blank" rel="noopener">The Coffee Chronicler</a></li>
+  <li><a href="https://completehomebarista.com/problems/pour-over-failure/" target="_blank" rel="noopener">Complete Home Barista</a></li>
+ </ul>
+ <p>The number of clicks is a starting point, because every grinder is different.</p>
+ <h3>Copyright</h3>
+ <p>© 2026 evilmade. All rights reserved. The font is Sofia Sans, under the <a href="fonts/OFL.txt" target="_blank" rel="noopener">SIL Open Font License</a>.</p>
 </section>
 <label class="hap" aria-hidden="true"><input type="checkbox" switch tabindex="-1" id="hapin"></label>
 
@@ -366,11 +390,13 @@ for(const id of['d-','d+','r-','r+']){                 // tap once, or hold to r
   for(const e of['pointerup','pointercancel','pointerleave'])b.addEventListener(e,stop);
   b.addEventListener('click',()=>{stop();if(!held){tap();go()}held=false});
 }
-function sheet(on){$('home').hidden=$('shade').hidden=!on;app.inert=on;$(on?'homex':'add').focus({preventScroll:true})}
-$('add').addEventListener('click',()=>{tap();sheet(true)});
-$('homex').addEventListener('click',()=>{tap();sheet(false)});
-$('shade').addEventListener('click',()=>sheet(false));
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('home').hidden)sheet(false)});
+let opened;                                     // the open sheet and the button that gets focus back
+function sheet(id,from){opened=[id,from];$(id).hidden=$('shade').hidden=false;$(id).scrollTop=0;app.inert=true;$(id).querySelector('.x').focus({preventScroll:true})}
+function shut(){if(!opened)return;const[id,from]=opened;opened=null;$(id).hidden=$('shade').hidden=true;app.inert=false;$(from).focus({preventScroll:true})}
+for(const[from,id]of[['add','home'],['cred','credits']])$(from).addEventListener('click',()=>{tap();sheet(id,from)});
+for(const x of['homex','credx'])$(x).addEventListener('click',()=>{tap();shut()});
+$('shade').addEventListener('click',shut);
+addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
 if(navigator.standalone||matchMedia('(display-mode:standalone)').matches)$('add').hidden=true;
 if(embedded)$('homenote').textContent='You’re viewing this inside Claude, so an icon added here opens the Claude page. For the full-screen app, open evilmade.github.io/beans-buddy in Safari and add that instead.';
 

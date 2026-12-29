@@ -73,6 +73,26 @@ Then open <http://localhost:8000>.
 
 The site is hosted on GitHub Pages and updates when a change reaches `main`.
 
+## Made with AI
+
+Beans Buddy is designed and directed by [evilmade](https://github.com/evilmade), and built with the help of AI. Claude, an AI assistant, wrote the code and helped with the design and testing. evilmade makes the decisions and approves every release.
+
+The brew advice isn't made up by the AI. It follows published guides:
+
+- [Seattle Coffee Gear: how to dial in pour-over](https://www.seattlecoffeegear.com/blogs/learning-center/how-to-dial-in-pour-over)
+- [Blue Bottle: dialing in the grind](https://blog.bluebottlecoffee.com/posts/dialing-in-the-grind)
+- [Coffee Gear Hub: pour-over troubleshooting](https://www.coffeegearhub.com/pour-over-troubleshooting/)
+- [Coffee Chronicler: stalling and choking](https://coffeechronicler.com/stalling-choking-pour-over/)
+- [Complete Home Barista: pour-over problems](https://completehomebarista.com/problems/pour-over-failure/)
+
+The number of grinder clicks and the water temperatures are starting points, because grinders and coffees differ.
+
 ## Feedback
 
 Found a bug or have an idea? [Open an issue](https://github.com/evilmade/beans-buddy/issues).
+
+## Copyright
+
+© 2026 evilmade. All rights reserved. The code is public so you can see how the app works, but it isn't licensed for reuse.
+
+The fonts in `fonts/` keep their own [SIL Open Font License](fonts/OFL.txt).
