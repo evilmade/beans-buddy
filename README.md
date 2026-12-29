@@ -42,7 +42,11 @@ Total water is the coffee dose multiplied by the ratio. The default is 15 g of c
 
 You need a kitchen or coffee scale. The app shows how much you should have poured, and it can't measure what you actually pour.
 
-## Install it on an iPhone
+## Add it to your Home Screen
+
+On a phone, tap **Add** in the invite on the first screen. On Android with Chrome, that opens the install prompt. On an iPhone, the app shows you what to tap. If you closed the invite, find it under **See all pours**, then **Add to Home Screen**.
+
+The steps on an iPhone:
 
 1. Open the [app](https://evilmade.github.io/beans-buddy/) in Safari.
 2. Tap Share. If you don't see it, tap ••• first.
