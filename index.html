@@ -76,6 +76,7 @@ svg{display:block}
 .pms output{flex:1;text-align:center;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
 #heat{background:var(--blue);color:#fff;margin:auto -50vw 0;padding:var(--gap) 50vw max(20px,env(safe-area-inset-bottom));display:grid;gap:var(--gap)}
 #heat .row{align-items:stretch}
+#cred{justify-self:center;padding:0 16px;margin:-8px 0 -12px}
 #heat .words{flex:1;align-self:center}
 #heat .pic{flex:0 0 38%;min-height:min(236px,28vh)}
 
@@ -162,6 +163,7 @@ td:last-child{text-align:right;font-weight:800;font-size:20px}
   <section id="heat" aria-label="Water temperature">
    <div class="row"><div class="words"><span class="label">Heat the water to</span><output class="num" id="temp"></output><p>No thermometer?<br><span id="kettle"></span></p></div><div class="pic" id="pic1"></div></div>
    <button class="btn main" id="start">Start</button>
+   <button class="link" id="cred">Credits</button>
   </section>
  </main>
 
@@ -200,7 +202,7 @@ td:last-child{text-align:right;font-weight:800;font-size:20px}
  </main>
 
  <main class="screen" id="pours" hidden>
-  <div class="row"><h1 tabindex="-1">All pours</h1><button class="link" id="cred">Credits</button></div>
+  <h1 tabindex="-1">All pours</h1>
   <svg id="curve" role="img" aria-label="Water poured over time, rising in four steps"></svg>
   <table><tbody id="rows"></tbody></table>
   <div class="fill"></div>
