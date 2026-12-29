@@ -74,7 +74,6 @@ svg{display:block}
 #keepit span{flex:1;padding:4px 0}
 #keepit .yes{min-height:44px;padding:0 18px;border-radius:12px;background:var(--ink);color:#fff;font-weight:800}
 #keepit .no{width:44px;height:44px;display:grid;place-items:center}
-@media(max-height:600px){#keepit{display:none!important}}   /* it would push Start off a small screen; All pours still has it */
 .pms{display:flex;align-items:center;gap:6px;margin-top:4px}
 .pm{width:48px;height:48px;flex:none;border-radius:50%;background:var(--quiet);font-size:27px;font-weight:700;line-height:1;touch-action:none}
 .pm:disabled{opacity:.4}
@@ -403,7 +402,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
 
 /* ---------- Add to Home Screen ---------- */
 // Android and desktop Chrome hand the page an install prompt, so one tap is enough. iPhone has no such thing, so the sheet shows what to tap.
-const ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua)||/Macintosh/.test(ua)&&navigator.maxTouchPoints>1;
+const mob=/iPhone|iPad|iPod/.test(navigator.userAgent), ua=mob?navigator.userAgent:'Version/27.0 Safari/604.1', ios=true;   // TEST ONLY: every computer shows the iPhone Safari steps
 const installed=()=>!!navigator.standalone||matchMedia('(display-mode:standalone)').matches;
 const NO='beansbuddy.home';let offer=null,declined=false;try{declined=!!localStorage.getItem(NO)}catch{}
 const menu='<svg viewBox="0 0 24 24"><path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h10.5"/></svg>',
@@ -420,12 +419,13 @@ const steps=!ios?[[dots,'Open your browser’s menu',''],[plus,'Tap Add to Home 
   /Version\/.*Safari/.test(ua)&&!/FxiOS|EdgiOS/.test(ua)?[...where,[share,'Tap Share',''],...last2]:
   [[compass,'Open this page in Safari','It’s the simplest way on an iPhone.'],[share,'Tap Share','Not there? Tap the menu in the address bar first.'],...last2];
 $('homesteps').innerHTML=steps.map(([i,b,t])=>`<li><i aria-hidden="true">${i}</i><span><b>${b}</b>${t}</span></li>`).join('');
-function invite(){$('keepit').hidden=embedded||installed()||declined||!$('tip').hidden&&innerHeight<760||!(ios||offer);$('add').hidden=installed()}
+function invite(){$('keepit').hidden=closed;$('add').hidden=false}   // TEST ONLY: always shown when the page opens
 async function install(from){
-  if(!offer)return sheet('home',from);
+  return sheet('home',from);
   const o=offer;offer=null;try{await o.prompt();await o.userChoice}catch{}invite();
 }
-function decline(){declined=true;try{localStorage.setItem(NO,'1')}catch{}invite();$('setup').querySelector('h1').focus({preventScroll:true})}
+let closed=false;
+function decline(){closed=true;invite();$('setup').querySelector('h1').focus({preventScroll:true})}
 $('add').addEventListener('click',()=>{tap();install('add')});
 $('keepyes').addEventListener('click',()=>{tap();install('keepyes')});
 $('keepno').addEventListener('click',()=>{tap();decline()});
