@@ -76,7 +76,7 @@ svg{display:block}
 .pms output{flex:1;text-align:center;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
 #heat{background:var(--blue);color:#fff;margin:auto -50vw 0;padding:var(--gap) 50vw max(20px,env(safe-area-inset-bottom));display:grid;gap:var(--gap)}
 #heat .row{align-items:stretch}
-#cred{justify-self:center;padding:0 16px;margin:-8px 0 -12px}
+#cred{align-self:center;justify-self:center;padding:0 16px;margin:-8px 0 -12px}
 #heat .words{flex:1;align-self:center}
 #heat .pic{flex:0 0 38%;min-height:min(236px,28vh)}
 
@@ -447,6 +447,7 @@ function paint(){
     fresh=memo.once?performance.now():-1e9;
     for(const s of document.querySelectorAll('.screen'))s.hidden=s.id!==view;
     const slot={setup:'pic1',brew:'pic2',after:'pic3'}[view];if(slot)$(slot).append($('v60'));$('v60').style.display=slot?'':'none';
+    (view==='setup'?$('heat'):$(view)).append($('cred'));   // one link, at the bottom of every screen
   }
   ({setup,brew,after,advice,pours:allPours})[view]();
   const bg=view==='advice'?'yellow':view==='brew'&&memo.pouring?'blue':'white';
