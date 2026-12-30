@@ -21,8 +21,8 @@
 @font-face{font-family:"Sofia Sans";src:url(fonts/sofia-sans.woff2) format("woff2");font-weight:1 1000;font-display:swap}
 @font-face{font-family:"Sofia Sans Extra Condensed";src:url(fonts/sofia-sans-extra-condensed-800.woff2) format("woff2");font-weight:800;font-display:swap}
 :root{color-scheme:light;--white:#fafaf8;--ink:#2a1410;--blue:#2c6e8a;--yellow:#f3bc5b;--coral:#e66e56;--quiet:#e4eced;
-  --big:min(28.5vw,13.15vh,112px);--gap:clamp(8px,2vh,18px)}
-@supports(height:1dvh){:root{--big:min(28.5vw,13.15dvh,112px)}}
+  --h:1vh;--big:min(28.5vw,calc(var(--h)*13.15),112px);--gap:clamp(6px,calc(var(--h)*1.8),18px)}
+@supports(height:1dvh){:root{--h:1dvh}}   /* the height that is really free, also between Safari's bars */
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overflow:hidden;background:var(--white);overscroll-behavior:none}
 body{color:var(--ink);font:500 17px/1.35 "Sofia Sans",system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
@@ -70,25 +70,30 @@ svg{display:block}
 #tip{display:flex;align-items:center;gap:8px;background:var(--yellow);border-radius:16px;padding:2px 4px 2px 16px;font-weight:700}
 #tip span{flex:1;padding:8px 0}
 #tip button{width:44px;height:44px;display:grid;place-items:center}
+#tip,#keepit{min-height:44px}
 #keepit{display:flex;align-items:center;gap:4px;background:var(--quiet);border-radius:16px;padding:4px 4px 4px 16px;font-weight:700;line-height:1.25}
 #keepit span{flex:1;padding:4px 0}
 #keepit .yes{min-height:44px;padding:0 18px;border-radius:12px;background:var(--ink);color:#fff;font-weight:800}
 #keepit .no{width:44px;height:44px;display:grid;place-items:center}
-@media(max-height:600px){#keepit{display:none!important}}   /* it would push Start off a small screen; All pours still has it */
-#see{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:54px;margin-top:8px;padding:6px 16px;border-radius:16px;background:var(--quiet);text-align:left;line-height:1.25}
-#see .in{display:none}
-#see small{display:block;font-size:14px}
-#see small:empty{display:none}
-#see u{flex:none;font-weight:700;text-underline-offset:3px}
+#cred{flex:none;width:44px;height:44px;margin:-8px -10px -8px 0;display:grid;place-items:center}
+#cred svg{width:26px;height:26px}
+#cred svg,.tile svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#setup .nums{margin-block:auto}
+#tiles{gap:12px}
+.tile{display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:clamp(52px,calc(var(--h)*7.6),66px);padding:4px 12px 4px 14px;border-radius:16px;background:var(--quiet);text-align:left;font-size:14px;font-weight:600;line-height:1.25}
+.tile b{display:block;font-size:19px;font-weight:800}
+.tile svg{flex:none;width:20px;height:20px}
 .pms{display:flex;align-items:center;gap:6px;margin-top:4px}
 .pm{width:48px;height:48px;flex:none;border-radius:50%;background:var(--quiet);font-size:27px;font-weight:700;line-height:1;touch-action:none}
 .pm:disabled{opacity:.4}
 .pms output{flex:1;text-align:center;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
-#heat{background:var(--blue);color:#fff;margin:auto -50vw 0;padding:var(--gap) 50vw max(20px,env(safe-area-inset-bottom));display:grid;gap:var(--gap)}
+#heat{background:var(--blue);color:#fff;margin:0 -50vw;padding:var(--gap) 50vw max(20px,env(safe-area-inset-bottom));display:grid;gap:var(--gap)}
 #heat .row{align-items:stretch}
-#cred{position:relative;z-index:2;align-self:center;justify-self:center;padding:0 16px;margin:-8px 0 -12px;font-size:13px;opacity:.85}
 #heat .words{flex:1;align-self:center}
-#heat .pic{flex:0 0 38%;min-height:min(236px,28vh)}
+#heat .pic{flex:0 0 38%;min-height:clamp(96px,calc(var(--h)*28),270px)}
+#heat p{font-size:clamp(13px,calc(var(--h)*1.95),16px);line-height:1.3}
+#mnote{font-weight:800}
+#mnote:empty{display:none}
 
 /* ---------- Brew ---------- */
 #segs{display:flex;gap:7px;padding-top:4px}
@@ -111,16 +116,17 @@ svg{display:block}
 #advice .body{font-size:22px;font-weight:800;line-height:1.25}
 #versus{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:var(--gap) 20px}
 #versus b.t{font-size:28px;font-weight:700}
-#versus svg{width:100%;height:auto}
+#versus svg{width:100%;height:auto;max-height:calc(var(--h)*6.8)}
+#advice{--gap:clamp(5px,calc(var(--h)*1.6),18px)}
 #methods span{font-size:min(16px,4.1vw)}
 #mline{font-size:20px;font-weight:700;line-height:1.3}
 #msrc{margin-top:4px;min-height:1.35em}
 #msrc a{color:inherit;text-underline-offset:3px;display:inline-block;padding:6px 0;margin:-6px 0}
-#back{position:sticky;bottom:0;z-index:1;box-shadow:0 0 0 10px var(--white)}
-#curve{width:100%;height:min(120px,15vh);color:var(--blue)}
-@media(max-width:860px) and (max-height:780px){#curve{height:11vh}}
+#pours{gap:clamp(4px,calc(var(--h)*1.6),18px)}
+#graph{display:flex;flex-direction:column;gap:var(--gap)}
+#curve{flex:1 1 0;width:100%;height:0;min-height:20px;max-height:230px;color:var(--blue)}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-td,th{padding:min(.95vh,9px) 0;text-align:left;font-weight:500}
+td,th{padding:clamp(1px,calc(var(--h)*.95),9px) 0;text-align:left;font-weight:500}
 th{font-weight:800;font-size:20px;width:68px}
 td:last-child{text-align:right;font-weight:800;font-size:20px}
 
@@ -135,24 +141,20 @@ td:last-child{text-align:right;font-weight:800;font-size:20px}
 .steps i{flex:none;width:56px;height:56px;border-radius:16px;background:var(--blue);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:800}
 .steps svg{width:28px;height:28px}
 .steps b{display:block;font-size:20px;font-weight:800;line-height:1.2}
+.tall{flex-direction:column}
+.tall span{display:flex;justify-content:space-between;padding:0 16px;min-height:52px;font-size:19px}
+.tall i{font-style:normal;font-weight:500}
 #credits .lead{font-size:20px;font-weight:700;line-height:1.3;margin-top:8px}
 #credits .lead+p{margin-top:8px}
 #credits .fine{margin-top:24px;padding-top:16px;border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent);font-size:14px;line-height:1.7;color:color-mix(in srgb,var(--ink) 75%,var(--white))}
 #credits .fine p+p{margin-top:8px}
+#credits .btn{margin-top:16px}
 #credits a{color:inherit;text-underline-offset:3px}
 #credits a:focus-visible{outline:3px solid currentColor;outline-offset:2px}
 
-@media(max-width:380px){#setup .nums{grid-template-columns:5fr 6fr;gap:0 8px}.pm{width:44px;height:44px}.pms{gap:2px}.pms output{font-size:16px}}
-/* The pour method takes room, so on shorter screens its label moves inside the button, and the title gives way to a banner. */
-@media(max-height:820px){
-  #meth>.label{display:none}#see{margin-top:0;min-height:48px;padding-block:4px}#see .in{display:inline;margin-right:8px}
-}
-@media(max-height:860px){
-  #setup>.row:has(~#tip:not([hidden]),~#keepit:not([hidden])){position:absolute;clip-path:inset(50%)}
-}
-@media(max-height:780px){#heat .pic{flex-basis:32%;min-height:20vh}#heat p{font-size:16px}#setup{--gap:clamp(8px,1.5vh,18px)}}
-@media(max-height:600px){#setup>.row{position:absolute;clip-path:inset(50%)}#heat{--big:15vw}}
-@media(max-height:700px){h1{font-size:28px}.btn{min-height:56px}#advice .body{font-size:20px}#advice h1{font-size:min(26vw,12.5vh)}#heat .pic{min-height:20vh}#heat{padding-bottom:max(16px,env(safe-area-inset-bottom))}}
+@media(max-width:380px){#setup .nums{grid-template-columns:5fr 6fr;gap:0 8px}.pm{width:44px;height:44px}.pms{gap:2px}.pms output{font-size:16px}#setup .label{font-size:15px;white-space:nowrap}.tile{padding:4px 8px 4px 12px}.tile b{font-size:17px}}
+@media(max-height:620px){:root{--big:min(28.5vw,calc(var(--h)*10.6),112px)}.screen{padding-top:max(12px,env(safe-area-inset-top))}#heat .pic{min-height:92px}#credits{padding-top:12px;padding-bottom:max(12px,env(safe-area-inset-bottom))}#credits .fine{font-size:13px;line-height:1.42;margin-top:12px;padding-top:10px}#pours h1{font-size:24px}#mline{font-size:17px}td,th{font-size:16px!important;line-height:1.2}#advice .body{font-size:18px}#advice h1{font-size:min(24vw,11vh)}#advice #aw{font-size:15px;line-height:1.25}#advice .btn{min-height:48px}#advice .bare{min-height:44px}#versus svg{max-height:calc(var(--h)*5)}#pours .btn{min-height:50px}}
+@media(max-height:700px){h1{font-size:28px}.btn{min-height:56px}#advice .body{font-size:20px}#advice h1{font-size:min(26vw,12.5vh)}#heat{padding-bottom:max(16px,env(safe-area-inset-bottom))}}
 
 /* On its side, the picture moves next to the words. */
 @media(max-height:480px) and (orientation:landscape){
@@ -169,6 +171,50 @@ td:last-child{text-align:right;font-weight:800;font-size:20px}
   #brew{--big:min(15vw,23vh,112px);padding-bottom:max(12px,env(safe-area-inset-bottom))}
   #brew .btn{min-height:44px;padding-block:4px}
 }
+/* The other screens split in two as well, so nothing has to scroll. */
+@media(max-height:480px) and (orientation:landscape){
+  #setup,#pours,#after,#advice{display:grid;grid-template-columns:1fr 1fr;column-gap:32px;--gap:clamp(4px,1.8vh,8px);padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom))}
+  #setup>*,#pours>*,#advice>*{grid-column:1}
+  #setup{--big:min(13vw,20vh,96px);grid-template-rows:auto auto 1fr auto}
+  #setup .nums{grid-row:3;align-self:center;margin:0}
+  #tiles{grid-row:4}
+  .pm{width:44px;height:44px}
+  #setup .pms{gap:2px}
+  .pms output{font-size:16px}
+  #setup .nums{grid-template-columns:4fr 5fr;gap:0 8px}
+  #setup #heat{grid-area:1/2/5/3;margin:calc(-1*max(12px,env(safe-area-inset-top))) -50vw calc(-1*max(12px,env(safe-area-inset-bottom))) 0;padding:max(16px,env(safe-area-inset-top)) 50vw max(12px,env(safe-area-inset-bottom)) 24px;grid-template-rows:1fr auto}
+  #heat .pic{min-height:0}
+  #pours{grid-template-rows:auto auto auto 1fr}
+  #pours #graph{grid-area:1/2/5/3;gap:4px}
+  #curve{max-height:none}
+  #pours #back{grid-row:4;align-self:end}
+  td,th{padding:0;font-size:16px!important}
+  #after{grid-template-rows:auto auto 1fr}
+  #after h1{grid-column:1/3}
+  #after .fill{min-height:0;height:100%;margin:0;--big:min(13vw,20vh,90px)}
+  #after .btn{align-self:end}
+  #advice{grid-template-rows:auto auto auto auto 1fr auto auto}
+  #advice h1{font-size:min(11vw,20vh,90px);grid-row:2/4}
+  #advice .body{font-size:clamp(16px,5vh,20px);grid-row:4/8}
+  #advice #versus{grid-area:1/2/3/3;gap:6px 16px}
+  #versus svg{max-height:12vh}
+  #advice #aw{grid-area:3/2/6/3;font-size:15px;line-height:1.3}
+  #advice .fill{display:none}
+  #advice #keep{grid-area:6/2/7/3;min-height:46px}
+  #advice #skip{grid-area:7/2/8/3;min-height:44px}
+  .sheet{max-width:min(760px,96%);max-height:100%;padding-top:12px;padding-bottom:max(14px,env(safe-area-inset-bottom))}
+  .steps{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;padding:4px 0}
+  .steps li{padding:5px 0}
+  .steps i{width:48px;height:48px}
+  .steps b{font-size:18px}
+  .tall{flex-direction:row}
+  #credits fieldset{position:absolute;top:4px;left:150px;width:260px}
+  #credits .lead{margin-top:14px}
+  #methods span{font-size:clamp(12px,1.9vw,16px)}
+  #credits .btn{min-height:46px;margin-top:10px}
+  #credits .fine{font-size:13px;line-height:1.45;margin-top:10px;padding-top:8px}
+}
+@media(max-width:600px) and (max-height:480px) and (orientation:landscape){.pm{width:40px;height:40px}#setup .nums{grid-template-columns:2fr 3fr;gap:0 6px}.tile{padding:2px 6px 2px 10px}.tile b{font-size:16px}#tiles{gap:8px}#setup .label{font-size:14px;white-space:nowrap}#methods span{font-size:12px}}
 @media(max-height:340px) and (orientation:landscape){#brew{--big:19vh;--gap:5px;padding-top:10px}}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
 </style>
@@ -177,23 +223,22 @@ td:last-child{text-align:right;font-weight:800;font-size:20px}
 <div id="app">
 
  <main class="screen" id="setup" hidden>
-  <div class="row"><h1 tabindex="-1" style="font-size:24px;font-weight:800">Beans Buddy</h1></div>
+  <div class="row"><h1 tabindex="-1" style="font-size:24px;font-weight:800">Beans Buddy</h1><button id="cred" aria-label="Credits"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.2M12 7.7h.01"/></svg></button></div>
   <div id="tip" hidden><span id="tipt"></span><button id="tipx" aria-label="Clear the advice from last time"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div>
-  <div id="keepit" hidden><span>Keep Beans Buddy on your Home Screen</span><button class="yes" id="keepyes">Add</button><button class="no" id="keepno" aria-label="Not now"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div>
+  <div id="keepit" hidden><span>Add to Home Screen</span><button class="yes" id="keepyes">Add</button><button class="no" id="keepno" aria-label="Not now"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div>
   <div class="nums">
-   <div><span class="label">Coffee</span><output class="num" id="dose"></output>
+   <div><span class="label" id="dlabel">Coffee</span><output class="num" id="dose"></output>
     <div class="pms"><button class="pm" id="d-" aria-label="Less coffee">−</button><button class="pm" id="d+" aria-label="More coffee">+</button></div></div>
    <div><span class="label">Water</span><output class="num" id="water"></output>
     <div class="pms"><button class="pm" id="r-" aria-label="Lower ratio, less water">−</button><output id="ratio"></output><button class="pm" id="r+" aria-label="Higher ratio, more water">+</button></div></div>
   </div>
-  <fieldset><legend>How dark is the roast?</legend>
-   <div class="choice"><label><input type="radio" name="roast" value="light"><span>Light</span></label><label><input type="radio" name="roast" value="medium"><span>Medium</span></label><label><input type="radio" name="roast" value="dark"><span>Dark</span></label></div></fieldset>
-  <div id="meth"><span class="label" aria-hidden="true">Pour method</span>
-   <button id="see"><span><span class="in" aria-hidden="true">Pour method</span><b id="mname"></b><small id="mnote"></small></span><u aria-hidden="true">Change</u></button></div>
+  <div class="two" id="tiles">
+   <button class="tile" id="roast"><span>Roast<b id="rname"></b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button>
+   <button class="tile" id="see"><span>Pour method<b id="mname"></b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button>
+  </div>
   <section id="heat" aria-label="Water temperature">
-   <div class="row"><div class="words"><span class="label">Heat the water to</span><output class="num" id="temp"></output><p>No thermometer?<br><span id="kettle"></span></p></div><div class="pic" id="pic1"></div></div>
+   <div class="row"><div class="words"><span class="label">Heat the water to</span><output class="num" id="temp"></output><p id="mnote"></p><p>No thermometer? <span id="kettle"></span></p></div><div class="pic" id="pic1"></div></div>
    <button class="btn main" id="start">Start</button>
-   <button class="link" id="cred">Credits</button>
   </section>
  </main>
 
@@ -234,12 +279,9 @@ td:last-child{text-align:right;font-weight:800;font-size:20px}
  <main class="screen" id="pours" hidden>
   <h1 tabindex="-1">Pour method</h1>
   <fieldset><legend class="sr">Pour method</legend><div class="choice" id="methods"></div></fieldset>
-  <div id="about" aria-live="polite"><p id="mline"></p><p id="msrc"></p></div>
-  <svg id="curve" role="img"></svg>
-  <table><tbody id="rows"></tbody></table>
-  <div class="fill"></div>
-  <button class="btn bare" id="add">Add to Home Screen</button>
-  <button class="btn" id="back">Back to setup</button>
+  <div aria-live="polite"><p id="mline"></p><p id="msrc"></p></div>
+  <div class="fill" id="graph"><svg id="curve" role="img"></svg><table><tbody id="rows"></tbody></table></div>
+  <button class="btn" id="back">Done</button>
  </main>
 </div>
 
@@ -277,16 +319,26 @@ td:last-child{text-align:right;font-weight:800;font-size:20px}
  <ol class="steps" id="homesteps"></ol>
  <p id="homenote">It then opens full-screen and works offline, like any other app.</p>
 </section>
+<section class="sheet" id="roasts" role="dialog" aria-modal="true" aria-label="Roast" hidden>
+ <div class="row"><h2>How dark is the roast?</h2><button class="x" id="roastx" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ <fieldset><legend class="sr">Roast</legend><div class="choice tall"><label><input type="radio" name="roast" value="light"><span>Light<i id="t-light"></i></span></label><label><input type="radio" name="roast" value="medium"><span>Medium<i id="t-medium"></i></span></label><label><input type="radio" name="roast" value="dark"><span>Dark<i id="t-dark"></i></span></label></div></fieldset>
+</section>
 <section class="sheet" id="credits" role="dialog" aria-modal="true" aria-label="Credits" hidden>
  <div class="row"><h2>Credits</h2><button class="x" id="credx" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
- <p class="lead">Made by people who love coffee</p>
- <p>Beans Buddy was imagined, tested, improved and approved by people who love brewing at home. AI is only the tool that helped turn their dream into a real app.</p>
- <div class="fine">
-  <p>The brew advice follows guides by <a href="https://www.seattlecoffeegear.com/blogs/learning-center/how-to-dial-in-pour-over" target="_blank" rel="noopener">Seattle Coffee Gear</a>, <a href="https://blog.bluebottlecoffee.com/posts/dialing-in-the-grind" target="_blank" rel="noopener">Blue Bottle Coffee</a>, <a href="https://www.coffeegearhub.com/pour-over-troubleshooting/" target="_blank" rel="noopener">Coffee Gear Hub</a>, <a href="https://coffeechronicler.com/stalling-choking-pour-over/" target="_blank" rel="noopener">The Coffee Chronicler</a> and <a href="https://completehomebarista.com/problems/pour-over-failure/" target="_blank" rel="noopener">Complete Home Barista</a>. Every grinder is different, so take the clicks as a starting point.</p>
+ <fieldset><legend class="sr">Show</legend><div class="choice"><label><input type="radio" name="part" value="about" checked><span>About</span></label><label><input type="radio" name="part" value="sources"><span>Sources</span></label></div></fieldset>
+ <div id="about">
+  <p class="lead">Made by people who love coffee</p>
+  <p>Beans Buddy was imagined, tested, improved and approved by people who love brewing at home. AI is only the tool that helped turn their dream into a real app.</p>
+  <button class="btn" id="add">Add to Home Screen</button>
+  <div class="fine">
+   <p>Font: Sofia Sans, under the <a href="fonts/OFL.txt" target="_blank" rel="noopener">SIL Open Font License</a>.</p>
+   <p>© 2026 evilmade. All rights reserved.</p>
+  </div>
+ </div>
+ <div id="sources" class="fine" hidden>
   <p><b>Where the recipes come from</b><br>The Hoffmann, Hedrick and Kasuya methods are based on recipes their authors have shared publicly: <a href="https://www.youtube.com/watch?v=1oB1oDrDkHM" target="_blank" rel="noopener">James Hoffmann’s video</a>, <a href="https://www.youtube.com/watch?v=PNFVCmxBjQQ" target="_blank" rel="noopener">Lance Hedrick’s video</a> and <a href="https://hario.co.uk/blogs/hario-ambassadors/hario-v60-recipe-interview-with-hario-ambassador-tetsu-kasuya" target="_blank" rel="noopener">Tetsu Kasuya’s interview with HARIO</a>. We adapted them for this app in our own words, so any mistakes are ours.</p>
   <p>Beans Buddy is an independent project. We are not in contact with the authors, and they have not reviewed, approved or endorsed it.</p>
-  <p>Font: Sofia Sans, under the <a href="fonts/OFL.txt" target="_blank" rel="noopener">SIL Open Font License</a>.</p>
-  <p>© 2026 evilmade. All rights reserved.</p>
+  <p>The brew advice follows guides by <a href="https://www.seattlecoffeegear.com/blogs/learning-center/how-to-dial-in-pour-over" target="_blank" rel="noopener">Seattle Coffee Gear</a>, <a href="https://blog.bluebottlecoffee.com/posts/dialing-in-the-grind" target="_blank" rel="noopener">Blue Bottle Coffee</a>, <a href="https://www.coffeegearhub.com/pour-over-troubleshooting/" target="_blank" rel="noopener">Coffee Gear Hub</a>, <a href="https://coffeechronicler.com/stalling-choking-pour-over/" target="_blank" rel="noopener">The Coffee Chronicler</a> and <a href="https://completehomebarista.com/problems/pour-over-failure/" target="_blank" rel="noopener">Complete Home Barista</a>. Every grinder is different, so take the clicks as a starting point.</p>
  </div>
 </section>
 <label class="hap" aria-hidden="true"><input type="checkbox" switch tabindex="-1" id="hapin"></label>
@@ -316,7 +368,7 @@ const METHODS={
     ratio:15,dose:[12,20],end:150,ok:[120,150],off:[120,150],
     names:['Bloom','Second bloom','Main pour'],rows:['Bloom','Second bloom','Pour, quite fast'],
     pours:[[WET,0,{x:3},[7,6,12]],['Wet it all again',30,{x:6},[7,6,12]],['Pour fast in the centre',60,1,[10,8,24]]]},
-  kasuya:{tab:'Kasuya',name:'Tetsu Kasuya',line:'Four small pours for a sweeter cup. Grind coarser than usual.',note:'Grind coarser than usual',lift:true,
+  kasuya:{tab:'Kasuya',name:'Tetsu Kasuya',line:'Four small pours for a sweeter cup. Grind coarser than usual.',note:'Grind coarser than usual.',lift:true,
     src:['Tetsu Kasuya’s 4:6 method','https://hario.co.uk/blogs/hario-ambassadors/hario-v60-recipe-interview-with-hario-ambassador-tetsu-kasuya'],
     ratio:15,dose:[12,25],end:210,ok:[195,225],off:[210,210],
     pours:[[WET,0,1/6,[4,8,16]],small(45,.4),small(90,.6),small(130,.8),small(160,1)]}
@@ -467,7 +519,11 @@ let opened;                                     // the open sheet and the button
 function sheet(id,from){opened=[id,from];$(id).hidden=$('shade').hidden=false;$(id).scrollTop=0;app.inert=true;$(id).querySelector('.x').focus({preventScroll:true})}
 function shut(){if(!opened)return;const[id,from]=opened;opened=null;$(id).hidden=$('shade').hidden=true;app.inert=false;$(from).focus({preventScroll:true})}
 $('cred').addEventListener('click',()=>{tap();sheet('credits','cred')});
-for(const x of['homex','credx'])$(x).addEventListener('click',()=>{tap();shut()});
+$('roast').addEventListener('click',()=>{tap();sheet('roasts','roast')});
+// A tap on a roast picks it and closes the sheet; arrow keys (no detail) only move the choice.
+for(const e of document.getElementsByName('roast'))e.addEventListener('click',v=>{if(v.detail)setTimeout(shut,160)});
+for(const e of document.getElementsByName('part'))e.addEventListener('change',()=>{for(const k of['about','sources'])$(k).hidden=k!==e.value});
+for(const x of['homex','credx','roastx'])$(x).addEventListener('click',()=>{tap();shut()});
 $('shade').addEventListener('click',shut);
 addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
 
@@ -490,13 +546,13 @@ const steps=!ios?[[dots,'Open your browser’s menu',''],[plus,'Tap Add to Home 
   /Version\/.*Safari/.test(ua)&&!/FxiOS|EdgiOS/.test(ua)?[...where,[share,'Tap Share',''],...last2]:
   [[compass,'Open this page in Safari','It’s the simplest way on an iPhone.'],[share,'Tap Share','Not there? Tap the menu in the address bar first.'],...last2];
 $('homesteps').innerHTML=steps.map(([i,b,t])=>`<li><i aria-hidden="true">${i}</i><span><b>${b}</b>${t}</span></li>`).join('');
-function invite(){$('keepit').hidden=embedded||installed()||declined||!$('tip').hidden&&innerHeight<960||!(ios||offer);$('add').hidden=installed()}
+function invite(){$('keepit').hidden=embedded||installed()||declined||!$('tip').hidden||!(ios||offer);$('add').hidden=installed()}
 async function install(from){
   if(!offer)return sheet('home',from);
   const o=offer;offer=null;try{await o.prompt();await o.userChoice}catch{}invite();
 }
 function decline(){declined=true;try{localStorage.setItem(NO,'1')}catch{}invite();$('setup').querySelector('h1').focus({preventScroll:true})}
-$('add').addEventListener('click',()=>{tap();install('add')});
+$('add').addEventListener('click',()=>{tap();shut();install('cred')});
 $('keepyes').addEventListener('click',()=>{tap();install('keepyes')});
 $('keepno').addEventListener('click',()=>{tap();decline()});
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();offer=e;invite()});
@@ -546,7 +602,6 @@ function paint(){
     fresh=memo.once?performance.now():-1e9;
     for(const s of document.querySelectorAll('.screen'))s.hidden=s.id!==view;
     const slot={setup:'pic1',brew:'pic2',after:'pic3'}[view];if(slot)$(slot).append($('v60'));$('v60').style.display=slot?'':'none';
-    (view==='setup'?$('heat'):$(view)).append($('cred'));   // one link, at the bottom of every screen
   }
   ({setup,brew,after,advice,pours:allPours})[view]();
   const bg=view==='advice'?'yellow':view==='brew'&&memo.pouring?'blue':'white';
@@ -558,9 +613,9 @@ function setup(){
   num('dose',st.dose,'g');num('water',R.total,'g');set('ratio','1:'+ +st.ratio.toFixed(1));num('temp',heat(),'°C');
   set('kettle',heat()>=95?'Pour it straight off the boil.':heat()>=92?'Boil it, then wait 30 to 60 seconds.':heat()>=89?'Boil it, then wait about 2 minutes.':'Boil it, then wait 3 minutes or more.');
   const m=way(),[lo,hi]=m.dose;$('d-').disabled=st.dose<=lo;$('d+').disabled=st.dose>=hi;
-  const about=[m.note,m.src&&(st.dose<=lo||st.dose>=hi)&&`For ${lo} to ${hi} g`].filter(Boolean).join('. ');
-  set('mname',m.name);set('mnote',about);if(changed('mlabel',m.name+about))$('see').setAttribute('aria-label',`Pour method: ${m.name}. ${about?about+'. ':''}Change`);
-  $('r-').disabled=st.ratio<=12;$('r+').disabled=st.ratio>=20;
+  set('dlabel',m.src&&st.dose>=hi?`Coffee, max ${hi} g`:m.src&&st.dose<=lo?`Coffee, min ${lo} g`:'Coffee');
+  set('mname',m.tab);set('mnote',m.note||'');set('rname',{light:'Light',medium:'Medium',dark:'Dark'}[st.roast]);
+  for(const k in HEAT)set('t-'+k,Math.max(COOLEST,HEAT[k]-st.cool)+' °C');
   const n=note();$('tip').hidden=!n;set('tipt',n);$('tipx').setAttribute('aria-label',!st.tip||st.tip===COOLER?'Go back to the usual temperature':'Clear the advice from last time');check('roast');invite();
 }
 function brew(){

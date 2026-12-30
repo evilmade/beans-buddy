@@ -39,7 +39,7 @@ Total water is the coffee dose multiplied by the ratio. The default is 15 g of c
 
 ### James Hoffmann, Lance Hedrick and Tetsu Kasuya
 
-The amounts below are for 15 g of coffee. Choose a method under **Pour method** on the first screen.
+The amounts below are for 15 g of coffee. Tap **Pour method** on the first screen to choose one.
 
 | Method | Pour up to | Done at | Coffee |
 | --- | --- | --- | --- |
@@ -63,7 +63,7 @@ You need a kitchen or coffee scale. The app shows how much you should have poure
 
 ## Add it to your Home Screen
 
-On a phone, tap **Add** in the invite on the first screen. On Android with Chrome, that opens the install prompt. On an iPhone, the app shows you what to tap. If you closed the invite, find it under **Pour method**, then **Add to Home Screen**.
+On a phone, tap **Add** in the invite on the first screen. On Android with Chrome, that opens the install prompt. On an iPhone, the app shows you what to tap. If you closed the invite, tap the **i** at the top of the first screen, then **Add to Home Screen**.
 
 The steps on an iPhone:
 
