@@ -86,6 +86,8 @@ svg{display:block}
 .pms{display:flex;align-items:center;gap:6px;margin-top:4px}
 .pm{width:48px;height:48px;flex:none;border-radius:50%;background:var(--quiet);font-size:27px;font-weight:700;line-height:1;touch-action:none}
 .pm:disabled{opacity:.4}
+.pms{min-height:44px}
+.pms output.own{text-align:left}
 .pms output{flex:1;text-align:center;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
 #heat{background:var(--blue);color:#fff;margin:0 -50vw;padding:var(--gap) 50vw max(20px,env(safe-area-inset-bottom));display:grid;gap:var(--gap)}
 #heat .row{align-items:stretch}
@@ -353,41 +355,42 @@ const embedded=(()=>{try{return self.top!==self}catch{return true}})();
 /* ---------- State ---------- */
 // Each pour is [name, start in seconds, how much is in by its end, seconds it takes, then swirl?].
 // Up to 1 the amount is a share of the water; {x:2} is twice the coffee. The time is fixed, or [grams a second, least, most].
-// ratio: the author's own. dose: the range the recipe is made for. end: when it should be done; ok: what counts as on time, counted from off.
+// ratio: the author's own, fixed; only Standard (no src) lets the brewer change it. end: when it should be done; ok: what counts as on time, counted from off.
 const thirds=(a,to)=>['Pour in slow circles',a,to,[4.5,18,26]], small=(a,to)=>['Pour in slow circles',a,to,[4.5,8,24]], WET='Wet all the coffee';
 const METHODS={
   standard:{tab:'Standard',name:'Standard',line:'The usual Beans Buddy brew. Start here.',
-    ratio:16,dose:[8,40],end:180,ok:[165,195],off:[180,180],drain:135,
+    ratio:16,end:180,ok:[165,195],off:[180,180],drain:135,
     pours:[[WET,0,{x:2},[4,8,16]],thirds(45,.4),thirds(75,.7),thirds(105,1)]},
   hoffmann:{tab:'Hoffmann',name:'James Hoffmann',line:'One cup in small, even pours, with two gentle swirls.',
     src:['James Hoffmann’s one-cup V60','https://www.youtube.com/watch?v=1oB1oDrDkHM'],
-    ratio:50/3,dose:[12,18],end:180,ok:[165,195],off:[180,180],
-    pours:[[WET,0,.2,10,1],['Pour in slow circles',45,.4,15],['Pour in slow circles',70,.6,10],['Pour in slow circles',90,.8,10],['Pour in slow circles',110,1,10,1]]},
+    ratio:50/3,end:180,ok:[165,195],off:[180,180],
+    // Up to 18 g the pours take the author's 10 or 15 seconds. Above that they get longer, but still end before the next one.
+    pours:[[WET,0,.2,[6,10,22],1],['Pour in slow circles',45,.4,[4,15,22]],['Pour in slow circles',70,.6,[6,10,18]],['Pour in slow circles',90,.8,[6,10,18]],['Pour in slow circles',110,1,[6,10,18],1]]},
   hedrick:{tab:'Hedrick',name:'Lance Hedrick',line:'Two short blooms, then one big pour. Done in about 2:30.',
     src:['Lance Hedrick’s One and Done','https://www.youtube.com/watch?v=PNFVCmxBjQQ'],
-    ratio:15,dose:[12,20],end:150,ok:[120,150],off:[120,150],
+    ratio:15,end:150,ok:[120,150],off:[120,150],
     names:['Bloom','Second bloom','Main pour'],rows:['Bloom','Second bloom','Pour, quite fast'],
-    pours:[[WET,0,{x:3},[7,6,12]],['Wet it all again',30,{x:6},[7,6,12]],['Pour fast in the centre',60,1,[10,8,24]]]},
+    pours:[[WET,0,{x:3},[7,6,20]],['Wet it all again',30,{x:6},[7,6,20]],['Pour fast in the centre',60,1,[10,8,40]]]},
   kasuya:{tab:'Kasuya',name:'Tetsu Kasuya',line:'Four small pours for a sweeter cup. Grind coarser than usual.',note:'Grind coarser than usual.',lift:true,
     src:['Tetsu Kasuya’s 4:6 method','https://hario.co.uk/blogs/hario-ambassadors/hario-v60-recipe-interview-with-hario-ambassador-tetsu-kasuya'],
-    ratio:15,dose:[12,25],end:210,ok:[195,225],off:[210,210],
+    ratio:15,end:210,ok:[195,225],off:[210,210],
     pours:[[WET,0,1/6,[4,8,16]],small(45,.4),small(90,.6),small(130,.8),small(160,1)]}
 };
-const SWIRL=5, way=()=>METHODS[st.method], LIMIT=()=>way().end+90;   // LIMIT: a brew nobody ends stops here
+const SWIRL=5, DOSE=[8,40], RATIO=[12,20], way=()=>METHODS[st.method], LIMIT=()=>way().end+90;   // LIMIT: a brew nobody ends stops here
 const HEAT={light:96,medium:93,dark:90}, COOLEST=84, COOLER='Last time: water 3 °C cooler';
 const pick=(v,list,or)=>list.includes(v)?v:or;
 // stage: setup, brew, after (the questions) or advice. at: epoch ms when last started; off: seconds banked before that, below 0 during the first countdown.
 // seen: the last elapsed time shown, in case the phone's clock moves back.
 // fin: seconds the brew took, or null when unknown. cool: degrees taken off by earlier advice. tip: the advice from last time, shown on Set up.
-// kept: the amounts and advice of the methods not in use, so each one comes back as it was left.
+// dose: one for all the methods. kept: the ratio and advice of the methods not in use, so each one comes back as it was left.
 let st={method:'standard',kept:{},dose:15,ratio:16,roast:'medium',sound:true,stage:'setup',run:false,at:0,off:0,seen:0,fin:null,skipped:false,time:null,taste:null,cool:0,tip:''};
 // What a method keeps for itself, checked, because it comes from storage.
-function mine(s,k){const m=METHODS[k],q=+s.ratio||m.ratio;
-  return{dose:clamp(Math.round(+s.dose)||15,...m.dose),ratio:Math.abs(q-m.ratio)<.01?m.ratio:clamp(Math.round(q*2)/2,12,20),
+function mine(s,k){const m=METHODS[k];
+  return{ratio:m.src?m.ratio:clamp(Math.round((+s.ratio||m.ratio)*2)/2,...RATIO),
     cool:clamp(+s.cool||0,0,HEAT.light-COOLEST),tip:typeof s.tip==='string'?s.tip:''}}
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s){
   st.method=pick(s.method,Object.keys(METHODS),'standard');
-  Object.assign(st,mine(s,st.method));
+  st.dose=clamp(Math.round(+s.dose)||15,...DOSE);Object.assign(st,mine(s,st.method));
   for(const k in METHODS)if(s.kept&&s.kept[k]&&k!==st.method)st.kept[k]=mine(s.kept[k],k);
   st.roast=pick(s.roast,['light','medium','dark'],'medium');st.sound=s.sound!==false;
   st.run=!!s.run;st.at=+s.at||0;st.off=clamp(+s.off||0,-LEAD,LIMIT());st.seen=typeof s.seen==='number'?clamp(s.seen,-LEAD,LIMIT()):st.off;
@@ -495,17 +498,16 @@ act('tipx',()=>{if(!st.tip||st.tip===COOLER)st.cool=0;st.tip='';fresh=performanc
 let pours=false;
 act('see',()=>{pours=true});act('back',()=>{pours=false});
 for(const k of['roast','time','taste'])for(const e of document.getElementsByName(k))e.addEventListener('change',()=>{tap();st[k]=e.value;save();paint()});
-// Each method keeps its own amounts and advice. A new one starts from the coffee in use, if its recipe allows that much, and the author's ratio.
+// Each method keeps its own ratio and advice. The coffee stays as it is.
 function choose(k){
   if(k===st.method)return;
-  const{dose,ratio,cool,tip}=st;st.kept[st.method]={dose,ratio,cool,tip};
-  Object.assign(st,st.kept[k]||{dose:clamp(dose,...METHODS[k].dose),ratio:METHODS[k].ratio,cool:0,tip:''});
+  const{ratio,cool,tip}=st;st.kept[st.method]={ratio,cool,tip};
+  Object.assign(st,st.kept[k]||{ratio:METHODS[k].ratio,cool:0,tip:''});
   st.method=k;st.fin=null;build();
 }
 $('methods').innerHTML=Object.entries(METHODS).map(([k,m])=>`<label><input type="radio" name="method" value="${k}"><span>${m.tab}</span></label>`).join('');
 for(const e of document.getElementsByName('method'))e.addEventListener('change',()=>{tap();choose(e.value);save();paint()});
-// The ratio moves in halves, also from an author's 1:16.7.
-function bump(k,s){const v=k==='d'?clamp(st.dose+s,...way().dose):clamp(s>0?Math.floor(st.ratio*2+1.01)/2:Math.ceil(st.ratio*2-1.01)/2,12,20);
+function bump(k,s){const v=k==='d'?clamp(st.dose+s,...DOSE):way().src?st.ratio:clamp(st.ratio+s/2,...RATIO);
   if(v===(k==='d'?st.dose:st.ratio))return false;
   if(k==='d')st.dose=v;else st.ratio=v;build();save();paint();return true}
 for(const id of['d-','d+','r-','r+']){                 // tap once, or hold to repeat
@@ -513,7 +515,7 @@ for(const id of['d-','d+','r-','r+']){                 // tap once, or hold to r
   const stop=()=>{clearTimeout(h);h=0};
   b.addEventListener('pointerdown',()=>{held=false;const rep=()=>{held=true;if(go())h=setTimeout(rep,85)};stop();h=setTimeout(rep,420)});
   for(const e of['pointerup','pointercancel','pointerleave'])b.addEventListener(e,stop);
-  b.addEventListener('click',()=>{stop();if(!held){tap();go()}held=false});
+  b.addEventListener('click',e=>{stop();if(!held||!e.detail){tap();go()}held=false});   // no detail: from the keyboard, so never the end of a hold
 }
 let opened;                                     // the open sheet and the button that gets focus back
 function sheet(id,from){opened=[id,from];$(id).hidden=$('shade').hidden=false;$(id).scrollTop=0;app.inert=true;$(id).querySelector('.x').focus({preventScroll:true})}
@@ -610,10 +612,11 @@ function paint(){
 }
 const check=k=>{for(const e of document.getElementsByName(k))e.checked=e.value===st[k]};
 function setup(){
-  num('dose',st.dose,'g');num('water',R.total,'g');set('ratio','1:'+ +st.ratio.toFixed(1));num('temp',heat(),'°C');
+  num('dose',st.dose,'g');num('water',R.total,'g');set('ratio',(way().src?'Ratio ':'')+'1:'+ +st.ratio.toFixed(1));num('temp',heat(),'°C');
   set('kettle',heat()>=95?'Pour it straight off the boil.':heat()>=92?'Boil it, then wait 30 to 60 seconds.':heat()>=89?'Boil it, then wait about 2 minutes.':'Boil it, then wait 3 minutes or more.');
-  const m=way(),[lo,hi]=m.dose;$('d-').disabled=st.dose<=lo;$('d+').disabled=st.dose>=hi;
-  set('dlabel',m.src&&st.dose>=hi?`Coffee, max ${hi} g`:m.src&&st.dose<=lo?`Coffee, min ${lo} g`:'Coffee');
+  const m=way(),[lo,hi]=DOSE;$('d-').disabled=st.dose<=lo;$('d+').disabled=st.dose>=hi;$('r-').disabled=st.ratio<=RATIO[0];$('r+').disabled=st.ratio>=RATIO[1];
+  $('r-').hidden=$('r+').hidden=!!m.src;$('ratio').classList.toggle('own',!!m.src);
+  set('dlabel',st.dose>=hi?`Coffee, max ${hi} g`:st.dose<=lo?`Coffee, min ${lo} g`:'Coffee');
   set('mname',m.tab);set('mnote',m.note||'');set('rname',{light:'Light',medium:'Medium',dark:'Dark'}[st.roast]);
   for(const k in HEAT)set('t-'+k,Math.max(COOLEST,HEAT[k]-st.cool)+' °C');
   const n=note();$('tip').hidden=!n;set('tipt',n);$('tipx').setAttribute('aria-label',!st.tip||st.tip===COOLER?'Go back to the usual temperature':'Clear the advice from last time');check('roast');invite();
@@ -657,7 +660,7 @@ function allPours(){
   check('method');
   const m=way(),key=[st.method,st.dose,st.ratio].join('/');if(!changed('rows',key))return;
   set('mline',m.line);
-  set('msrc',m.src?`Based on <a href="${m.src[1]}" target="_blank" rel="noopener">${m.src[0]}</a>${st.ratio===m.ratio?'':', with your own ratio'}`:'',1);
+  set('msrc',m.src?`Based on <a href="${m.src[1]}" target="_blank" rel="noopener">${m.src[0]}</a>`:'',1);
   $('rows').innerHTML=R.ph.map((p,i)=>`<tr><th scope="row">${mmss(p.a)}</th>${p.row?`<td>${p.row}</td><td>to ${p.to} g</td>`:`<td colspan="2" style="text-align:left;font-size:inherit;font-weight:inherit">${m.lift?'Drain, then take the V60 off at '+mmss(m.end):'Drain, until about '+mmss(m.end)}</td>`}</tr>`).join('');
   const pts=R.ph.flatMap(p=>[[p.a,p.from],[p.end,p.to]]).concat([[m.end,R.total]]);
   $('curve').setAttribute('viewBox',`0 0 ${m.end} 100`);$('curve').setAttribute('preserveAspectRatio','none');

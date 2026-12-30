@@ -1,6 +1,6 @@
 # Beans Buddy
 
-A V60 pour-over coffee guide for home brewers. Set your dose, ratio and roast, choose a pour method, press Start, and Beans Buddy tells you when to pour and to what weight, from bloom to drain. Afterwards it suggests one change for your next brew.
+A V60 pour-over coffee guide for home brewers. Set your dose and roast, choose a pour method, press Start, and Beans Buddy tells you when to pour and to what weight, from bloom to drain. Afterwards it suggests one change for your next brew.
 
 **[Open the app](https://evilmade.github.io/beans-buddy/)**
 
@@ -12,8 +12,8 @@ A V60 pour-over coffee guide for home brewers. Set your dose, ratio and roast, c
 
 ## Features
 
-- **Works out the water for you** from your dose (8 to 40 g in the standard method) and ratio (1:12 to 1:20).
-- **Offers four pour methods**: our standard brew, and recipes based on James Hoffmann, Lance Hedrick and Tetsu Kasuya. Each keeps its own amounts and advice.
+- **Works out the water for you** from your dose (8 to 40 g) and the ratio, which you can set from 1:12 to 1:20 in the standard method and is fixed by the recipe in the others.
+- **Offers four pour methods**: our standard brew, and recipes based on James Hoffmann, Lance Hedrick and Tetsu Kasuya. Each keeps its own advice.
 - **Suggests a water temperature** from how dark the roast is.
 - **Tells you when to pour**, with a countdown before each pour and an optional chime. The time and the target weight are the same size, and the screen turns blue while you pour.
 - **Shows the ideal pour** as an animated V60 with coffee rising in the server.
@@ -41,13 +41,13 @@ Total water is the coffee dose multiplied by the ratio. The default is 15 g of c
 
 The amounts below are for 15 g of coffee. Tap **Pour method** on the first screen to choose one.
 
-| Method | Pour up to | Done at | Coffee |
-| --- | --- | --- | --- |
-| [James Hoffmann’s one-cup V60](https://www.youtube.com/watch?v=1oB1oDrDkHM) | 50 g at 0:00, then swirl. 100 g at 0:45, 150 g at 1:10, 200 g at 1:30, 250 g at 1:50, then swirl | About 3:00 | 12 to 18 g |
-| [Lance Hedrick’s One and Done](https://www.youtube.com/watch?v=PNFVCmxBjQQ) | 45 g at 0:00, 90 g at 0:30, 225 g at 1:00, poured fast | 2:00 to 2:30 | 12 to 20 g |
-| [Tetsu Kasuya’s 4:6 method](https://hario.co.uk/blogs/hario-ambassadors/hario-v60-recipe-interview-with-hario-ambassador-tetsu-kasuya) | 38 g at 0:00, 90 g at 0:45, 135 g at 1:30, 180 g at 2:10, 225 g at 2:40, with a coarser grind | 3:30 | 12 to 25 g |
+| Method | Pour up to | Done at |
+| --- | --- | --- |
+| [James Hoffmann’s one-cup V60](https://www.youtube.com/watch?v=1oB1oDrDkHM) | 50 g at 0:00, then swirl. 100 g at 0:45, 150 g at 1:10, 200 g at 1:30, 250 g at 1:50, then swirl | About 3:00 |
+| [Lance Hedrick’s One and Done](https://www.youtube.com/watch?v=PNFVCmxBjQQ) | 45 g at 0:00, 90 g at 0:30, 225 g at 1:00, poured fast | 2:00 to 2:30 |
+| [Tetsu Kasuya’s 4:6 method](https://hario.co.uk/blogs/hario-ambassadors/hario-v60-recipe-interview-with-hario-ambassador-tetsu-kasuya) | 38 g at 0:00, 90 g at 0:45, 135 g at 1:30, 180 g at 2:10, 225 g at 2:40, with a coarser grind | 3:30 |
 
-Kasuya’s recipe is for 20 g, so the 15 g amounts are scaled down. The coffee ranges for Hedrick and Kasuya are our choice.
+Kasuya’s recipe is for 20 g, so the 15 g amounts are scaled down. You can brew 8 to 40 g with any method: the water follows its ratio. The authors’ recipes are for one cup, so larger amounts keep their start times and pour for longer, which is our own adaptation.
 
 These methods are based on recipes their authors have shared publicly, adapted in our own words, so any mistakes are ours. Beans Buddy is an independent project. We are not in contact with the authors, and they have not reviewed, approved or endorsed it.
 
