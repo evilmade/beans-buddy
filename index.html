@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <title>Beans Buddy</title>
-<meta name="claude:search" content="A V60 pour-over coffee guide for iPhone. Set the dose, ratio and roast, heat the water to the suggested temperature, then follow the bloom, three pours and drain while a coral V60 fills a glass server. Afterwards it suggests one change for the next brew. Also known as a pour-over brew guide, coffee timer or V60 recipe app.">
+<meta name="claude:search" content="A V60 pour-over coffee guide for iPhone. Set the dose, ratio and roast, heat the water to the suggested temperature, choose a pour method, then follow the bloom, pours and drain while a coral V60 fills a glass server. Afterwards it suggests one change for the next brew. Also known as a pour-over brew guide, coffee timer or V60 recipe app.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fafaf8">
 <meta name="mobile-web-app-capable" content="yes">
@@ -75,13 +75,18 @@ svg{display:block}
 #keepit .yes{min-height:44px;padding:0 18px;border-radius:12px;background:var(--ink);color:#fff;font-weight:800}
 #keepit .no{width:44px;height:44px;display:grid;place-items:center}
 @media(max-height:600px){#keepit{display:none!important}}   /* it would push Start off a small screen; All pours still has it */
+#see{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:54px;margin-top:8px;padding:6px 16px;border-radius:16px;background:var(--quiet);text-align:left;line-height:1.25}
+#see .in{display:none}
+#see small{display:block;font-size:14px}
+#see small:empty{display:none}
+#see u{flex:none;font-weight:700;text-underline-offset:3px}
 .pms{display:flex;align-items:center;gap:6px;margin-top:4px}
 .pm{width:48px;height:48px;flex:none;border-radius:50%;background:var(--quiet);font-size:27px;font-weight:700;line-height:1;touch-action:none}
 .pm:disabled{opacity:.4}
 .pms output{flex:1;text-align:center;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
 #heat{background:var(--blue);color:#fff;margin:auto -50vw 0;padding:var(--gap) 50vw max(20px,env(safe-area-inset-bottom));display:grid;gap:var(--gap)}
 #heat .row{align-items:stretch}
-#cred{align-self:center;justify-self:center;padding:0 16px;margin:-8px 0 -12px;font-size:13px;opacity:.85}
+#cred{position:relative;z-index:2;align-self:center;justify-self:center;padding:0 16px;margin:-8px 0 -12px;font-size:13px;opacity:.85}
 #heat .words{flex:1;align-self:center}
 #heat .pic{flex:0 0 38%;min-height:min(236px,28vh)}
 
@@ -107,9 +112,15 @@ svg{display:block}
 #versus{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:var(--gap) 20px}
 #versus b.t{font-size:28px;font-weight:700}
 #versus svg{width:100%;height:auto}
-#curve{width:100%;height:min(174px,24vh);color:var(--blue)}
+#methods span{font-size:min(16px,4.1vw)}
+#mline{font-size:20px;font-weight:700;line-height:1.3}
+#msrc{margin-top:4px;min-height:1.35em}
+#msrc a{color:inherit;text-underline-offset:3px;display:inline-block;padding:6px 0;margin:-6px 0}
+#back{position:sticky;bottom:0;z-index:1;box-shadow:0 0 0 10px var(--white)}
+#curve{width:100%;height:min(120px,15vh);color:var(--blue)}
+@media(max-width:860px) and (max-height:780px){#curve{height:11vh}}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-td,th{padding:min(1.45vh,12px) 0;text-align:left;font-weight:500}
+td,th{padding:min(.95vh,9px) 0;text-align:left;font-weight:500}
 th{font-weight:800;font-size:20px;width:68px}
 td:last-child{text-align:right;font-weight:800;font-size:20px}
 
@@ -132,7 +143,16 @@ td:last-child{text-align:right;font-weight:800;font-size:20px}
 #credits a:focus-visible{outline:3px solid currentColor;outline-offset:2px}
 
 @media(max-width:380px){#setup .nums{grid-template-columns:5fr 6fr;gap:0 8px}.pm{width:44px;height:44px}.pms{gap:2px}.pms output{font-size:16px}}
-@media(max-height:700px){h1{font-size:28px}.btn{min-height:56px}#advice .body{font-size:20px}#advice h1{font-size:min(26vw,12.5vh)}#heat .pic{min-height:25vh}#heat{padding-bottom:max(16px,env(safe-area-inset-bottom))}}
+/* The pour method takes room, so on shorter screens its label moves inside the button, and the title gives way to a banner. */
+@media(max-height:820px){
+  #meth>.label{display:none}#see{margin-top:0;min-height:48px;padding-block:4px}#see .in{display:inline;margin-right:8px}
+}
+@media(max-height:860px){
+  #setup>.row:has(~#tip:not([hidden]),~#keepit:not([hidden])){position:absolute;clip-path:inset(50%)}
+}
+@media(max-height:780px){#heat .pic{flex-basis:32%;min-height:20vh}#heat p{font-size:16px}#setup{--gap:clamp(8px,1.5vh,18px)}}
+@media(max-height:600px){#setup>.row{position:absolute;clip-path:inset(50%)}#heat{--big:15vw}}
+@media(max-height:700px){h1{font-size:28px}.btn{min-height:56px}#advice .body{font-size:20px}#advice h1{font-size:min(26vw,12.5vh)}#heat .pic{min-height:20vh}#heat{padding-bottom:max(16px,env(safe-area-inset-bottom))}}
 
 /* On its side, the picture moves next to the words. */
 @media(max-height:480px) and (orientation:landscape){
@@ -157,7 +177,7 @@ td:last-child{text-align:right;font-weight:800;font-size:20px}
 <div id="app">
 
  <main class="screen" id="setup" hidden>
-  <div class="row"><h1 tabindex="-1" style="font-size:24px;font-weight:800">Beans Buddy</h1><button class="link" id="see">See all pours</button></div>
+  <div class="row"><h1 tabindex="-1" style="font-size:24px;font-weight:800">Beans Buddy</h1></div>
   <div id="tip" hidden><span id="tipt"></span><button id="tipx" aria-label="Clear the advice from last time"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div>
   <div id="keepit" hidden><span>Keep Beans Buddy on your Home Screen</span><button class="yes" id="keepyes">Add</button><button class="no" id="keepno" aria-label="Not now"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div>
   <div class="nums">
@@ -168,6 +188,8 @@ td:last-child{text-align:right;font-weight:800;font-size:20px}
   </div>
   <fieldset><legend>How dark is the roast?</legend>
    <div class="choice"><label><input type="radio" name="roast" value="light"><span>Light</span></label><label><input type="radio" name="roast" value="medium"><span>Medium</span></label><label><input type="radio" name="roast" value="dark"><span>Dark</span></label></div></fieldset>
+  <div id="meth"><span class="label" aria-hidden="true">Pour method</span>
+   <button id="see"><span><span class="in" aria-hidden="true">Pour method</span><b id="mname"></b><small id="mnote"></small></span><u aria-hidden="true">Change</u></button></div>
   <section id="heat" aria-label="Water temperature">
    <div class="row"><div class="words"><span class="label">Heat the water to</span><output class="num" id="temp"></output><p>No thermometer?<br><span id="kettle"></span></p></div><div class="pic" id="pic1"></div></div>
    <button class="btn main" id="start">Start</button>
@@ -180,7 +202,7 @@ td:last-child{text-align:right;font-weight:800;font-size:20px}
   <div class="row"><span class="label" id="phase"></span><button id="snd" aria-label="Sound cues"></button></div>
   <h1 id="cue" tabindex="-1"></h1>
   <div class="nums">
-   <div><span class="label">Time</span><span class="num" id="time" role="timer"></span><p class="sub">of 3:00</p></div>
+   <div><span class="label">Time</span><span class="num" id="time" role="timer"></span><p class="sub" id="of"></p></div>
    <div><span class="label" id="gl"></span><span class="num" id="grams"></span><p class="sub" id="gs"></p></div>
   </div>
   <div class="pic fill" id="pic2"></div>
@@ -210,8 +232,10 @@ td:last-child{text-align:right;font-weight:800;font-size:20px}
  </main>
 
  <main class="screen" id="pours" hidden>
-  <h1 tabindex="-1">All pours</h1>
-  <svg id="curve" role="img" aria-label="Water poured over time, rising in four steps"></svg>
+  <h1 tabindex="-1">Pour method</h1>
+  <fieldset><legend class="sr">Pour method</legend><div class="choice" id="methods"></div></fieldset>
+  <div id="about" aria-live="polite"><p id="mline"></p><p id="msrc"></p></div>
+  <svg id="curve" role="img"></svg>
   <table><tbody id="rows"></tbody></table>
   <div class="fill"></div>
   <button class="btn bare" id="add">Add to Home Screen</button>
@@ -259,6 +283,8 @@ td:last-child{text-align:right;font-weight:800;font-size:20px}
  <p>Beans Buddy was imagined, tested, improved and approved by people who love brewing at home. AI is only the tool that helped turn their dream into a real app.</p>
  <div class="fine">
   <p>The brew advice follows guides by <a href="https://www.seattlecoffeegear.com/blogs/learning-center/how-to-dial-in-pour-over" target="_blank" rel="noopener">Seattle Coffee Gear</a>, <a href="https://blog.bluebottlecoffee.com/posts/dialing-in-the-grind" target="_blank" rel="noopener">Blue Bottle Coffee</a>, <a href="https://www.coffeegearhub.com/pour-over-troubleshooting/" target="_blank" rel="noopener">Coffee Gear Hub</a>, <a href="https://coffeechronicler.com/stalling-choking-pour-over/" target="_blank" rel="noopener">The Coffee Chronicler</a> and <a href="https://completehomebarista.com/problems/pour-over-failure/" target="_blank" rel="noopener">Complete Home Barista</a>. Every grinder is different, so take the clicks as a starting point.</p>
+  <p><b>Where the recipes come from</b><br>The Hoffmann, Hedrick and Kasuya methods are based on recipes their authors have shared publicly: <a href="https://www.youtube.com/watch?v=1oB1oDrDkHM" target="_blank" rel="noopener">James Hoffmann’s video</a>, <a href="https://www.youtube.com/watch?v=PNFVCmxBjQQ" target="_blank" rel="noopener">Lance Hedrick’s video</a> and <a href="https://hario.co.uk/blogs/hario-ambassadors/hario-v60-recipe-interview-with-hario-ambassador-tetsu-kasuya" target="_blank" rel="noopener">Tetsu Kasuya’s interview with HARIO</a>. We adapted them for this app in our own words, so any mistakes are ours.</p>
+  <p>Beans Buddy is an independent project. We are not in contact with the authors, and they have not reviewed, approved or endorsed it.</p>
   <p>Font: Sofia Sans, under the <a href="fonts/OFL.txt" target="_blank" rel="noopener">SIL Open Font License</a>.</p>
   <p>© 2026 evilmade. All rights reserved.</p>
  </div>
@@ -268,63 +294,97 @@ td:last-child{text-align:right;font-weight:800;font-size:20px}
 <script>
 {
 const $=i=>document.getElementById(i), clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), lerp=(a,b,k)=>a+(b-a)*k;
-const app=$('app'), END=180, LIMIT=270, LEAD=3, KEY='glasscup.v1';   // LIMIT: a brew nobody ends stops here. KEY keeps its first name so saved recipes survive the update
+const app=$('app'), LEAD=3, KEY='glasscup.v1';   // KEY keeps its first name so saved recipes survive the update
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
 const embedded=(()=>{try{return self.top!==self}catch{return true}})();
 
 /* ---------- State ---------- */
-const PH=[{n:'Bloom',a:0,b:45},{n:'Pour 1',a:45,b:75},{n:'Pour 2',a:75,b:105},{n:'Pour 3',a:105,b:135},{n:'Drain',a:135,b:180}];
+// Each pour is [name, start in seconds, how much is in by its end, seconds it takes, then swirl?].
+// Up to 1 the amount is a share of the water; {x:2} is twice the coffee. The time is fixed, or [grams a second, least, most].
+// ratio: the author's own. dose: the range the recipe is made for. end: when it should be done; ok: what counts as on time, counted from off.
+const thirds=(a,to)=>['Pour in slow circles',a,to,[4.5,18,26]], small=(a,to)=>['Pour in slow circles',a,to,[4.5,8,24]], WET='Wet all the coffee';
+const METHODS={
+  standard:{tab:'Standard',name:'Standard',line:'The usual Beans Buddy brew. Start here.',
+    ratio:16,dose:[8,40],end:180,ok:[165,195],off:[180,180],drain:135,
+    pours:[[WET,0,{x:2},[4,8,16]],thirds(45,.4),thirds(75,.7),thirds(105,1)]},
+  hoffmann:{tab:'Hoffmann',name:'James Hoffmann',line:'One cup in small, even pours, with two gentle swirls.',
+    src:['James Hoffmann’s one-cup V60','https://www.youtube.com/watch?v=1oB1oDrDkHM'],
+    ratio:50/3,dose:[12,18],end:180,ok:[165,195],off:[180,180],
+    pours:[[WET,0,.2,10,1],['Pour in slow circles',45,.4,15],['Pour in slow circles',70,.6,10],['Pour in slow circles',90,.8,10],['Pour in slow circles',110,1,10,1]]},
+  hedrick:{tab:'Hedrick',name:'Lance Hedrick',line:'Two short blooms, then one big pour. Done in about 2:30.',
+    src:['Lance Hedrick’s One and Done','https://www.youtube.com/watch?v=PNFVCmxBjQQ'],
+    ratio:15,dose:[12,20],end:150,ok:[120,150],off:[120,150],
+    names:['Bloom','Second bloom','Main pour'],rows:['Bloom','Second bloom','Pour, quite fast'],
+    pours:[[WET,0,{x:3},[7,6,12]],['Wet it all again',30,{x:6},[7,6,12]],['Pour fast in the centre',60,1,[10,8,24]]]},
+  kasuya:{tab:'Kasuya',name:'Tetsu Kasuya',line:'Four small pours for a sweeter cup. Grind coarser than usual.',note:'Grind coarser than usual',lift:true,
+    src:['Tetsu Kasuya’s 4:6 method','https://hario.co.uk/blogs/hario-ambassadors/hario-v60-recipe-interview-with-hario-ambassador-tetsu-kasuya'],
+    ratio:15,dose:[12,25],end:210,ok:[195,225],off:[210,210],
+    pours:[[WET,0,1/6,[4,8,16]],small(45,.4),small(90,.6),small(130,.8),small(160,1)]}
+};
+const SWIRL=5, way=()=>METHODS[st.method], LIMIT=()=>way().end+90;   // LIMIT: a brew nobody ends stops here
 const HEAT={light:96,medium:93,dark:90}, COOLEST=84, COOLER='Last time: water 3 °C cooler';
 const pick=(v,list,or)=>list.includes(v)?v:or;
 // stage: setup, brew, after (the questions) or advice. at: epoch ms when last started; off: seconds banked before that, below 0 during the first countdown.
 // seen: the last elapsed time shown, in case the phone's clock moves back.
 // fin: seconds the brew took, or null when unknown. cool: degrees taken off by earlier advice. tip: the advice from last time, shown on Set up.
-let st={dose:15,ratio:16,roast:'medium',sound:true,stage:'setup',run:false,at:0,off:0,seen:0,fin:null,skipped:false,time:null,taste:null,cool:0,tip:''};
+// kept: the amounts and advice of the methods not in use, so each one comes back as it was left.
+let st={method:'standard',kept:{},dose:15,ratio:16,roast:'medium',sound:true,stage:'setup',run:false,at:0,off:0,seen:0,fin:null,skipped:false,time:null,taste:null,cool:0,tip:''};
+// What a method keeps for itself, checked, because it comes from storage.
+function mine(s,k){const m=METHODS[k],q=+s.ratio||m.ratio;
+  return{dose:clamp(Math.round(+s.dose)||15,...m.dose),ratio:Math.abs(q-m.ratio)<.01?m.ratio:clamp(Math.round(q*2)/2,12,20),
+    cool:clamp(+s.cool||0,0,HEAT.light-COOLEST),tip:typeof s.tip==='string'?s.tip:''}}
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s){
-  st.dose=clamp(Math.round(+s.dose)||15,8,40);st.ratio=clamp(Math.round((+s.ratio||16)*2)/2,12,20);
-  st.roast=pick(s.roast,['light','medium','dark'],'medium');st.sound=s.sound!==false;st.cool=clamp(+s.cool||0,0,HEAT.light-COOLEST);st.tip=typeof s.tip==='string'?s.tip:'';
-  st.run=!!s.run;st.at=+s.at||0;st.off=clamp(+s.off||0,-LEAD,LIMIT);st.seen=typeof s.seen==='number'?clamp(s.seen,-LEAD,LIMIT):st.off;
+  st.method=pick(s.method,Object.keys(METHODS),'standard');
+  Object.assign(st,mine(s,st.method));
+  for(const k in METHODS)if(s.kept&&s.kept[k]&&k!==st.method)st.kept[k]=mine(s.kept[k],k);
+  st.roast=pick(s.roast,['light','medium','dark'],'medium');st.sound=s.sound!==false;
+  st.run=!!s.run;st.at=+s.at||0;st.off=clamp(+s.off||0,-LEAD,LIMIT());st.seen=typeof s.seen==='number'?clamp(s.seen,-LEAD,LIMIT()):st.off;
   // Version 1 saved no stage: a brew under way goes on, a finished one does not.
-  st.stage=pick(s.stage,['setup','brew','after','advice'],st.run||st.off>0&&st.off<END?'brew':'setup');
-  st.fin=typeof s.fin==='number'?clamp(s.fin,0,LIMIT):null;st.skipped=!!s.skipped;
+  st.stage=pick(s.stage,['setup','brew','after','advice'],st.run||st.off>0&&st.off<way().end?'brew':'setup');
+  st.fin=typeof s.fin==='number'?clamp(s.fin,0,LIMIT()):null;st.skipped=!!s.skipped;
   st.time=pick(s.time,['early','ontime','late'],null);st.taste=pick(s.taste,['sour','good','bitter'],null);
   if(st.stage==='advice'&&!(st.time&&st.taste))st.stage='after';
   if(st.stage!=='brew')st.run=false}}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
 // Elapsed time always comes from the clock, never from counted frames, so a locked screen costs nothing.
-const elapsed=()=>Math.min(LIMIT,st.off+(st.run?Math.max(0,Date.now()-st.at)/1000:0));
+const elapsed=()=>Math.min(LIMIT(),st.off+(st.run?Math.max(0,Date.now()-st.at)/1000:0));
 // If the phone's clock was moved back, carry on from the last time shown instead of freezing or repeating a pour.
 function steady(){
   if(st.run&&st.off+(Date.now()-st.at)/1000<st.seen-1){st.off=prevT=st.seen;st.at=Date.now();save()}
   st.seen=elapsed();
 }
 // An old brew: over 35 minutes since it last started, or half a day for its questions. Either way in case the clock moved.
-const stale=()=>st.stage!=='setup'&&Math.abs(Date.now()-st.at)>(st.stage==='brew'?LIMIT+1800:43200)*1000;
+const stale=()=>st.stage!=='setup'&&Math.abs(Date.now()-st.at)>(st.stage==='brew'?LIMIT()+1800:43200)*1000;
 const heat=()=>Math.max(COOLEST,HEAT[st.roast]-st.cool);
 // While earlier advice keeps the water cooler, Set up always says so and offers a way back.
 const note=()=>st.tip||(st.cool?`Water ${HEAT[st.roast]-heat()} °C cooler than usual`:'');
 
 /* ---------- Recipe ---------- */
+const memo={};
 let R;                                        // everything derived from dose and ratio
 const DT=.25;
 function build(){
-  const total=Math.round(st.dose*st.ratio), tg=[st.dose*2,Math.round(total*.4),Math.round(total*.7),total,total];
+  const m=way(),END=m.end,total=Math.round(st.dose*st.ratio);
   let prev=0;
-  const ph=PH.map((p,i)=>{const from=prev,to=tg[i];prev=to;
+  const ph=m.pours.map(([cue,a,share,d,swirl],i)=>{const from=prev,to=share.x?st.dose*share.x:Math.round(total*share);prev=to;
     // Pour briskly, then let it drain: that rest is what makes the curve stepped.
-    const d=i===4?0:i===0?clamp((to-from)/4,8,16):clamp((to-from)/4.5,18,26);
-    return{...p,from,to,end:p.a+d}});
-  const poured=t=>{const p=ph[idx(t)];return p.end===p.a?p.to:lerp(p.from,p.to,clamp((t-p.a)/(p.end-p.a),0,1))};
-  // Slurry model: outflow ~ sqrt(free water); k is solved so the bed runs dry just before 3:00.
+    return{n:m.names?m.names[i]:i?`Pour ${i} of ${m.pours.length-1}`:'Bloom',row:m.rows?m.rows[i]:(i?'Pour '+i:'Bloom')+(swirl?', then swirl':''),
+      cue,swirl,a,from,to,end:a+(d[0]?clamp((to-from)/d[0],d[1],d[2]):d)}});
+  const last=ph.at(-1);
+  ph.push({n:'Last step',a:m.drain||last.end,from:total,to:total,end:m.drain||last.end});
+  ph.forEach((p,i)=>p.b=ph[i+1]?ph[i+1].a:END);
+  const poured=t=>{const p=ph[idx(t,ph)];return p.end===p.a?p.to:lerp(p.from,p.to,clamp((t-p.a)/(p.end-p.a),0,1))};
+  // Slurry model: outflow ~ sqrt(free water); k is solved so the bed runs dry just before the end.
   const N=END/DT+1, held=w=>Math.min(w*.85,st.dose*2);
   const sim=k=>{const V=new Float32Array(N),D=new Float32Array(N);let d=0;
     for(let i=0;i<N;i++){const w=poured(i*DT),v=Math.max(0,w-held(w)-d);V[i]=v;D[i]=d;d+=Math.min(v/DT,k*Math.sqrt(v))*DT}
     return{V,D}};
-  let lo=0,hi=8;for(let i=0;i<30;i++){const m=(lo+hi)/2;sim(m).V[176/DT]>.02?lo=m:hi=m}
+  let lo=0,hi=8;for(let i=0;i<30;i++){const k=(lo+hi)/2;sim(k).V[(END-4)/DT]>.02?lo=k:hi=k}
   const s=sim(hi);
   R={total,ph,poured,...s,vm:Math.max(...s.V),cup:total-st.dose*2};
+  $('segs').innerHTML=ph.map(p=>`<i style="flex:${p.b-p.a}"></i>`).join('');for(const k in memo)if(k.startsWith('seg'))delete memo[k];
 }
-const idx=t=>{let i=4;while(i&&t<PH[i].a)i--;return i};
+const idx=(t,ph=R.ph)=>{let i=ph.length-1;while(i&&t<ph[i].a)i--;return i};
 const look=(A,t)=>{const x=clamp(t/DT,0,A.length-1),i=x|0;return lerp(A[i],A[Math.min(i+1,A.length-1)],x-i)};
 const mmss=t=>{t=Math.max(0,Math.floor(t+1e-6));return(t/60|0)+':'+String(t%60).padStart(2,'0')};
 
@@ -363,11 +423,11 @@ function next(){
   if(t<0){st.off=0;st.at=Date.now();return}     // only the first countdown is cut short, so the brew time still counts
   if(draining(t))return finish(t);               // the same as Dripping has stopped, so a mistap keeps the time
   st.skipped=true;
-  st.off=[...PH.slice(1,4).flatMap(p=>[p.a-LEAD,p.a]),PH[4].a].find(x=>x>t+.01);st.at=Date.now();
+  st.off=[...R.ph.slice(1,-1).flatMap(p=>[p.a-LEAD,p.a]),R.ph.at(-1).a].find(x=>x>t+.01);st.at=Date.now();
 }
 function finish(t){
   st.stage='after';st.run=false;st.off=0;st.taste=null;st.fin=t===null||st.skipped?null:Math.floor(t);
-  st.time=st.fin===null?null:st.fin<END-15?'early':st.fin>END+15?'late':'ontime';wake();
+  st.time=st.fin===null?null:st.fin<way().ok[0]?'early':st.fin>way().ok[1]?'late':'ontime';wake();
 }
 // A button that has just changed meaning ignores taps for a moment, so a double tap can't also press the new one.
 let fresh=-1e9;
@@ -383,7 +443,17 @@ act('tipx',()=>{if(!st.tip||st.tip===COOLER)st.cool=0;st.tip='';fresh=performanc
 let pours=false;
 act('see',()=>{pours=true});act('back',()=>{pours=false});
 for(const k of['roast','time','taste'])for(const e of document.getElementsByName(k))e.addEventListener('change',()=>{tap();st[k]=e.value;save();paint()});
-function bump(k,s){const v=k==='d'?clamp(st.dose+s,8,40):clamp(st.ratio+s*.5,12,20);
+// Each method keeps its own amounts and advice. A new one starts from the coffee in use, if its recipe allows that much, and the author's ratio.
+function choose(k){
+  if(k===st.method)return;
+  const{dose,ratio,cool,tip}=st;st.kept[st.method]={dose,ratio,cool,tip};
+  Object.assign(st,st.kept[k]||{dose:clamp(dose,...METHODS[k].dose),ratio:METHODS[k].ratio,cool:0,tip:''});
+  st.method=k;st.fin=null;build();
+}
+$('methods').innerHTML=Object.entries(METHODS).map(([k,m])=>`<label><input type="radio" name="method" value="${k}"><span>${m.tab}</span></label>`).join('');
+for(const e of document.getElementsByName('method'))e.addEventListener('change',()=>{tap();choose(e.value);save();paint()});
+// The ratio moves in halves, also from an author's 1:16.7.
+function bump(k,s){const v=k==='d'?clamp(st.dose+s,...way().dose):clamp(s>0?Math.floor(st.ratio*2+1.01)/2:Math.ceil(st.ratio*2-1.01)/2,12,20);
   if(v===(k==='d'?st.dose:st.ratio))return false;
   if(k==='d')st.dose=v;else st.ratio=v;build();save();paint();return true}
 for(const id of['d-','d+','r-','r+']){                 // tap once, or hold to repeat
@@ -420,7 +490,7 @@ const steps=!ios?[[dots,'Open your browser’s menu',''],[plus,'Tap Add to Home 
   /Version\/.*Safari/.test(ua)&&!/FxiOS|EdgiOS/.test(ua)?[...where,[share,'Tap Share',''],...last2]:
   [[compass,'Open this page in Safari','It’s the simplest way on an iPhone.'],[share,'Tap Share','Not there? Tap the menu in the address bar first.'],...last2];
 $('homesteps').innerHTML=steps.map(([i,b,t])=>`<li><i aria-hidden="true">${i}</i><span><b>${b}</b>${t}</span></li>`).join('');
-function invite(){$('keepit').hidden=embedded||installed()||declined||!$('tip').hidden&&innerHeight<760||!(ios||offer);$('add').hidden=installed()}
+function invite(){$('keepit').hidden=embedded||installed()||declined||!$('tip').hidden&&innerHeight<960||!(ios||offer);$('add').hidden=installed()}
 async function install(from){
   if(!offer)return sheet('home',from);
   const o=offer;offer=null;try{await o.prompt();await o.userChoice}catch{}invite();
@@ -462,16 +532,14 @@ function grounds(cell,r){
 const COARSE=grounds(16,7),FINE=grounds(9,3.8);
 
 /* ---------- Readout ---------- */
-const memo={};
 const changed=(k,v)=>memo[k]!==v&&(memo[k]=v,true);
 const set=(id,v,html)=>{if(changed(id,v))$(id)[html?'innerHTML':'textContent']=v};
 const num=(id,n,u)=>set(id,`${n}<small>${u}</small>`,1);
-$('segs').innerHTML=PH.map(p=>`<i style="flex:${p.b-p.a}"></i>`).join('');
-const draining=t=>t>=R.ph[3].end;               // nothing left to pour
+const draining=t=>t>=R.ph.at(-2).end;               // nothing left to pour
 let prevT=elapsed();
 function paint(){
   if(st.stage==='brew')steady();
-  if(st.stage==='brew'&&st.run&&elapsed()>=LIMIT){const now=Date.now()-st.at<(LIMIT-st.off+1.5)*1000;finish(null);save();if(now)chime([660,880,1320])}
+  if(st.stage==='brew'&&st.run&&elapsed()>=LIMIT()){const now=Date.now()-st.at<(LIMIT()-st.off+1.5)*1000;finish(null);save();if(now)chime([660,880,1320])}
   const view=pours&&st.stage==='setup'?'pours':st.stage;
   const moved=changed('view',view);
   if(moved){
@@ -487,32 +555,40 @@ function paint(){
 }
 const check=k=>{for(const e of document.getElementsByName(k))e.checked=e.value===st[k]};
 function setup(){
-  num('dose',st.dose,'g');num('water',R.total,'g');set('ratio','1:'+st.ratio);num('temp',heat(),'°C');
+  num('dose',st.dose,'g');num('water',R.total,'g');set('ratio','1:'+ +st.ratio.toFixed(1));num('temp',heat(),'°C');
   set('kettle',heat()>=95?'Pour it straight off the boil.':heat()>=92?'Boil it, then wait 30 to 60 seconds.':heat()>=89?'Boil it, then wait about 2 minutes.':'Boil it, then wait 3 minutes or more.');
-  $('d-').disabled=st.dose<=8;$('d+').disabled=st.dose>=40;$('r-').disabled=st.ratio<=12;$('r+').disabled=st.ratio>=20;
+  const m=way(),[lo,hi]=m.dose;$('d-').disabled=st.dose<=lo;$('d+').disabled=st.dose>=hi;
+  const about=[m.note,m.src&&(st.dose<=lo||st.dose>=hi)&&`For ${lo} to ${hi} g`].filter(Boolean).join('. ');
+  set('mname',m.name);set('mnote',about);if(changed('mlabel',m.name+about))$('see').setAttribute('aria-label',`Pour method: ${m.name}. ${about?about+'. ':''}Change`);
+  $('r-').disabled=st.ratio<=12;$('r+').disabled=st.ratio>=20;
   const n=note();$('tip').hidden=!n;set('tipt',n);$('tipx').setAttribute('aria-label',!st.tip||st.tip===COOLER?'Go back to the usual temperature':'Clear the advice from last time');check('roast');invite();
 }
 function brew(){
-  const t=elapsed(),i=idx(t),p=R.ph[i],drain=draining(t),pour=t>=0&&t<p.end&&!drain,left=t<0?-t:i<4?p.b-t:0;
-  if(st.run)for(const q of R.ph)if(q.to>q.from&&prevT<q.a&&t>=q.a&&t-q.a<1.5){chime([784,1175]);$('live').textContent=`Pour now, to ${q.to} grams`}
+  const t=elapsed(),i=idx(t),p=R.ph[i],drain=draining(t),pour=t>=0&&t<p.end&&!drain,left=t<0?-t:drain?0:p.b-t,m=way();
+  const swirl=R.ph.some(q=>q.swirl&&t>=q.end&&t<q.end+SWIRL),lift=m.lift&&t>=m.end, crossed=x=>prevT<x&&t>=x&&t-x<1.5;
+  if(st.run)for(const q of R.ph){
+    if(q.to>q.from&&crossed(q.a)){chime([784,1175]);$('live').textContent=`Pour now, to ${q.to} grams`}
+    if(q.swirl&&crossed(q.end)){chime([988]);$('live').textContent='Swirl the V60 gently'}
+  }
+  if(st.run&&m.lift&&crossed(m.end)){chime([988]);$('live').textContent='Take the V60 off'}
   prevT=t;
   memo.pouring=pour&&st.run;
-  set('phase',drain?'Last step':i?`Pour ${i} of 3`:'Bloom');
-  set('cue',!st.run?'Paused':pour?(i?'Pour in slow circles':'Wet all the coffee'):drain?'Let it drain':left<=LEAD?`Pour in ${Math.max(1,Math.ceil(left))}`:`Next pour in ${Math.ceil(left)} s`);
+  set('phase',drain?'Last step':p.n);set('of','of '+mmss(m.end));
+  set('cue',!st.run?'Paused':pour?p.cue:swirl?'Swirl the V60 gently':lift?'Take the V60 off':drain?'Let it drain':left<=LEAD?`Pour in ${Math.max(1,Math.ceil(left))}`:`Next pour in ${Math.ceil(left)} s`);
   set('time',mmss(t));
   set('gl',drain?'All poured':pour||t<0?'Pour to':'Next, pour to');
   num('grams',drain?R.total:pour||t<0?p.to:R.ph[i+1].to,'g');
   set('gs',t<0?'to wet the coffee':pour?`${Math.floor(R.poured(t)+1e-6)} g by now`:drain&&st.run?'put the kettle down':`${p.to} g so far`);
-  PH.forEach((q,j)=>{const k=clamp((t-q.a)/(q.b-q.a),0,1).toFixed(3);if(changed('seg'+j,k))$('segs').children[j].style.setProperty('--k',k)});
+  R.ph.forEach((q,j)=>{const k=clamp((t-q.a)/(q.b-q.a),0,1).toFixed(3);if(changed('seg'+j,k))$('segs').children[j].style.setProperty('--k',k)});
   const label=!st.run?'Resume':drain?'Dripping has stopped':'Pause';
   if(changed('goLabel',label)){$('go').textContent=label;$('go').classList.toggle('main',label!=='Pause');fresh=Math.max(fresh,memo.once?performance.now():-1e9)}
   if(changed('snd',st.sound)){$('snd').setAttribute('aria-pressed',st.sound);
     $('snd').innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/>${st.sound?'<path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.5a8 8 0 0 1 0 11"/>':'<path d="M16 9.5l5 5M21 9.5l-5 5"/>'}</svg>`}
 }
 function after(){
-  const d=st.fin===null?0:st.fin-END,s=Math.abs(d);
-  set('fin',st.fin!==null?`It finished at ${mmss(st.fin)}`:st.skipped?'How long did it take?':'It ran past 4:30');
-  set('off',st.fin===null?(st.skipped?'You skipped a step, so choose the time yourself.':'Choose the brew time yourself.'):s<=15?'That is right on time.':`That is ${s} seconds ${d<0?'early':'late'}.`);
+  const m=way(),d=st.fin===null?0:st.fin<m.ok[0]?st.fin-m.off[0]:st.fin>m.ok[1]?st.fin-m.off[1]:0,s=Math.abs(d);
+  set('fin',st.fin!==null?`It finished at ${mmss(st.fin)}`:st.skipped?'How long did it take?':'It ran past '+mmss(LIMIT()));
+  set('off',st.fin===null?(st.skipped?'You skipped a step, so choose the time yourself.':'Choose the brew time yourself.'):!d?'That is right on time.':`That is ${s} second${s>1?'s':''} ${d<0?'early':'late'}.`);
   check('time');check('taste');num('cupg',R.cup,'g');$('see2').disabled=!(st.time&&st.taste);
 }
 function advice(){
@@ -523,11 +599,15 @@ function advice(){
   $('skip').hidden=!a.keep;$('skip').textContent=a.keep||'';
 }
 function allPours(){
-  if(!changed('rows',st.dose+'/'+st.ratio))return;
-  $('rows').innerHTML=R.ph.map((p,i)=>`<tr><th scope="row">${mmss(p.a)}</th>${i<4?`<td>${p.n}</td><td>to ${p.to} g</td>`:'<td colspan="2" style="text-align:left;font-size:inherit;font-weight:inherit">Drain, until about 3:00</td>'}</tr>`).join('');
-  const pts=R.ph.flatMap(p=>[[p.a,p.from],[p.end,p.to]]).concat([[END,R.total]]);
-  $('curve').setAttribute('viewBox','0 0 180 100');$('curve').setAttribute('preserveAspectRatio','none');
-  $('curve').innerHTML=`<path fill="currentColor" d="M0 100L${pts.map(([t,g])=>t.toFixed(1)+' '+(100-100*g/R.total).toFixed(1)).join('L')}L180 100Z"/>`;
+  check('method');
+  const m=way(),key=[st.method,st.dose,st.ratio].join('/');if(!changed('rows',key))return;
+  set('mline',m.line);
+  set('msrc',m.src?`Based on <a href="${m.src[1]}" target="_blank" rel="noopener">${m.src[0]}</a>${st.ratio===m.ratio?'':', with your own ratio'}`:'',1);
+  $('rows').innerHTML=R.ph.map((p,i)=>`<tr><th scope="row">${mmss(p.a)}</th>${p.row?`<td>${p.row}</td><td>to ${p.to} g</td>`:`<td colspan="2" style="text-align:left;font-size:inherit;font-weight:inherit">${m.lift?'Drain, then take the V60 off at '+mmss(m.end):'Drain, until about '+mmss(m.end)}</td>`}</tr>`).join('');
+  const pts=R.ph.flatMap(p=>[[p.a,p.from],[p.end,p.to]]).concat([[m.end,R.total]]);
+  $('curve').setAttribute('viewBox',`0 0 ${m.end} 100`);$('curve').setAttribute('preserveAspectRatio','none');
+  $('curve').setAttribute('aria-label',`Water poured over time, rising in ${R.ph.length-1} steps`);
+  $('curve').innerHTML=`<path fill="currentColor" d="M0 100L${pts.map(([t,g])=>t.toFixed(1)+' '+(100-100*g/R.total).toFixed(1)).join('L')}L${m.end} 100Z"/>`;
 }
 
 /* ---------- The V60: V's picture, with the parts that move ---------- */
@@ -544,7 +624,7 @@ function draw(dt,snap){
   const on=st.stage==='brew',t=on?elapsed():0,still=calm.matches;clk+=dt;
   const ease=snap?1:1-Math.exp(-dt*6);
   // The filter holds the wet grounds at first; at the end they sink out of sight.
-  const dry=on?lerp(.15,-.9,clamp((t-135)/35,0,1)):-.9;
+  const dry=on?lerp(.15,-.9,clamp((t-R.ph.at(-1).a)/(way().end-R.ph.at(-1).a-10),0,1)):-.9;
   cup=lerp(cup,st.stage==='after'?1:on?clamp(look(R.D,t)/R.cup,0,1):0,ease);
   lvl=lerp(lvl,dry+(1-dry)*(on?look(R.V,t)/R.vm:0),ease);
   const y=fillY(cup),rx=half(y);
